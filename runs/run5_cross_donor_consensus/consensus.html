@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Donor IDH-Mutant Astrocytoma Consensus (4 Donors)</title>
+<style>
+  :root {
+    --bg: #f8f7f4; --card: #ffffff; --ink: #18181b; --muted: #52525b; --border: #e4e4e7;
+    --pass-bg: #ecfdf5; --pass-ink: #065f46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 24px 60px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.5; font-size: 14px;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 12px; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .disclaimer {
+    background: #f4f4f5; border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 14px; font-size: 12.5px; color: #3f3f46; margin: 14px 0 18px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .tk { background: var(--card); border: 1px solid var(--border); border-top: 3px solid #0284c7; border-radius: 10px; padding: 14px 16px; }
+  .tk-pass { border-top-color: #10b981; }
+  .tk-title { font-weight: 700; margin-bottom: 5px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 22px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: #3f3f46; background: #fafaf9; }
+  .th-sub { font-weight: 400; font-size: 10.5px; color: var(--muted); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .drug-name { font-weight: 700; }
+  .heat-cell { text-align: center; min-width: 110px; border-left: 1px solid #fff; }
+  .heat-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .heat-sub { font-size: 10px; opacity: 0.85; }
+  .genes-col { min-width: 220px; font-size: 11.5px; line-height: 1.7; }
+  .dir-tag { font-weight: 700; color: var(--muted); margin-right: 3px; }
+  .gene-up { display: inline-block; background: #ecfdf5; color: #065f46; padding: 0 5px; border-radius: 4px; margin: 1px 2px; font-family: ui-monospace, Menlo, monospace; }
+  .gene-dn { display: inline-block; background: #fef2f2; color: #991b1b; padding: 0 5px; border-radius: 4px; margin: 1px 2px; font-family: ui-monospace, Menlo, monospace; }
+  .pill { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+  .pill-ok { background: var(--pass-bg); color: var(--pass-ink); }
+  .pill-sec { background: #f4f4f5; color: #52525b; }
+  .muted { color: var(--muted); }
+  a { color: #0369a1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cross-Donor IDH-Mutant Astrocytoma Consensus (4 Independent Tumors)</h1>
+  <div class="sub">Generated 2026-12-08 19:03 UTC · Whole-cell cycling neoplastic cells · 5.0 µM · 3 replicates/donor</div>
+
+  <div class="disclaimer">
+    <b>Research hypotheses only.</b> Statistical predictions from public single-cell datasets across 4 independent IDH-mutant astrocytoma donors — not clinical advice.
+  </div>
+
+  <div class="grid">
+    <div class="tk tk-pass">
+      <div class="tk-title">Cross-Patient Reproducibility</div>
+      <div>Drugs reproducing the same 19,720-gene signature across all 4 patients' tumors (similarity &ge; 0.25): <b>Temozolomide 5.0 uM</b> (+0.71), <b>Bortezomib 5.0 uM</b> (+0.76), <b>Paxalisib 5.0 uM</b> (+0.68), <b>Panobinostat 5.0 uM</b> (+0.58), <b>Azacitidine 5.0 uM</b> (+0.52)</div>
+    </div>
+    <div class="tk tk-pass">
+      <div class="tk-title">Same-Mechanism Confirmation</div>
+      <div><b>BAY-2402234 5.0 uM</b> &amp; <b>Brequinar 5.0 uM</b> (DHODH) matched across all 4 donors (mean similarity <b>+0.23</b>).</div>
+    </div>
+    <div class="tk">
+      <div class="tk-title">Negative Control Separation</div>
+      <div>Ibrutinib 5.0 uM stayed weak (cross-donor similarity +0.38, repeat agreement 0.18).</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Drug × Donor Consensus Matrix</h2>
+    <div class="sub" style="margin-bottom:10px">Ranked by cross-patient gene-signature similarity &amp; repeat agreement. Hover each donor cell for axis breakdowns.</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Drug &amp; Class</th>
+            <th class="num" title="Median pairwise cosine similarity of the drug's 19,720-gene response across all donors">Cross-donor<br><span class="th-sub">similarity</span></th>
+            <th class="num" title="Mean within-donor replicate top-50 overlap">Repeat<br><span class="th-sub">agreement</span></th>
+            <th class="num" title="Donors showing positive proliferation suppression (> +0.01)">Prolif<br><span class="th-sub">donors</span></th>
+            <th class="num">Mean<br><span class="th-sub">score</span></th>
+            <th class="num">Donor 47 (G2)<br><span class="th-sub">Recurrent, 937 cycling cells</span></th><th class="num">Donor 24 (G3)<br><span class="th-sub">Primary, 663 cycling cells</span></th><th class="num">Donor 5 (G4)<br><span class="th-sub">Progressed G3-&gt;G4, MGMT-meth, 1,264 cycling cells</span></th><th class="num">Donor 38 (G4)<br><span class="th-sub">Recurrent, MGMT-unmeth, MET+, 1,998 cycling cells</span></th>
+            <th>Consensus specific genes<br><span class="th-sub">repeated in &ge;3/4 donors</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td>
+            <div class="drug-name">Temozolomide 5.0 uM</div>
+            <div class="sub">Alkylator</div>
+          </td>
+          <td class="num"><b>+0.71</b></td>
+          <td class="num">0.54</td>
+          <td class="num"><b>4/4</b><br><span class="th-sub">prolif +0.04</span></td>
+          <td class="num"><b>+0.011</b></td>
+          <td class="heat-cell" style="background:rgb(143,188,182);color:#1f2937" title="Agreement: 0.38 | Prolif: +0.028 | Stem: -0.004 | Stress: +0.006"><div class="heat-val">+0.007</div><div class="heat-sub">agr 0.38 · pro +0.03</div></td><td class="heat-cell" style="background:rgb(62,143,136);color:#ffffff" title="Agreement: 0.56 | Prolif: +0.066 | Stem: -0.000 | Stress: +0.009"><div class="heat-val">+0.016</div><div class="heat-sub">agr 0.56 · pro +0.07</div></td><td class="heat-cell" style="background:rgb(121,176,170);color:#1f2937" title="Agreement: 0.52 | Prolif: +0.025 | Stem: +0.000 | Stress: +0.013"><div class="heat-val">+0.009</div><div class="heat-sub">agr 0.52 · pro +0.02</div></td><td class="heat-cell" style="background:rgb(93,160,154);color:#ffffff" title="Agreement: 0.68 | Prolif: +0.042 | Stem: +0.001 | Stress: +0.011"><div class="heat-val">+0.013</div><div class="heat-sub">agr 0.68 · pro +0.04</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+GOLGA4</span> <span class="gene-up">+NUCKS1</span> <span class="gene-up">+EIF4B</span> <span class="gene-up">+FAM162A</span> <span class="gene-up">+UQCRB</span> <span class="gene-up">+ATF4</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-CKB</span> <span class="gene-dn">-TUBB</span> <span class="gene-dn">-MARCKSL1</span> <span class="gene-dn">-BIRC5</span> <span class="gene-dn">-TMPO</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Bortezomib 5.0 uM</div>
+            <div class="sub">Proteasome (pos ctrl)</div>
+          </td>
+          <td class="num"><b>+0.76</b></td>
+          <td class="num">0.45</td>
+          <td class="num"><b>0/4</b><br><span class="th-sub">prolif -0.00</span></td>
+          <td class="num"><b>+0.001</b></td>
+          <td class="heat-cell" style="background:rgb(170,203,197);color:#1f2937" title="Agreement: 0.38 | Prolif: -0.005 | Stem: +0.014 | Stress: +0.004"><div class="heat-val">+0.003</div><div class="heat-sub">agr 0.38 · pro -0.00</div></td><td class="heat-cell" style="background:rgb(188,213,208);color:#1f2937" title="Agreement: 0.36 | Prolif: +0.002 | Stem: +0.011 | Stress: -0.001"><div class="heat-val">+0.001</div><div class="heat-sub">agr 0.36 · pro +0.00</div></td><td class="heat-cell" style="background:rgb(174,205,200);color:#1f2937" title="Agreement: 0.51 | Prolif: +0.004 | Stem: +0.004 | Stress: +0.004"><div class="heat-val">+0.003</div><div class="heat-sub">agr 0.51 · pro +0.00</div></td><td class="heat-cell" style="background:rgb(221,158,156);color:#1f2937" title="Agreement: 0.53 | Prolif: -0.013 | Stem: +0.008 | Stress: -0.000"><div class="heat-val">-0.005</div><div class="heat-sub">agr 0.53 · pro -0.01</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+TUBA1B</span> <span class="gene-up">+HSPH1</span> <span class="gene-up">+HSPA1B</span> <span class="gene-up">+DNAJB1</span> <span class="gene-up">+BAG3</span> <span class="gene-up">+HSPB1</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-CST3</span> <span class="gene-dn">-DUT</span> <span class="gene-dn">-SOX4</span> <span class="gene-dn">-HDGF</span> <span class="gene-dn">-PFN1</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Paxalisib 5.0 uM</div>
+            <div class="sub">PI3K/mTOR</div>
+          </td>
+          <td class="num"><b>+0.68</b></td>
+          <td class="num">0.33</td>
+          <td class="num"><b>1/4</b><br><span class="th-sub">prolif +0.01</span></td>
+          <td class="num"><b>+0.001</b></td>
+          <td class="heat-cell" style="background:rgb(144,189,183);color:#1f2937" title="Agreement: 0.15 | Prolif: +0.031 | Stem: +0.001 | Stress: +0.000"><div class="heat-val">+0.006</div><div class="heat-sub">agr 0.15 · pro +0.03</div></td><td class="heat-cell" style="background:rgb(189,213,208);color:#1f2937" title="Agreement: 0.32 | Prolif: +0.006 | Stem: +0.000 | Stress: +0.000"><div class="heat-val">+0.001</div><div class="heat-sub">agr 0.32 · pro +0.01</div></td><td class="heat-cell" style="background:rgb(195,216,212);color:#1f2937" title="Agreement: 0.41 | Prolif: -0.001 | Stem: +0.001 | Stress: +0.003"><div class="heat-val">+0.000</div><div class="heat-sub">agr 0.41 · pro -0.00</div></td><td class="heat-cell" style="background:rgb(226,178,175);color:#1f2937" title="Agreement: 0.42 | Prolif: -0.016 | Stem: +0.000 | Stress: +0.004"><div class="heat-val">-0.003</div><div class="heat-sub">agr 0.42 · pro -0.02</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+MLIP</span> <span class="gene-up">+RORA</span> <span class="gene-up">+N4BP2L2</span> <span class="gene-up">+BAZ2B</span> <span class="gene-up">+CDH18</span> <span class="gene-up">+WWOX</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-YBX1</span> <span class="gene-dn">-CFL1</span> <span class="gene-dn">-MT2A</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Panobinostat 5.0 uM</div>
+            <div class="sub">HDAC (pos ctrl)</div>
+          </td>
+          <td class="num"><b>+0.58</b></td>
+          <td class="num">0.28</td>
+          <td class="num"><b>0/4</b><br><span class="th-sub">prolif -0.00</span></td>
+          <td class="num"><b>+0.003</b></td>
+          <td class="heat-cell" style="background:rgb(180,208,203);color:#1f2937" title="Agreement: 0.26 | Prolif: -0.002 | Stem: +0.017 | Stress: -0.003"><div class="heat-val">+0.002</div><div class="heat-sub">agr 0.26 · pro -0.00</div></td><td class="heat-cell" style="background:rgb(176,206,201);color:#1f2937" title="Agreement: 0.28 | Prolif: -0.011 | Stem: +0.026 | Stress: -0.002"><div class="heat-val">+0.003</div><div class="heat-sub">agr 0.28 · pro -0.01</div></td><td class="heat-cell" style="background:rgb(149,191,185);color:#1f2937" title="Agreement: 0.26 | Prolif: +0.002 | Stem: +0.025 | Stress: +0.000"><div class="heat-val">+0.006</div><div class="heat-sub">agr 0.26 · pro +0.00</div></td><td class="heat-cell" style="background:rgb(181,209,203);color:#1f2937" title="Agreement: 0.34 | Prolif: -0.003 | Stem: +0.023 | Stress: +0.000"><div class="heat-val">+0.002</div><div class="heat-sub">agr 0.34 · pro -0.00</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+SND1</span> <span class="gene-up">+ZSWIM6</span> <span class="gene-up">+OSBPL9</span> <span class="gene-up">+SMYD3</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-MARCKS</span> <span class="gene-dn">-HSPE1</span> <span class="gene-dn">-SOX2</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Azacitidine 5.0 uM</div>
+            <div class="sub">DNMT1</div>
+          </td>
+          <td class="num"><b>+0.52</b></td>
+          <td class="num">0.34</td>
+          <td class="num"><b>1/4</b><br><span class="th-sub">prolif +0.00</span></td>
+          <td class="num"><b>+0.010</b></td>
+          <td class="heat-cell" style="background:rgb(106,168,161);color:#1f2937" title="Agreement: 0.40 | Prolif: +0.004 | Stem: +0.002 | Stress: +0.049"><div class="heat-val">+0.011</div><div class="heat-sub">agr 0.40 · pro +0.00</div></td><td class="heat-cell" style="background:rgb(100,164,158);color:#1f2937" title="Agreement: 0.35 | Prolif: -0.001 | Stem: -0.003 | Stress: +0.059"><div class="heat-val">+0.012</div><div class="heat-sub">agr 0.35 · pro -0.00</div></td><td class="heat-cell" style="background:rgb(120,175,169);color:#1f2937" title="Agreement: 0.25 | Prolif: +0.004 | Stem: +0.003 | Stress: +0.040"><div class="heat-val">+0.009</div><div class="heat-sub">agr 0.25 · pro +0.00</div></td><td class="heat-cell" style="background:rgb(117,174,168);color:#1f2937" title="Agreement: 0.36 | Prolif: +0.011 | Stem: +0.016 | Stress: +0.026"><div class="heat-val">+0.010</div><div class="heat-sub">agr 0.36 · pro +0.01</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+GARS1</span> <span class="gene-up">+MTHFD2</span> <span class="gene-up">+HSPA9</span> <span class="gene-up">+IARS1</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-CKB</span> <span class="gene-dn">-TUBB4B</span> <span class="gene-dn">-TPI1</span> <span class="gene-dn">-TUBB</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Vorasidenib 5.0 uM</div>
+            <div class="sub">IDH1/2</div>
+          </td>
+          <td class="num"><b>+0.57</b></td>
+          <td class="num">0.23</td>
+          <td class="num"><b>4/4</b><br><span class="th-sub">prolif +0.05</span></td>
+          <td class="num"><b>+0.014</b></td>
+          <td class="heat-cell" style="background:rgb(96,162,156);color:#1f2937" title="Agreement: 0.26 | Prolif: +0.035 | Stem: +0.007 | Stress: +0.020"><div class="heat-val">+0.012</div><div class="heat-sub">agr 0.26 · pro +0.04</div></td><td class="heat-cell" style="background:rgb(26,124,116);color:#ffffff" title="Agreement: 0.24 | Prolif: +0.086 | Stem: +0.002 | Stress: +0.022"><div class="heat-val">+0.020</div><div class="heat-sub">agr 0.24 · pro +0.09</div></td><td class="heat-cell" style="background:rgb(135,184,178);color:#1f2937" title="Agreement: 0.17 | Prolif: +0.026 | Stem: +0.008 | Stress: +0.003"><div class="heat-val">+0.007</div><div class="heat-sub">agr 0.17 · pro +0.03</div></td><td class="heat-cell" style="background:rgb(69,147,140);color:#ffffff" title="Agreement: 0.23 | Prolif: +0.070 | Stem: +0.000 | Stress: +0.006"><div class="heat-val">+0.015</div><div class="heat-sub">agr 0.23 · pro +0.07</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+EIF4B</span> <span class="gene-up">+GPI</span> <span class="gene-up">+GNAS</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-TUBB</span> <span class="gene-dn">-BIRC5</span> <span class="gene-dn">-CDK1</span> <span class="gene-dn">-PTTG1</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Talazoparib 5.0 uM</div>
+            <div class="sub">PARP</div>
+          </td>
+          <td class="num"><b>+0.34</b></td>
+          <td class="num">0.29</td>
+          <td class="num"><b>4/4</b><br><span class="th-sub">prolif +0.06</span></td>
+          <td class="num"><b>+0.013</b></td>
+          <td class="heat-cell" style="background:rgb(26,124,116);color:#ffffff" title="Agreement: 0.23 | Prolif: +0.064 | Stem: -0.000 | Stress: +0.001"><div class="heat-val">+0.020</div><div class="heat-sub">agr 0.23 · pro +0.06</div></td><td class="heat-cell" style="background:rgb(46,135,127);color:#ffffff" title="Agreement: 0.42 | Prolif: +0.086 | Stem: +0.001 | Stress: +0.000"><div class="heat-val">+0.018</div><div class="heat-sub">agr 0.42 · pro +0.09</div></td><td class="heat-cell" style="background:rgb(191,214,209);color:#1f2937" title="Agreement: 0.19 | Prolif: +0.029 | Stem: -0.009 | Stress: -0.013"><div class="heat-val">+0.001</div><div class="heat-sub">agr 0.19 · pro +0.03</div></td><td class="heat-cell" style="background:rgb(81,154,147);color:#ffffff" title="Agreement: 0.32 | Prolif: +0.061 | Stem: +0.000 | Stress: +0.000"><div class="heat-val">+0.014</div><div class="heat-sub">agr 0.32 · pro +0.06</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="muted">—</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-MARCKSL1</span> <span class="gene-dn">-PCLAF</span> <span class="gene-dn">-FOS</span> <span class="gene-dn">-HMGB2</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Ibrutinib 5.0 uM</div>
+            <div class="sub">BTK (neg ctrl)</div>
+          </td>
+          <td class="num"><b>+0.38</b></td>
+          <td class="num">0.18</td>
+          <td class="num"><b>3/4</b><br><span class="th-sub">prolif +0.02</span></td>
+          <td class="num"><b>+0.003</b></td>
+          <td class="heat-cell" style="background:rgb(193,215,210);color:#1f2937" title="Agreement: 0.28 | Prolif: +0.003 | Stem: +0.000 | Stress: +0.000"><div class="heat-val">+0.001</div><div class="heat-sub">agr 0.28 · pro +0.00</div></td><td class="heat-cell" style="background:rgb(173,204,199);color:#1f2937" title="Agreement: 0.16 | Prolif: +0.015 | Stem: +0.000 | Stress: +0.001"><div class="heat-val">+0.003</div><div class="heat-sub">agr 0.16 · pro +0.01</div></td><td class="heat-cell" style="background:rgb(171,203,198);color:#1f2937" title="Agreement: 0.14 | Prolif: +0.021 | Stem: +0.002 | Stress: +0.000"><div class="heat-val">+0.003</div><div class="heat-sub">agr 0.14 · pro +0.02</div></td><td class="heat-cell" style="background:rgb(147,190,184);color:#1f2937" title="Agreement: 0.13 | Prolif: +0.027 | Stem: +0.000 | Stress: -0.001"><div class="heat-val">+0.006</div><div class="heat-sub">agr 0.13 · pro +0.03</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+MEST</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-NUCKS1</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">Brequinar 5.0 uM</div>
+            <div class="sub">DHODH</div>
+          </td>
+          <td class="num"><b>+0.33</b></td>
+          <td class="num">0.17</td>
+          <td class="num"><b>4/4</b><br><span class="th-sub">prolif +0.04</span></td>
+          <td class="num"><b>+0.008</b></td>
+          <td class="heat-cell" style="background:rgb(150,192,186);color:#1f2937" title="Agreement: 0.09 | Prolif: +0.029 | Stem: +0.000 | Stress: +0.000"><div class="heat-val">+0.006</div><div class="heat-sub">agr 0.09 · pro +0.03</div></td><td class="heat-cell" style="background:rgb(113,172,165);color:#1f2937" title="Agreement: 0.31 | Prolif: +0.055 | Stem: +0.000 | Stress: +0.000"><div class="heat-val">+0.010</div><div class="heat-sub">agr 0.31 · pro +0.06</div></td><td class="heat-cell" style="background:rgb(116,173,167);color:#1f2937" title="Agreement: 0.14 | Prolif: +0.053 | Stem: +0.001 | Stress: -0.003"><div class="heat-val">+0.010</div><div class="heat-sub">agr 0.14 · pro +0.05</div></td><td class="heat-cell" style="background:rgb(147,190,184);color:#1f2937" title="Agreement: 0.15 | Prolif: +0.033 | Stem: -0.004 | Stress: +0.000"><div class="heat-val">+0.006</div><div class="heat-sub">agr 0.15 · pro +0.03</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="muted">—</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-YBX1</span> <span class="gene-dn">-TUBA1A</span> <span class="gene-dn">-JPT1</span> <span class="gene-dn">-TOP2A</span> <span class="gene-dn">-NUSAP1</span></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="drug-name">BAY-2402234 5.0 uM</div>
+            <div class="sub">DHODH</div>
+          </td>
+          <td class="num"><b>+0.14</b></td>
+          <td class="num">0.17</td>
+          <td class="num"><b>1/4</b><br><span class="th-sub">prolif +0.01</span></td>
+          <td class="num"><b>+0.000</b></td>
+          <td class="heat-cell" style="background:rgb(226,177,174);color:#1f2937" title="Agreement: 0.14 | Prolif: -0.004 | Stem: -0.007 | Stress: +0.000"><div class="heat-val">-0.003</div><div class="heat-sub">agr 0.14 · pro -0.00</div></td><td class="heat-cell" style="background:rgb(125,178,172);color:#1f2937" title="Agreement: 0.09 | Prolif: +0.042 | Stem: +0.008 | Stress: +0.006"><div class="heat-val">+0.009</div><div class="heat-sub">agr 0.09 · pro +0.04</div></td><td class="heat-cell" style="background:rgb(197,217,213);color:#1f2937" title="Agreement: 0.26 | Prolif: -0.001 | Stem: +0.006 | Stress: +0.000"><div class="heat-val">+0.000</div><div class="heat-sub">agr 0.26 · pro -0.00</div></td><td class="heat-cell" style="background:rgb(223,167,164);color:#1f2937" title="Agreement: 0.18 | Prolif: -0.016 | Stem: -0.001 | Stress: +0.000"><div class="heat-val">-0.004</div><div class="heat-sub">agr 0.18 · pro -0.02</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="muted">—</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-FOS</span> <span class="gene-dn">-MARCKSL1</span></div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Mechanism Similarity Across All 4 Donors</h2>
+    <div class="sub" style="margin-bottom:10px">Drug pairs whose 19,720-gene transcriptional responses were most similar across independent patients.</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Drug A</th><th>Drug B</th><th>Class match</th><th class="num">Mean similarity</th><th class="num">Min across donors</th></tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><b>Temozolomide 5.0 uM</b> <span class="sub">(Alkylator)</span></td>
+          <td><b>Vorasidenib 5.0 uM</b> <span class="sub">(IDH1/2)</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.425</b></td>
+          <td class="num">+0.328</td>
+        </tr>
+        <tr>
+          <td><b>BAY-2402234 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Paxalisib 5.0 uM</b> <span class="sub">(PI3K/mTOR)</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.240</b></td>
+          <td class="num">-0.004</td>
+        </tr>
+        <tr>
+          <td><b>Brequinar 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Ibrutinib 5.0 uM</b> <span class="sub">(BTK (neg ctrl))</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.238</b></td>
+          <td class="num">+0.161</td>
+        </tr>
+        <tr>
+          <td><b>BAY-2402234 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Brequinar 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><span class="pill pill-ok">SAME CLASS</span></td>
+          <td class="num"><b>+0.225</b></td>
+          <td class="num">-0.030</td>
+        </tr>
+        <tr>
+          <td><b>BAY-2402234 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Ibrutinib 5.0 uM</b> <span class="sub">(BTK (neg ctrl))</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.220</b></td>
+          <td class="num">+0.122</td>
+        </tr>
+        <tr>
+          <td><b>BAY-2402234 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Vorasidenib 5.0 uM</b> <span class="sub">(IDH1/2)</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.199</b></td>
+          <td class="num">-0.114</td>
+        </tr>
+        <tr>
+          <td><b>Ibrutinib 5.0 uM</b> <span class="sub">(BTK (neg ctrl))</span></td>
+          <td><b>Paxalisib 5.0 uM</b> <span class="sub">(PI3K/mTOR)</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.176</b></td>
+          <td class="num">+0.126</td>
+        </tr>
+        <tr>
+          <td><b>BAY-2402234 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Talazoparib 5.0 uM</b> <span class="sub">(PARP)</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.165</b></td>
+          <td class="num">-0.022</td>
+        </tr>
+        <tr>
+          <td><b>Brequinar 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Temozolomide 5.0 uM</b> <span class="sub">(Alkylator)</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.142</b></td>
+          <td class="num">-0.080</td>
+        </tr>
+        <tr>
+          <td><b>Brequinar 5.0 uM</b> <span class="sub">(DHODH)</span></td>
+          <td><b>Vorasidenib 5.0 uM</b> <span class="sub">(IDH1/2)</span></td>
+          <td><span class="pill pill-sec">different</span></td>
+          <td class="num"><b>+0.141</b></td>
+          <td class="num">-0.065</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Individual Donor Run Reports</h2>
+    <ul><li><b>Donor 47 (G2)</b> — Recurrent, 937 cycling cells · <a href="../run5a_g2_donor47_5uM/report.html">run5a_g2_donor47_5uM/report.html</a> (WARN, 0 fail)</li><li><b>Donor 24 (G3)</b> — Primary, 663 cycling cells · <a href="../run4_g3_idh_cycling_5uM/report.html">run4_g3_idh_cycling_5uM/report.html</a> (WARN, 0 fail)</li><li><b>Donor 5 (G4)</b> — Progressed G3-&gt;G4, MGMT-meth, 1,264 cycling cells · <a href="../run5b_g4_donor5_5uM/report.html">run5b_g4_donor5_5uM/report.html</a> (WARN, 0 fail)</li><li><b>Donor 38 (G4)</b> — Recurrent, MGMT-unmeth, MET+, 1,998 cycling cells · <a href="../run5c_g4_donor38_5uM/report.html">run5c_g4_donor38_5uM/report.html</a> (PASS, 0 fail)</li></ul>
+  </section>
+</div>
+</body>
+</html>
