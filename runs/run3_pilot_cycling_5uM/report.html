@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrocytoma Screen Report — run3_pilot_cycling_5uM</title>
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --card: #ffffff;
+    --ink: #18181b;
+    --muted: #52525b;
+    --border: #e4e4e7;
+    --pass-bg: #ecfdf5; --pass-ink: #065f46; --pass-bd: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-bd: #fde68a;
+    --fail-bg: #fef2f2; --fail-ink: #991b1b; --fail-bd: #fecaca;
+    --info-bg: #f0f9ff; --info-ink: #075985; --info-bd: #bae6fd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 24px 60px;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.5; font-size: 14px;
+  }
+  .wrap { max-width: 1380px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 12px; font-size: 16px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .disclaimer {
+    background: #f4f4f5; border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 14px; font-size: 12.5px; color: #3f3f46; margin-bottom: 16px;
+  }
+  .banner {
+    border-radius: 12px; padding: 16px 20px; margin-bottom: 18px; border: 1px solid;
+  }
+  .banner-pass { background: var(--pass-bg); border-color: var(--pass-bd); color: var(--pass-ink); }
+  .banner-warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-ink); }
+  .banner-fail { background: var(--fail-bg); border-color: var(--fail-bd); color: var(--fail-ink); }
+  .banner-head { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+  .banner-sub { font-size: 14.5px; opacity: 0.94; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px;
+    font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .badge-pass { background: #10b981; color: #fff; }
+  .badge-warn { background: #f59e0b; color: #fff; }
+  .badge-fail { background: #dc2626; color: #fff; }
+  .badge-muted { background: #71717a; color: #fff; }
+  .takeaways-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px; margin-bottom: 20px;
+  }
+  .takeaway-card {
+    background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .tk-pass { border-top-color: #10b981; }
+  .tk-warn { border-top-color: #f59e0b; }
+  .tk-fail { border-top-color: #dc2626; }
+  .tk-info { border-top-color: #0284c7; }
+  .tk-title { font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+  .tk-body { font-size: 13px; color: #3f3f46; }
+  .meta-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .meta-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
+  .meta-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .meta-v { font-size: 14px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+  .gates-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px; margin-bottom: 22px;
+  }
+  .gate-card {
+    background: var(--card); border: 1px solid var(--border); border-left-width: 4px;
+    border-radius: 10px; padding: 13px 15px;
+  }
+  .gate-pass { border-left-color: #10b981; }
+  .gate-warn { border-left-color: #f59e0b; }
+  .gate-fail { border-left-color: #dc2626; }
+  .gate-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .gate-id { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .gate-name { font-weight: 700; font-size: 14.5px; margin-bottom: 3px; }
+  .gate-meaning { font-size: 12px; color: #0369a1; margin-bottom: 6px; }
+  .gate-summary { font-size: 13px; color: var(--ink); margin-bottom: 5px; }
+  .gate-detail { font-size: 12px; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 22px;
+  }
+  .fix-box { border-color: #fcd34d; background: #fffdf5; }
+  .fix-box ol { margin: 0; padding-left: 20px; }
+  .fix-box li { margin-bottom: 6px; }
+  .tech-divider {
+    margin: 34px 0 18px; padding-top: 22px; border-top: 2px solid var(--border);
+  }
+  .tech-divider h2 { font-size: 18px; margin-bottom: 4px; }
+  code { background: #f4f4f5; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { font-weight: 600; color: #3f3f46; background: #fafaf9; position: sticky; top: 0; }
+  .th-sub { font-weight: 400; font-size: 10.5px; color: var(--muted); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .drug-col { min-width: 155px; }
+  .drug-name { font-weight: 700; color: var(--ink); }
+  .drug-flags { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .pill { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; }
+  .pill-ok { background: var(--pass-bg); color: var(--pass-ink); }
+  .pill-noise, .pill-all_trunc, .pill-early_stop, .pill-imbalanced { background: var(--fail-bg); color: var(--fail-ink); }
+  .pill-low_agree, .pill-trunc { background: var(--warn-bg); color: var(--warn-ink); }
+  .pill-core { background: #e0f2fe; color: #075985; }
+  .pill-sec { background: #f4f4f5; color: #52525b; }
+  .heat-cell { text-align: center; min-width: 88px; border-left: 1px solid #fff; }
+  .heat-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .heat-sub { font-size: 10px; opacity: 0.85; }
+  .comp-val { font-weight: 700; }
+  .genes-col { min-width: 240px; font-size: 11.5px; line-height: 1.7; }
+  .dir-tag { font-weight: 700; color: var(--muted); margin-right: 3px; }
+  .gene-up { display: inline-block; background: #ecfdf5; color: #065f46; padding: 0 5px; border-radius: 4px; margin: 1px 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .gene-dn { display: inline-block; background: #fef2f2; color: #991b1b; padding: 0 5px; border-radius: 4px; margin: 1px 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .muted { color: var(--muted); }
+  .mono-small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  .controls-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--border); background: #fff; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+  .btn:hover { background: #f4f4f5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Astrocytoma Screen · run3_pilot_cycling_5uM</h1>
+      <div class="sub">Generated 2026-12-08 01:44 UTC · <code>runs/run3_pilot_cycling_5uM</code></div>
+    </div>
+    <div><span class="badge badge-warn">WARN</span></div>
+  </header>
+
+  <div class="disclaimer">
+    <b>Research hypotheses only.</b> Statistical predictions from public single-cell data — not patient tissue measurements and not medical advice.
+  </div>
+
+  <div class="banner banner-warn">
+    <div class="banner-head"><span class="badge badge-warn">WARN</span> Run Quality: PASS (with caveats)</div>
+    <div class="banner-sub">Core quality checks passed (2 minor caveat(s) noted below). Drug patterns look usable as early research hypotheses.</div>
+  </div>
+
+  <h2>What to Make of This Run</h2>
+  <div class="takeaways-grid">
+    
+        <div class="takeaway-card tk-pass">
+          <div class="tk-title">Right kind of tumor cells</div>
+          <div class="tk-body">Used clean whole tumor cells (663 cells covering 97.5% of the model's genes) without normal brain tissue diluting the signal.</div>
+        </div>
+        <div class="takeaway-card tk-pass">
+          <div class="tk-title">Drugs behaved differently from each other</div>
+          <div class="tk-body">Each drug produced its own distinct response (14% generic background) instead of repeating the same generic background noise.</div>
+        </div>
+        <div class="takeaway-card tk-warn">
+          <div class="tk-title">Active drugs agreed; minor repeat glitches</div>
+          <div class="tk-body">Active benchmark drugs repeated well and produced balanced up/down gene lists, with a few isolated early-stop or inactive-drug rows flagged below.</div>
+        </div>
+        <div class="takeaway-card tk-info">
+          <div class="tk-title">Standout early signals to watch</div>
+          <div class="tk-body">Strongest movement on individual goals: <b>BAY-2402234 5.0 uM</b> (slowing cell growth); <b>Panobinostat 5.0 uM</b> (reducing stem-like tumor state); <b>Bortezomib 5.0 uM</b> (triggering cell-stress / growth arrest). These are computer predictions only and need rerun confirmation and lab validation.</div>
+        </div>
+  </div>
+
+  
+        <section class="card fix-box">
+          <h2>Recommended Next Adjustments</h2>
+          <ol><li>Inspect any rows badged <code>EARLY STOP</code> or <code>IMBALANCED</code>; lowering <code>--temperature</code> to <code>0.5</code> or adding replicates smooths isolated early stops.</li></ol>
+        </section>
+
+  <section class="card">
+    <h2>Drug Results by Tumor Goal</h2>
+    <div class="legend">
+      <span><span class="swatch" style="background:#0f766e"></span><b>Teal (+):</b> moved in desired direction compared to the rest of this panel</span>
+      <span><span class="swatch" style="background:#b91c1c"></span><b>Red (−):</b> moved opposite to desired direction</span>
+      <span><b>Specific genes:</b> shared generic background genes removed</span>
+    </div>
+    <div class="controls-bar">
+      <button class="btn" onclick="sortTable('composite')">Sort by overall score</button>
+      <button class="btn" onclick="sortTable('overlap')">Sort by repeat agreement</button>
+      <label class="sub"><input type="checkbox" id="hideNoise" onchange="toggleNoise()"> Hide low-agreement rows (&lt; 0.15)</label>
+    </div>
+    <div class="table-wrap">
+      <table id="drugTable">
+        <thead>
+          <tr>
+            <th>Drug</th>
+            <th class="num" title="How often repeats agreed on the top 50 genes (0 to 1)">Repeat agreement</th>
+            <th class="num" title="Repeats cut off by the token limit">Cut off</th>
+            <th class="num" title="Average score across the 5 core IDH1 tumor goals">Overall score</th>
+            <th title="IDH-mutant grade 3 astrocytoma exhibits elevated mitotic activity. Drugs that suppress mitotic / S-phase genes are cytostatic/cytotoxic candidates.">Proliferation / Cell Cycle<br><span class="th-sub">want DOWN</span></th><th title="2-HG produced by IDH1 R132H blocks glial differentiation and keeps malignant cells in undifferentiated stem/OPC-like states.">IDH1 Stem / OPC Lock-in<br><span class="th-sub">want DOWN</span></th><th title="Pushing IDH-mutant glioma cells toward mature astrocytic/glial expression programs opposes the 2-HG differentiation block.">Glial Differentiation<br><span class="th-sub">want UP</span></th><th title="IDH-mutant tumors suppress antigen presentation via 2-HG, making them immune-cold. Increasing MHC-I and antigen-processing genes tests immune-sensitization hypotheses.">Immune Visibility (MHC-I / IFN)<br><span class="th-sub">want UP</span></th><th title="Tracks p53-independent integrated stress response and growth arrest (key readout for DHODH inhibition like BAY-2402234 and DNA-damaging agents).">Growth Arrest / Nucleotide Stress<br><span class="th-sub">want UP</span></th><th title="Tracks downstream PI3K/AKT/mTOR and glycolytic transcriptional output relevant to PIK3CA H1047R (secondary axis; requires active PI3K signaling in control).">PI3K / mTOR / Glycolysis<br><span class="th-sub">want DOWN</span></th><th title="Tracks MET and downstream MAPK transcriptional targets. Only interpretable if the control cell actually expresses MET / carries a MET fusion.">MET / MAPK Pathway<br><span class="th-sub">want DOWN</span></th>
+            <th>Top drug-specific genes<br><span class="th-sub">background noise removed</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr data-overlap="0.3609" data-composite="0.0113">
+          <td class="drug-col">
+            <div class="drug-name">Bortezomib 5.0 uM</div>
+            <div class="drug-flags"><span class="pill pill-ok">OK</span></div>
+          </td>
+          <td class="num">0.36</td>
+          <td class="num">3/3</td>
+          <td class="num comp-val">+0.011</td>
+          <td class="heat-cell" style="background:rgb(114,172,166);color:#1f2937" title="TOP2A (-0.12), MKI67 (-0.11), RRM2 (-0.06), BIRC5 (-0.05)"><div class="heat-val">+0.024</div><div class="heat-sub">4/10 called</div></td><td class="heat-cell" style="background:rgb(141,187,181);color:#1f2937" title="HES6 (-0.15), DLL3 (-0.02), ASCL1 (+0.00)"><div class="heat-val">+0.017</div><div class="heat-sub">3/10 called</div></td><td class="heat-cell" style="background:rgb(231,195,192);color:#1f2937" title="CST3 (-0.23), CLU (+0.20)"><div class="heat-val">-0.002</div><div class="heat-sub">2/8 called</div></td><td class="heat-cell" style="background:rgb(232,199,196);color:#1f2937" title="HLA-A (-0.00), STAT1 (-0.00)"><div class="heat-val">-0.000</div><div class="heat-sub">2/10 called</div></td><td class="heat-cell" style="background:rgb(139,186,180);color:#1f2937" title="GDF15 (+0.13), BTG2 (+0.03), SESN2 (-0.01)"><div class="heat-val">+0.017</div><div class="heat-sub">3/9 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.000</div><div class="heat-sub">0/8 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.000</div><div class="heat-sub">0/7 called</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+DNAJB1</span> <span class="gene-up">+HSPB1</span> <span class="gene-up">+HSPA1B</span> <span class="gene-up">+BAG3</span> <span class="gene-up">+SAT1</span> <span class="gene-up">+TUBA1B</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-SOX4</span> <span class="gene-dn">-DUT</span> <span class="gene-dn">-CST3</span> <span class="gene-dn">-EGR1</span> <span class="gene-dn">-HDGF</span> <span class="gene-dn">-HES6</span></div>
+          </td>
+        </tr>
+        <tr data-overlap="0.2835" data-composite="0.0065">
+          <td class="drug-col">
+            <div class="drug-name">Panobinostat 5.0 uM</div>
+            <div class="drug-flags"><span class="pill pill-ok">OK</span></div>
+          </td>
+          <td class="num">0.28</td>
+          <td class="num">3/3</td>
+          <td class="num comp-val">+0.006</td>
+          <td class="heat-cell" style="background:rgb(193,215,211);color:#1f2937" title="TYMS (-0.08), AURKA (-0.03)"><div class="heat-val">+0.002</div><div class="heat-sub">2/10 called</div></td><td class="heat-cell" style="background:rgb(102,165,159);color:#1f2937" title="SOX2 (-0.31), CSPG4 (+0.03)"><div class="heat-val">+0.028</div><div class="heat-sub">2/10 called</div></td><td class="heat-cell" style="background:rgb(190,214,209);color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.003</div><div class="heat-sub">0/8 called</div></td><td class="heat-cell" style="background:rgb(184,210,205);color:#1f2937" title="TAP1 (+0.04), TAP2 (+0.00)"><div class="heat-val">+0.004</div><div class="heat-sub">2/10 called</div></td><td class="heat-cell" style="background:rgb(229,188,185);color:#1f2937" title="BTG2 (-0.03)"><div class="heat-val">-0.004</div><div class="heat-sub">1/9 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.000</div><div class="heat-sub">0/8 called</div></td><td class="heat-cell" style="background:rgb(230,190,187);color:#1f2937" title="SPRY2 (+0.02)"><div class="heat-val">-0.003</div><div class="heat-sub">1/7 called</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+ZSWIM6</span> <span class="gene-up">+LRPPRC</span> <span class="gene-up">+SND1</span> <span class="gene-up">+UBR4</span> <span class="gene-up">+PCCA</span> <span class="gene-up">+DENND4A</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-MARCKS</span> <span class="gene-dn">-TCF4</span> <span class="gene-dn">-TUBB</span> <span class="gene-dn">-SOX2</span> <span class="gene-dn">-GTF2I</span> <span class="gene-dn">-BEX3</span></div>
+          </td>
+        </tr>
+        <tr data-overlap="0.4651" data-composite="-0.0065">
+          <td class="drug-col">
+            <div class="drug-name">Decitabine 5.0 uM</div>
+            <div class="drug-flags"><span class="pill pill-ok">OK</span></div>
+          </td>
+          <td class="num">0.47</td>
+          <td class="num">3/3</td>
+          <td class="num comp-val">-0.006</td>
+          <td class="heat-cell" style="background:rgb(224,170,167);color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">-0.009</div><div class="heat-sub">0/10 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.000</div><div class="heat-sub">0/10 called</div></td><td class="heat-cell" style="background:rgb(224,171,168);color:#1f2937" title="CST3 (-0.09)"><div class="heat-val">-0.009</div><div class="heat-sub">1/8 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="HLA-B (-0.00), B2M (+0.00), PSMB9 (+0.00), TAP1 (+0.00), HLA-C (-0.00)"><div class="heat-val">+0.000</div><div class="heat-sub">5/10 called</div></td><td class="heat-cell" style="background:rgb(220,155,153);color:#1f2937" title="ATF4 (-0.13)"><div class="heat-val">-0.014</div><div class="heat-sub">1/9 called</div></td><td class="heat-cell" style="background:rgb(220,154,151);color:#1f2937" title="HK2 (+0.13), EIF4EBP1 (-0.02)"><div class="heat-val">-0.014</div><div class="heat-sub">2/8 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.000</div><div class="heat-sub">0/7 called</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+HMGN2</span> <span class="gene-up">+PLEC</span> <span class="gene-up">+GNAS</span> <span class="gene-up">+H1-4</span> <span class="gene-up">+TUBA1B</span> <span class="gene-up">+SEC24C</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-ATP5MC2</span> <span class="gene-dn">-MT2A</span> <span class="gene-dn">-BTG1</span> <span class="gene-dn">-ATP5F1E</span> <span class="gene-dn">-PPDPF</span> <span class="gene-dn">-UQCRQ</span></div>
+          </td>
+        </tr>
+        <tr data-overlap="0.0499" data-composite="0.007">
+          <td class="drug-col">
+            <div class="drug-name">BAY-2402234 5.0 uM</div>
+            <div class="drug-flags"><span class="pill pill-noise">NOISE</span><span class="pill pill-early_stop">EARLY STOP</span></div>
+          </td>
+          <td class="num">0.05</td>
+          <td class="num">2/3</td>
+          <td class="num comp-val">+0.007</td>
+          <td class="heat-cell" style="background:rgb(89,158,151);color:#ffffff" title="TYMS (-0.16), TOP2A (-0.10), CDK1 (-0.07), BIRC5 (-0.06), CCNB1 (-0.03)"><div class="heat-val">+0.032</div><div class="heat-sub">6/10 called</div></td><td class="heat-cell" style="background:rgb(184,210,205);color:#1f2937" title="HES6 (-0.04)"><div class="heat-val">+0.004</div><div class="heat-sub">1/10 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="CST3 (-0.02)"><div class="heat-val">+0.000</div><div class="heat-sub">1/8 called</div></td><td class="heat-cell" style="background:rgb(231,196,193);color:#1f2937" title="B2M (-0.01), HLA-C (-0.00), HLA-B (+0.00)"><div class="heat-val">-0.001</div><div class="heat-sub">3/10 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.000</div><div class="heat-sub">0/9 called</div></td><td class="heat-cell" style="background:rgb(193,215,211);color:#1f2937" title="LDHA (-0.01)"><div class="heat-val">+0.002</div><div class="heat-sub">1/8 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="no genes called (baseline only)"><div class="heat-val">+0.000</div><div class="heat-sub">0/7 called</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+HMGB1</span> <span class="gene-up">+CACNA1S</span> <span class="gene-up">+NUCKS1</span> <span class="gene-up">+DDX5</span> <span class="gene-up">+NUFIP2</span> <span class="gene-up">+C6ORF62</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-TUBB</span> <span class="gene-dn">-PRDX2</span> <span class="gene-dn">-MT2A</span> <span class="gene-dn">-TYMS</span> <span class="gene-dn">-CFL1</span> <span class="gene-dn">-ATP5F1E</span></div>
+          </td>
+        </tr>
+        <tr data-overlap="0.1197" data-composite="0.0058">
+          <td class="drug-col">
+            <div class="drug-name">Ibrutinib 5.0 uM</div>
+            <div class="drug-flags"><span class="pill pill-noise">NOISE</span><span class="pill pill-imbalanced">IMBALANCED</span></div>
+          </td>
+          <td class="num">0.12</td>
+          <td class="num">3/3</td>
+          <td class="num comp-val">+0.006</td>
+          <td class="heat-cell" style="background:rgb(94,161,154);color:#ffffff" title="TOP2A (-0.27), CDK1 (-0.08), MKI67 (-0.04), RRM2 (-0.03), CCNA2 (+0.03)"><div class="heat-val">+0.030</div><div class="heat-sub">5/10 called</div></td><td class="heat-cell" style="background:rgb(231,194,191);color:#1f2937" title="NES (+0.02)"><div class="heat-val">-0.002</div><div class="heat-sub">1/10 called</div></td><td class="heat-cell" style="background:rgb(191,214,209);color:#1f2937" title="APOE (-0.02), CLU (+0.02)"><div class="heat-val">+0.002</div><div class="heat-sub">2/8 called</div></td><td class="heat-cell" style="background:#f5f4f0;color:#1f2937" title="TAP2 (+0.00)"><div class="heat-val">+0.000</div><div class="heat-sub">1/10 called</div></td><td class="heat-cell" style="background:rgb(231,195,192);color:#1f2937" title="ATF4 (-0.01)"><div class="heat-val">-0.002</div><div class="heat-sub">1/9 called</div></td><td class="heat-cell" style="background:rgb(193,215,211);color:#1f2937" title="LDHA (-0.03), VEGFA (+0.01)"><div class="heat-val">+0.002</div><div class="heat-sub">2/8 called</div></td><td class="heat-cell" style="background:rgb(198,218,213);color:#1f2937" title="MET (-0.00)"><div class="heat-val">+0.000</div><div class="heat-sub">1/7 called</div></td>
+          <td class="genes-col">
+            <div><span class="dir-tag">↑</span> <span class="gene-up">+CALB1</span> <span class="gene-up">+CYP1B1</span> <span class="gene-up">+WNT5A</span> <span class="gene-up">+NOTCH3</span> <span class="gene-up">+ERV3-1</span> <span class="gene-up">+CFH</span></div>
+            <div><span class="dir-tag">↓</span> <span class="gene-dn">-TUBA1B</span> <span class="gene-dn">-YBX1</span> <span class="gene-dn">-TOP2A</span> <span class="gene-dn">-HMGB2</span> <span class="gene-dn">-HSPA1A</span> <span class="gene-dn">-PTMS</span></div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="tech-divider">
+    <h2>Technical Details &amp; Quality Gates (For Researchers)</h2>
+    <div class="sub">Full run settings, automated pre-flight/post-flight CI diagnostics (6 PASS · 2 WARN · 0 FAIL), and tracked gene lists.</div>
+  </div>
+
+  <div class="meta-strip">
+    <div class="meta-item"><div class="meta-k">Control cell</div><div class="meta-v">g3_idh_astro_donor24_cycling (663 cells)</div></div>
+    <div class="meta-item"><div class="meta-k">Decoder</div><div class="meta-v">tahoe</div></div>
+    <div class="meta-item"><div class="meta-k">Drugs × Replicates</div><div class="meta-v">5 × 3</div></div>
+    <div class="meta-item"><div class="meta-k">Token ceiling</div><div class="meta-v">2048 tokens</div></div>
+    <div class="meta-item"><div class="meta-k">Execution</div><div class="meta-v">mlx-server · Apple Silicon (local)</div></div>
+    <div class="meta-item"><div class="meta-k">Quality gates</div><div class="meta-v">6 PASS · 2 WARN · 0 FAIL</div></div>
+  </div>
+
+  <div class="gates-grid">
+    
+        <div class="gate-card gate-pass">
+          <div class="gate-top">
+            <span class="gate-id">P1 · Pre-flight</span>
+            <span class="badge badge-pass">PASS</span>
+          </div>
+          <div class="gate-name">Assay &amp; cytoplasmic match</div>
+          <div class="gate-meaning">Checks that the cell sample matches how this AI model was trained (whole cells vs nuclei-only).</div>
+          <div class="gate-summary">Whole-cell cytoplasmic profile matches &#x27;tahoe&#x27; assay expectations.</div>
+          <div class="gate-detail">Median ribosomal (RPS/RPL) rank 120, mitochondrial (MT-) rank 145 (both strongly cytoplasmic; top-1,000 tissue overlap with A549 lung reference: 199/1,000).</div>
+        </div>
+        <div class="gate-card gate-pass">
+          <div class="gate-top">
+            <span class="gate-id">P2 · Pre-flight</span>
+            <span class="badge badge-pass">PASS</span>
+          </div>
+          <div class="gate-name">Malignant cell purity</div>
+          <div class="gate-meaning">Checks that the sample is mostly tumor cells rather than normal brain or immune cells.</div>
+          <div class="gate-summary">No heavy neuronal contamination detected in top expressed genes.</div>
+          <div class="gate-detail">Median marker ranks — glioma: 179, neurons: 891.</div>
+        </div>
+        <div class="gate-card gate-pass">
+          <div class="gate-top">
+            <span class="gate-id">P3 · Pre-flight</span>
+            <span class="badge badge-pass">PASS</span>
+          </div>
+          <div class="gate-name">Decoder gene coverage</div>
+          <div class="gate-meaning">Checks how many of the model&#x27;s tracked genes were actually measured in this sample.</div>
+          <div class="gate-summary">Decoder gene coverage is 97.5% (19,231/19,720 genes).</div>
+          <div class="gate-detail">Non-zero genes in control: 13,902.</div>
+        </div>
+        <div class="gate-card gate-warn">
+          <div class="gate-top">
+            <span class="gate-id">P5 · Pre-flight</span>
+            <span class="badge badge-warn">WARN</span>
+          </div>
+          <div class="gate-name">Target &amp; axis expressibility</div>
+          <div class="gate-meaning">Checks whether the tumor sample actually turns on the pathways these drugs target.</div>
+          <div class="gate-summary">Some target pathways are barely expressed in this control: MET (rank 15,132).</div>
+          <div class="gate-detail">If a gene is near-zero in the unperturbed control (like MET in a non-fusion tumor), a drug inhibiting it cannot show a pathway-specific drop. Focus interpretation on axes expressed in the control.</div>
+        </div>
+        <div class="gate-card gate-pass">
+          <div class="gate-top">
+            <span class="gate-id">Q1 · Post-flight</span>
+            <span class="badge badge-pass">PASS</span>
+          </div>
+          <div class="gate-name">Replicate self-consistency</div>
+          <div class="gate-meaning">Checks whether repeating the same drug gives consistent answers.</div>
+          <div class="gate-summary">Active/calibration drugs agreed well (calibration median 0.32, max 0.47; overall panel median 0.28).</div>
+          <div class="gate-detail">3/5 drugs reached &gt;= 0.25 top-50 overlap across repeats (2 reached &gt;= 0.35); 2 drug(s) fell below 0.15 (inactive/noise). Positive calibration controls median: 0.32.</div>
+        </div>
+        <div class="gate-card gate-warn">
+          <div class="gate-top">
+            <span class="gate-id">Q2 · Post-flight</span>
+            <span class="badge badge-warn">WARN</span>
+          </div>
+          <div class="gate-name">Generation quality &amp; UP/DOWN balance</div>
+          <div class="gate-meaning">Checks whether the model finished its full answer or got cut off by the length limit.</div>
+          <div class="gate-summary">Balanced UP/DOWN lists overall (2048-token cap), with 1 premature-stop and 1 imbalanced replicate(s) out of 15.</div>
+          <div class="gate-detail">CellGemma interleaves UP and DOWN genes (~512 per side at 2048 tokens). Affected drugs: bay2402234_5uM, ibrutinib_5uM.</div>
+        </div>
+        <div class="gate-card gate-pass">
+          <div class="gate-top">
+            <span class="gate-id">Q3 · Post-flight</span>
+            <span class="badge badge-pass">PASS</span>
+          </div>
+          <div class="gate-name">Drug specificity vs generic drift</div>
+          <div class="gate-meaning">Checks whether drugs produced unique responses instead of repeating generic background genes.</div>
+          <div class="gate-summary">Outputs are drug-specific (14% generic housekeeping in top-up calls).</div>
+          <div class="gate-detail">Genes repeated across &gt;=1/3 of all drugs: none. Median pairwise residual cosine similarity across unrelated drugs: 0.19.</div>
+        </div>
+        <div class="gate-card gate-pass">
+          <div class="gate-top">
+            <span class="gate-id">Q4 · Post-flight</span>
+            <span class="badge badge-pass">PASS</span>
+          </div>
+          <div class="gate-name">Pre-registered readout genes</div>
+          <div class="gate-meaning">Checks whether our pre-selected tumor readout genes were scored directly.</div>
+          <div class="gate-summary">62 pre-registered readout genes scored directly in summary.csv.</div>
+          <div class="gate-detail">MKI67, TOP2A, PCNA, CDK1, CCNB1, CCNA2, BIRC5, AURKA, RRM2, TYMS, SOX2, OLIG1, OLIG2, PDGFRA, ASCL1, DLL3, HES6, NES, BCAN, CSPG4</div>
+        </div>
+  </div>
+
+  <section class="card">
+    <h2>Tracked Biological Axes &amp; Gene Lists</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Axis</th><th>Desired</th><th class="num">Control expression</th><th>Biological rationale</th><th>Tracked genes</th></tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><b>Proliferation / Cell Cycle</b> <span class="pill pill-core">IDH1 core</span></td>
+          <td><b>DOWN</b></td>
+          <td class="num">10/10 (10 in top 3k)</td>
+          <td>IDH-mutant grade 3 astrocytoma exhibits elevated mitotic activity. Drugs that suppress mitotic / S-phase genes are cytostatic/cytotoxic candidates.</td>
+          <td class="mono-small">MKI67, TOP2A, PCNA, CDK1, CCNB1, CCNA2, BIRC5, AURKA, RRM2, TYMS</td>
+        </tr>
+        <tr>
+          <td><b>IDH1 Stem / OPC Lock-in</b> <span class="pill pill-core">IDH1 core</span></td>
+          <td><b>DOWN</b></td>
+          <td class="num">10/10 (8 in top 3k)</td>
+          <td>2-HG produced by IDH1 R132H blocks glial differentiation and keeps malignant cells in undifferentiated stem/OPC-like states.</td>
+          <td class="mono-small">SOX2, OLIG1, OLIG2, PDGFRA, ASCL1, DLL3, HES6, NES, BCAN, CSPG4</td>
+        </tr>
+        <tr>
+          <td><b>Glial Differentiation</b> <span class="pill pill-core">IDH1 core</span></td>
+          <td><b>UP</b></td>
+          <td class="num">8/8 (7 in top 3k)</td>
+          <td>Pushing IDH-mutant glioma cells toward mature astrocytic/glial expression programs opposes the 2-HG differentiation block.</td>
+          <td class="mono-small">GFAP, AQP4, SLC1A3, APOE, CLU, S100B, ALDOC, CST3</td>
+        </tr>
+        <tr>
+          <td><b>Immune Visibility (MHC-I / IFN)</b> <span class="pill pill-core">IDH1 core</span></td>
+          <td><b>UP</b></td>
+          <td class="num">10/10 (2 in top 3k)</td>
+          <td>IDH-mutant tumors suppress antigen presentation via 2-HG, making them immune-cold. Increasing MHC-I and antigen-processing genes tests immune-sensitization hypotheses.</td>
+          <td class="mono-small">HLA-A, HLA-B, HLA-C, B2M, TAP1, TAP2, PSMB8, PSMB9, IRF1, STAT1</td>
+        </tr>
+        <tr>
+          <td><b>Growth Arrest / Nucleotide Stress</b> <span class="pill pill-core">IDH1 core</span></td>
+          <td><b>UP</b></td>
+          <td class="num">8/9 (3 in top 3k)</td>
+          <td>Tracks p53-independent integrated stress response and growth arrest (key readout for DHODH inhibition like BAY-2402234 and DNA-damaging agents).</td>
+          <td class="mono-small">CDKN1A, GDF15, ATF4, DDIT3, MDM2, BBC3, PMAIP1, BTG2, SESN2</td>
+        </tr>
+        <tr>
+          <td><b>PI3K / mTOR / Glycolysis</b> <span class="pill pill-sec">secondary</span></td>
+          <td><b>DOWN</b></td>
+          <td class="num">8/8 (3 in top 3k)</td>
+          <td>Tracks downstream PI3K/AKT/mTOR and glycolytic transcriptional output relevant to PIK3CA H1047R (secondary axis; requires active PI3K signaling in control).</td>
+          <td class="mono-small">CCND1, MYC, LDHA, HK2, SLC2A1, VEGFA, EIF4EBP1, RPS6KB1</td>
+        </tr>
+        <tr>
+          <td><b>MET / MAPK Pathway</b> <span class="pill pill-sec">secondary</span></td>
+          <td><b>DOWN</b></td>
+          <td class="num">6/7 (0 in top 3k)</td>
+          <td>Tracks MET and downstream MAPK transcriptional targets. Only interpretable if the control cell actually expresses MET / carries a MET fusion.</td>
+          <td class="mono-small">MET, DUSP6, ETV4, ETV5, SPRY2, SPRY4, FOSL1</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script>
+function sortTable(mode) {
+  const tbody = document.querySelector("#drugTable tbody");
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+  rows.sort((a, b) => Number(b.dataset[mode]) - Number(a.dataset[mode]));
+  rows.forEach(r => tbody.appendChild(r));
+}
+function toggleNoise() {
+  const hide = document.getElementById("hideNoise").checked;
+  document.querySelectorAll("#drugTable tbody tr").forEach(r => {
+    r.style.display = (hide && Number(r.dataset.overlap) < 0.15) ? "none" : "";
+  });
+}
+</script>
+</body>
+</html>

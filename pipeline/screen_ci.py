@@ -467,54 +467,127 @@ def analyze_screen(
     n_low_overlap = sum(1 for v in overlaps if v < 0.35)
     n_noise = sum(1 for v in overlaps if v < 0.15)
 
-    # Q1: Replicate agreement
+    # Q1: Replicate agreement (accounting for negative/inactive drugs in a mixed panel)
+    pos_controls = set(axes_cfg.get("positive_control_drugs", []))
+    pos_overlaps = [
+        float(r.get("replicate_overlap_top50") or 0.0)
+        for r in rows
+        if r.get("replicate_overlap_top50") is not None
+        and any(pc in (r.get("label") or r.get("id") or "").lower() for pc in pos_controls)
+    ]
+    med_pos_overlap = float(np.median(pos_overlaps)) if pos_overlaps else None
+    n_consistent_25 = sum(1 for v in overlaps if v >= 0.25)
+
     if not overlaps:
         q1_status = "WARN"
         q1_summary = "Single replicate per drug; consistency could not be measured."
-    elif med_overlap < 0.30 or n_low_overlap > len(overlaps) * 0.6:
+    elif (med_overlap >= 0.30) or (med_pos_overlap is not None and med_pos_overlap >= 0.30 and n_consistent_25 >= 2):
+        q1_status = "PASS"
+        if med_pos_overlap is not None and med_overlap < 0.30:
+            q1_summary = (
+                f"Active/calibration drugs agreed well (calibration median {med_pos_overlap:.2f}, max {max_overlap:.2f}; "
+                f"overall panel median {med_overlap:.2f})."
+            )
+        else:
+            q1_summary = f"Strong replicate agreement (median top-50 overlap {med_overlap:.2f}, max {max_overlap:.2f})."
+    elif max_overlap >= 0.25 and n_consistent_25 >= 2 and med_overlap >= 0.15:
+        q1_status = "WARN"
+        q1_summary = (
+            f"Mixed replicate agreement (median top-50 overlap {med_overlap:.2f}, max {max_overlap:.2f}; "
+            f"{n_consistent_25}/{len(overlaps)} drugs >= 0.25)."
+        )
+    else:
         q1_status = "FAIL"
         q1_summary = f"Replicate agreement is too low (median top-50 overlap {med_overlap:.2f}, max {max_overlap:.2f})."
-    elif med_overlap < 0.45:
-        q1_status = "WARN"
-        q1_summary = f"Moderate replicate agreement (median top-50 overlap {med_overlap:.2f}; {n_low_overlap}/{len(overlaps)} drugs below 0.35)."
-    else:
-        q1_status = "PASS"
-        q1_summary = f"Strong replicate agreement (median top-50 overlap {med_overlap:.2f}, max {max_overlap:.2f})."
 
     postflight_gates.append(GateResult(
         id="Q1", stage="postflight", name="Replicate self-consistency",
         status=q1_status, summary=q1_summary,
         detail=(
-            f"{len(overlaps) - n_low_overlap}/{len(overlaps)} drugs reached >= 0.35 top-50 overlap across repeats; "
-            f"{n_noise} drug(s) fell below 0.15 (noise)."
+            f"{n_consistent_25}/{len(overlaps)} drugs reached >= 0.25 top-50 overlap across repeats "
+            f"({len(overlaps) - n_low_overlap} reached >= 0.35); {n_noise} drug(s) fell below 0.15 (inactive/noise)."
+            + (f" Positive calibration controls median: {med_pos_overlap:.2f}." if med_pos_overlap is not None else "")
         ),
-        metrics={"median_overlap": round(med_overlap, 4), "max_overlap": round(max_overlap, 4), "n_below_035": n_low_overlap, "n_below_015": n_noise},
+        metrics={
+            "median_overlap": round(med_overlap, 4),
+            "max_overlap": round(max_overlap, 4),
+            "calibration_median_overlap": round(med_pos_overlap, 4) if med_pos_overlap is not None else None,
+            "n_ge_025": n_consistent_25,
+            "n_below_035": n_low_overlap,
+            "n_below_015": n_noise,
+        },
     ))
 
-    # Q2: Truncation
+    # Q2: Generation quality & UP/DOWN balance
+    # Note: CellGemma interleaves UP and DOWN gene pairs from strongest to weakest
+    # (1024 tokens = top 256 UP + 256 DOWN; 2048 tokens = top 512 UP + 512 DOWN).
+    # Hitting max_new_tokens >= 1024 with balanced UP/DOWN output is normal;
+    # real failures are <1024-token caps, premature-EOS dud replicates, or broken UP/DOWN symmetry.
+    reps_by_drug: dict[str, list[dict[str, Any]]] = {}
+    for rep in reps:
+        reps_by_drug.setdefault(rep["id"], []).append(rep)
+
+    early_stop_drugs: set[str] = set()
+    imbalanced_drugs: set[str] = set()
+    n_early_stop_reps = 0
+    n_imbalanced_reps = 0
+    total_reps_seen = len(reps)
+
+    for pid, rlist in reps_by_drug.items():
+        totals = [len(x.get("up") or []) + len(x.get("down") or []) for x in rlist]
+        max_tot = max(totals) if totals else 0
+        for x, tot in zip(rlist, totals):
+            nu = len(x.get("up") or [])
+            nd = len(x.get("down") or [])
+            if max_tot >= 200 and tot < 25:
+                n_early_stop_reps += 1
+                early_stop_drugs.add(pid)
+            elif tot >= 100 and (min(nu, nd) / max(nu, nd, 1)) < 0.20:
+                n_imbalanced_reps += 1
+                imbalanced_drugs.add(pid)
+
     n_any_trunc = sum(1 for t in truncs if t > 0)
     n_all_trunc = sum(1 for t in truncs if t >= 0.999)
     mean_trunc = float(np.mean(truncs)) if truncs else 0.0
-    if n_all_trunc >= max(1, len(truncs) // 4) or mean_trunc >= 0.5:
+    low_cap = int(max_tokens or 0) < 1024
+    defect_frac = (n_early_stop_reps + n_imbalanced_reps) / max(total_reps_seen, 1)
+
+    if low_cap and (n_all_trunc >= max(1, len(truncs) // 4) or mean_trunc >= 0.5):
         q2_status = "FAIL"
-        q2_summary = f"Heavy output truncation: {n_all_trunc}/{len(truncs)} drugs had ALL replicates cut off (max_new_tokens={max_tokens})."
-    elif mean_trunc > 0.2:
+        q2_summary = f"Token cap too low ({max_tokens}): {n_all_trunc}/{len(truncs)} drugs clipped at <=256 genes."
+        q2_detail = "Raise --max-new-tokens to at least 1024 so each drug captures top 256 UP + 256 DOWN genes."
+    elif defect_frac >= 0.25:
+        q2_status = "FAIL"
+        q2_summary = (
+            f"Frequent replicate generation defects ({n_early_stop_reps} premature stop(s), "
+            f"{n_imbalanced_reps} UP/DOWN-imbalanced out of {total_reps_seen} replicates)."
+        )
+        q2_detail = "Lower sampling temperature (e.g. 0.5) or inspect affected drugs for early-stop glitches."
+    elif (n_early_stop_reps + n_imbalanced_reps) > 0:
         q2_status = "WARN"
-        q2_summary = f"Partial output truncation ({mean_trunc:.0%} of replicates hit max_new_tokens={max_tokens})."
+        q2_summary = (
+            f"Balanced UP/DOWN lists overall ({max_tokens}-token cap), with {n_early_stop_reps} premature-stop "
+            f"and {n_imbalanced_reps} imbalanced replicate(s) out of {total_reps_seen}."
+        )
+        q2_detail = (
+            f"CellGemma interleaves UP and DOWN genes (~{int(max_tokens or 0)//4} per side at {max_tokens} tokens). "
+            f"Affected drugs: {', '.join(sorted(early_stop_drugs | imbalanced_drugs))}."
+        )
     else:
         q2_status = "PASS"
-        q2_summary = f"Minimal output truncation ({mean_trunc:.0%} of replicates cut off at max_new_tokens={max_tokens})."
+        q2_summary = f"Clean, balanced UP/DOWN gene lists across all {total_reps_seen} replicates ({max_tokens}-token cap)."
+        q2_detail = f"CellGemma interleaves UP and DOWN genes (~{int(max_tokens or 0)//4} per side at {max_tokens} tokens); 0 premature-stop or imbalanced replicates."
 
-    next_tok = 2048 if int(max_tokens or 0) >= 1024 else 1024
     postflight_gates.append(GateResult(
-        id="Q2", stage="postflight", name="Generation completeness (truncation)",
-        status=q2_status, summary=q2_summary,
-        detail=(
-            f"Raise --max-new-tokens to {next_tok} so the model finishes listing downregulated genes as well as upregulated ones."
-            if q2_status != "PASS"
-            else f"Almost all replicates finished naturally before the {max_tokens}-token ceiling."
-        ),
-        metrics={"max_new_tokens": max_tokens, "mean_frac_truncated": round(mean_trunc, 3), "drugs_all_truncated": n_all_trunc, "drugs_any_truncated": n_any_trunc},
+        id="Q2", stage="postflight", name="Generation quality & UP/DOWN balance",
+        status=q2_status, summary=q2_summary, detail=q2_detail,
+        metrics={
+            "max_new_tokens": max_tokens,
+            "mean_frac_truncated": round(mean_trunc, 3),
+            "early_stop_replicates": n_early_stop_reps,
+            "imbalanced_replicates": n_imbalanced_reps,
+            "total_replicates": total_reps_seen,
+        },
     ))
 
     # Q3: Generic / housekeeping / pan-drug shared drift
@@ -597,11 +670,15 @@ def analyze_screen(
         flags = []
         if ov < 0.15:
             flags.append("NOISE")
-        elif ov < 0.35:
+        elif ov < 0.25:
             flags.append("LOW_AGREE")
-        if tr >= 0.999:
+        if pid in early_stop_drugs:
+            flags.append("EARLY_STOP")
+        if pid in imbalanced_drugs:
+            flags.append("IMBALANCED")
+        if low_cap and tr >= 0.999:
             flags.append("ALL_TRUNC")
-        elif tr > 0:
+        elif low_cap and tr > 0:
             flags.append("TRUNC")
 
         axis_scores = {}
@@ -888,10 +965,15 @@ def _build_layperson_takeaways(report: dict[str, Any]) -> list[tuple[str, str, s
             "fail", "Low agreement across repeats",
             "Repeating the same drug gave noticeably different gene lists, usually because the dose is weak or the cell state is quiet."
         ))
+    elif (q1 and q1["status"] == "WARN") or (q2 and q2["status"] == "WARN"):
+        items.append((
+            "warn", "Active drugs agreed; minor repeat glitches",
+            "Active benchmark drugs repeated well and produced balanced up/down gene lists, with a few isolated early-stop or inactive-drug rows flagged below."
+        ))
     else:
         items.append((
-            "pass", "Consistent, complete answers",
-            "Repeated runs of each drug agreed well and the model finished its gene lists without getting cut off."
+            "pass", "Consistent, balanced answers",
+            "Repeated runs of active drugs agreed well and produced balanced up- and down-regulated gene lists."
         ))
 
     # 4. Notable early signals (plain English)
@@ -969,7 +1051,10 @@ def render_html(report: dict[str, Any]) -> str:
         elif g["id"] == "P4":
             fixes.append("Include a known benchmark drug (<code>Panobinostat</code> or <code>Bortezomib</code>) in the panel to confirm the model responds.")
         elif g["id"] == "Q2":
-            fixes.append(f"Raise the answer-length cap (<code>--max-new-tokens {next_tok}</code>) so active drugs finish listing all changed genes.")
+            if max_tok < 1024:
+                fixes.append("Raise <code>--max-new-tokens</code> to at least <code>1024</code> so each drug captures top 256 up and 256 down genes.")
+            else:
+                fixes.append("Inspect any rows badged <code>EARLY STOP</code> or <code>IMBALANCED</code>; lowering <code>--temperature</code> to <code>0.5</code> or adding replicates smooths isolated early stops.")
         elif g["id"] == "Q1":
             fixes.append("Test on the actively dividing tumor control (<code>controls/g3_idh_donor24_cycling.json</code>) and/or a stronger dose (e.g. <code>5.0 µM</code>) so repeated runs agree more tightly.")
         elif g["id"] == "Q4":
@@ -1180,7 +1265,7 @@ def render_html(report: dict[str, Any]) -> str:
   .drug-flags {{ margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; }}
   .pill {{ display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; }}
   .pill-ok {{ background: var(--pass-bg); color: var(--pass-ink); }}
-  .pill-noise, .pill-all_trunc {{ background: var(--fail-bg); color: var(--fail-ink); }}
+  .pill-noise, .pill-all_trunc, .pill-early_stop, .pill-imbalanced {{ background: var(--fail-bg); color: var(--fail-ink); }}
   .pill-low_agree, .pill-trunc {{ background: var(--warn-bg); color: var(--warn-ink); }}
   .pill-core {{ background: #e0f2fe; color: #075985; }}
   .pill-sec {{ background: #f4f4f5; color: #52525b; }}

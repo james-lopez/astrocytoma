@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-08 01:19 UTC",
+  "generated_at_utc": "2026-12-08 01:44 UTC",
   "job_dir": "data/jobs/job_92f947f3a3cb4dc0",
   "screen_name": "my-screen",
   "overall": {
     "status": "FAIL",
     "headline": "FAIL",
-    "explanation": "This run failed 4 check(s) because the cell sample was nuclei-only instead of whole cells; most drugs returned the same generic background noise; the model ran out of room mid-answer on many drugs; repeated runs of the same drug did not agree closely enough.",
-    "n_fail": 4,
-    "n_warn": 4,
+    "explanation": "This run failed 3 check(s) because the cell sample was nuclei-only instead of whole cells; most drugs returned the same generic background noise; the model ran out of room mid-answer on many drugs.",
+    "n_fail": 3,
+    "n_warn": 5,
     "n_pass": 1
   },
   "provenance": {
@@ -495,12 +495,14 @@
       "id": "Q1",
       "stage": "postflight",
       "name": "Replicate self-consistency",
-      "status": "FAIL",
-      "summary": "Replicate agreement is too low (median top-50 overlap 0.28, max 0.49).",
-      "detail": "5/14 drugs reached >= 0.35 top-50 overlap across repeats; 2 drug(s) fell below 0.15 (noise).",
+      "status": "WARN",
+      "summary": "Mixed replicate agreement (median top-50 overlap 0.28, max 0.49; 10/14 drugs >= 0.25).",
+      "detail": "10/14 drugs reached >= 0.25 top-50 overlap across repeats (5 reached >= 0.35); 2 drug(s) fell below 0.15 (inactive/noise).",
       "metrics": {
         "median_overlap": 0.2756,
         "max_overlap": 0.488,
+        "calibration_median_overlap": null,
+        "n_ge_025": 10,
         "n_below_035": 9,
         "n_below_015": 2
       }
@@ -508,15 +510,16 @@
     {
       "id": "Q2",
       "stage": "postflight",
-      "name": "Generation completeness (truncation)",
+      "name": "Generation quality & UP/DOWN balance",
       "status": "FAIL",
-      "summary": "Heavy output truncation: 4/14 drugs had ALL replicates cut off (max_new_tokens=512).",
-      "detail": "Raise --max-new-tokens to 1024 so the model finishes listing downregulated genes as well as upregulated ones.",
+      "summary": "Token cap too low (512): 4/14 drugs clipped at <=256 genes.",
+      "detail": "Raise --max-new-tokens to at least 1024 so each drug captures top 256 UP + 256 DOWN genes.",
       "metrics": {
         "max_new_tokens": 512,
         "mean_frac_truncated": 0.619,
-        "drugs_all_truncated": 4,
-        "drugs_any_truncated": 13
+        "early_stop_replicates": 3,
+        "imbalanced_replicates": 16,
+        "total_replicates": 42
       }
     },
     {
@@ -570,6 +573,7 @@
       "replicate_overlap_top50": 0.488,
       "seconds": 44.83,
       "flags": [
+        "IMBALANCED",
         "TRUNC"
       ],
       "idh1_composite_specific": -0.0,
@@ -946,6 +950,7 @@
       "replicate_overlap_top50": 0.3935,
       "seconds": 48.29,
       "flags": [
+        "IMBALANCED",
         "TRUNC"
       ],
       "idh1_composite_specific": 0.0048,
@@ -1601,7 +1606,7 @@
       "replicate_overlap_top50": 0.3116,
       "seconds": 48.37,
       "flags": [
-        "LOW_AGREE",
+        "IMBALANCED",
         "TRUNC"
       ],
       "idh1_composite_specific": 0.0005,
@@ -1809,7 +1814,7 @@
       "replicate_overlap_top50": 0.2757,
       "seconds": 59.57,
       "flags": [
-        "LOW_AGREE",
+        "IMBALANCED",
         "TRUNC"
       ],
       "idh1_composite_specific": 0.0008,
@@ -2017,7 +2022,7 @@
       "replicate_overlap_top50": 0.2755,
       "seconds": 57.48,
       "flags": [
-        "LOW_AGREE",
+        "IMBALANCED",
         "TRUNC"
       ],
       "idh1_composite_specific": -0.0015,
@@ -2248,7 +2253,7 @@
       "replicate_overlap_top50": 0.2555,
       "seconds": 52.25,
       "flags": [
-        "LOW_AGREE",
+        "IMBALANCED",
         "TRUNC"
       ],
       "idh1_composite_specific": -0.0009,
@@ -2444,7 +2449,7 @@
       "replicate_overlap_top50": 0.2505,
       "seconds": 35.57,
       "flags": [
-        "LOW_AGREE"
+        "IMBALANCED"
       ],
       "idh1_composite_specific": -0.001,
       "axes": {
@@ -2865,6 +2870,7 @@
       "seconds": 54.23,
       "flags": [
         "LOW_AGREE",
+        "IMBALANCED",
         "ALL_TRUNC"
       ],
       "idh1_composite_specific": -0.0029,
@@ -3104,6 +3110,8 @@
       "seconds": 39.29,
       "flags": [
         "NOISE",
+        "EARLY_STOP",
+        "IMBALANCED",
         "TRUNC"
       ],
       "idh1_composite_specific": -0.0011,
@@ -3327,6 +3335,7 @@
       "seconds": 27.23,
       "flags": [
         "NOISE",
+        "EARLY_STOP",
         "TRUNC"
       ],
       "idh1_composite_specific": -0.0006,

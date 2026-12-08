@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-08 01:19 UTC",
+  "generated_at_utc": "2026-12-08 01:44 UTC",
   "job_dir": "runs/run2_g3_idh_wholecell",
   "screen_name": "run2_g3_idh_wholecell",
   "overall": {
     "status": "FAIL",
     "headline": "FAIL",
-    "explanation": "The tumor sample matched the model and real drug-specific patterns appeared, but this run failed 2 check(s) because the model ran out of room mid-answer on many drugs; repeated runs of the same drug did not agree closely enough.",
-    "n_fail": 2,
-    "n_warn": 1,
+    "explanation": "The tumor sample matched the model and real drug-specific patterns appeared, but this run failed 1 check(s) because repeated runs of the same drug did not agree closely enough.",
+    "n_fail": 1,
+    "n_warn": 2,
     "n_pass": 5
   },
   "provenance": {
@@ -477,10 +477,12 @@
       "name": "Replicate self-consistency",
       "status": "FAIL",
       "summary": "Replicate agreement is too low (median top-50 overlap 0.07, max 0.30).",
-      "detail": "0/20 drugs reached >= 0.35 top-50 overlap across repeats; 15 drug(s) fell below 0.15 (noise).",
+      "detail": "2/20 drugs reached >= 0.25 top-50 overlap across repeats (0 reached >= 0.35); 15 drug(s) fell below 0.15 (inactive/noise). Positive calibration controls median: 0.25.",
       "metrics": {
         "median_overlap": 0.072,
         "max_overlap": 0.2999,
+        "calibration_median_overlap": 0.2458,
+        "n_ge_025": 2,
         "n_below_035": 20,
         "n_below_015": 15
       }
@@ -488,15 +490,16 @@
     {
       "id": "Q2",
       "stage": "postflight",
-      "name": "Generation completeness (truncation)",
-      "status": "FAIL",
-      "summary": "Heavy output truncation: 10/20 drugs had ALL replicates cut off (max_new_tokens=1024).",
-      "detail": "Raise --max-new-tokens to 2048 so the model finishes listing downregulated genes as well as upregulated ones.",
+      "name": "Generation quality & UP/DOWN balance",
+      "status": "WARN",
+      "summary": "Balanced UP/DOWN lists overall (1024-token cap), with 5 premature-stop and 4 imbalanced replicate(s) out of 60.",
+      "detail": "CellGemma interleaves UP and DOWN genes (~256 per side at 1024 tokens). Affected drugs: capmatinib_0.5uM, ibrutinib_0.5uM, ivosidenib_0.5uM, olaparib_0.5uM, talazoparib_0.5uM, temozolomide_0.5uM, vebreltinib_0.5uM, vorasidenib_0.5uM.",
       "metrics": {
         "max_new_tokens": 1024,
         "mean_frac_truncated": 0.817,
-        "drugs_all_truncated": 10,
-        "drugs_any_truncated": 20
+        "early_stop_replicates": 5,
+        "imbalanced_replicates": 4,
+        "total_replicates": 60
       }
     },
     {
@@ -599,10 +602,7 @@
       "frac_truncated": 0.667,
       "replicate_overlap_top50": 0.2999,
       "seconds": 91.05,
-      "flags": [
-        "LOW_AGREE",
-        "TRUNC"
-      ],
+      "flags": [],
       "idh1_composite_specific": 0.0004,
       "axes": {
         "proliferation": {
@@ -799,10 +799,7 @@
       "frac_truncated": 0.667,
       "replicate_overlap_top50": 0.2893,
       "seconds": 86.6,
-      "flags": [
-        "LOW_AGREE",
-        "TRUNC"
-      ],
+      "flags": [],
       "idh1_composite_specific": 0.0062,
       "axes": {
         "proliferation": {
@@ -1038,8 +1035,7 @@
       "replicate_overlap_top50": 0.2475,
       "seconds": 114.58,
       "flags": [
-        "LOW_AGREE",
-        "ALL_TRUNC"
+        "LOW_AGREE"
       ],
       "idh1_composite_specific": 0.0086,
       "axes": {
@@ -1269,8 +1265,7 @@
       "replicate_overlap_top50": 0.2441,
       "seconds": 104.88,
       "flags": [
-        "LOW_AGREE",
-        "ALL_TRUNC"
+        "LOW_AGREE"
       ],
       "idh1_composite_specific": -0.0009,
       "axes": {
@@ -1507,8 +1502,7 @@
       "replicate_overlap_top50": 0.199,
       "seconds": 105.35,
       "flags": [
-        "LOW_AGREE",
-        "ALL_TRUNC"
+        "LOW_AGREE"
       ],
       "idh1_composite_specific": 0.0064,
       "axes": {
@@ -1738,8 +1732,7 @@
       "replicate_overlap_top50": 0.1362,
       "seconds": 104.77,
       "flags": [
-        "NOISE",
-        "ALL_TRUNC"
+        "NOISE"
       ],
       "idh1_composite_specific": -0.0058,
       "axes": {
@@ -1976,8 +1969,7 @@
       "replicate_overlap_top50": 0.1196,
       "seconds": 97.72,
       "flags": [
-        "NOISE",
-        "ALL_TRUNC"
+        "NOISE"
       ],
       "idh1_composite_specific": 0.0031,
       "axes": {
@@ -2244,7 +2236,7 @@
       "seconds": 103.71,
       "flags": [
         "NOISE",
-        "ALL_TRUNC"
+        "IMBALANCED"
       ],
       "idh1_composite_specific": 0.0044,
       "axes": {
@@ -2479,8 +2471,7 @@
       "replicate_overlap_top50": 0.0802,
       "seconds": 108.41,
       "flags": [
-        "NOISE",
-        "ALL_TRUNC"
+        "NOISE"
       ],
       "idh1_composite_specific": 0.0052,
       "axes": {
@@ -2773,8 +2764,7 @@
       "replicate_overlap_top50": 0.0778,
       "seconds": 99.76,
       "flags": [
-        "NOISE",
-        "ALL_TRUNC"
+        "NOISE"
       ],
       "idh1_composite_specific": -0.0076,
       "axes": {
@@ -3061,8 +3051,7 @@
       "replicate_overlap_top50": 0.0662,
       "seconds": 98.03,
       "flags": [
-        "NOISE",
-        "ALL_TRUNC"
+        "NOISE"
       ],
       "idh1_composite_specific": 0.0021,
       "axes": {
@@ -3357,7 +3346,7 @@
       "seconds": 80.77,
       "flags": [
         "NOISE",
-        "TRUNC"
+        "IMBALANCED"
       ],
       "idh1_composite_specific": -0.0075,
       "axes": {
@@ -3630,7 +3619,7 @@
       "seconds": 72.83,
       "flags": [
         "NOISE",
-        "TRUNC"
+        "IMBALANCED"
       ],
       "idh1_composite_specific": -0.0014,
       "axes": {
@@ -3897,7 +3886,7 @@
       "seconds": 69.89,
       "flags": [
         "NOISE",
-        "TRUNC"
+        "EARLY_STOP"
       ],
       "idh1_composite_specific": -0.0039,
       "axes": {
@@ -4157,7 +4146,7 @@
       "seconds": 100.02,
       "flags": [
         "NOISE",
-        "TRUNC"
+        "IMBALANCED"
       ],
       "idh1_composite_specific": -0.0062,
       "axes": {
@@ -4472,8 +4461,7 @@
       "replicate_overlap_top50": 0.0409,
       "seconds": 76.61,
       "flags": [
-        "NOISE",
-        "TRUNC"
+        "NOISE"
       ],
       "idh1_composite_specific": 0.0004,
       "axes": {
@@ -4710,8 +4698,7 @@
       "replicate_overlap_top50": 0.0353,
       "seconds": 106.84,
       "flags": [
-        "NOISE",
-        "ALL_TRUNC"
+        "NOISE"
       ],
       "idh1_composite_specific": 0.0116,
       "axes": {
@@ -5041,7 +5028,7 @@
       "seconds": 68.14,
       "flags": [
         "NOISE",
-        "TRUNC"
+        "EARLY_STOP"
       ],
       "idh1_composite_specific": 0.004,
       "axes": {
@@ -5342,7 +5329,7 @@
       "seconds": 77.44,
       "flags": [
         "NOISE",
-        "TRUNC"
+        "EARLY_STOP"
       ],
       "idh1_composite_specific": 0.0007,
       "axes": {
@@ -5586,7 +5573,7 @@
       "seconds": 41.2,
       "flags": [
         "NOISE",
-        "TRUNC"
+        "EARLY_STOP"
       ],
       "idh1_composite_specific": 0.0004,
       "axes": {

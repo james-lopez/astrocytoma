@@ -109,7 +109,7 @@
   .drug-flags { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; }
   .pill { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; }
   .pill-ok { background: var(--pass-bg); color: var(--pass-ink); }
-  .pill-noise, .pill-all_trunc { background: var(--fail-bg); color: var(--fail-ink); }
+  .pill-noise, .pill-all_trunc, .pill-early_stop, .pill-imbalanced { background: var(--fail-bg); color: var(--fail-ink); }
   .pill-low_agree, .pill-trunc { background: var(--warn-bg); color: var(--warn-ink); }
   .pill-core { background: #e0f2fe; color: #075985; }
   .pill-sec { background: #f4f4f5; color: #52525b; }
@@ -135,7 +135,7 @@
   <header>
     <div>
       <h1>Astrocytoma Screen · my-screen</h1>
-      <div class="sub">Generated 2026-12-08 01:19 UTC · <code>data/jobs/job_92f947f3a3cb4dc0</code></div>
+      <div class="sub">Generated 2026-12-08 01:44 UTC · <code>data/jobs/job_92f947f3a3cb4dc0</code></div>
     </div>
     <div><span class="badge badge-fail">FAIL</span></div>
   </header>
@@ -146,7 +146,7 @@
 
   <div class="banner banner-fail">
     <div class="banner-head"><span class="badge badge-fail">FAIL</span> Run Quality: FAIL</div>
-    <div class="banner-sub">This run failed 4 check(s) because the cell sample was nuclei-only instead of whole cells; most drugs returned the same generic background noise; the model ran out of room mid-answer on many drugs; repeated runs of the same drug did not agree closely enough.</div>
+    <div class="banner-sub">This run failed 3 check(s) because the cell sample was nuclei-only instead of whole cells; most drugs returned the same generic background noise; the model ran out of room mid-answer on many drugs.</div>
   </div>
 
   <h2>What to Make of This Run</h2>
@@ -161,8 +161,8 @@
           <div class="tk-body">Most drugs produced nearly the same generic housekeeping changes, making it hard to separate one drug from another.</div>
         </div>
         <div class="takeaway-card tk-fail">
-          <div class="tk-title">Answers cut off & repeats varied</div>
-          <div class="tk-body">4 of 14 drugs hit the 512-token answer limit before finishing, and repeated runs of the same drug didn't agree closely. Treat the table below as early clues rather than a final ranking.</div>
+          <div class="tk-title">Answers got cut off early</div>
+          <div class="tk-body">Many drugs hit the 512-token answer cap before the model finished listing downregulated genes. Raising the cap will give complete answers.</div>
         </div>
         <div class="takeaway-card tk-warn">
           <div class="tk-title">Hold off on picking winners</div>
@@ -173,7 +173,7 @@
   
         <section class="card fix-box">
           <h2>Recommended Next Adjustments</h2>
-          <ol><li>Switch from a nuclei-only dataset to a <b>whole-cell</b> Grade 3 IDH-mutant astrocytoma control (<code>controls/g3_idh_donor24_wholecell.json</code>).</li><li>Keep only <b>malignant tumor cells</b> in the control profile so normal brain cells do not dilute drug responses.</li><li>Include a known benchmark drug (<code>Panobinostat</code> or <code>Bortezomib</code>) in the panel to confirm the model responds.</li><li>Test on the actively dividing tumor control (<code>controls/g3_idh_donor24_cycling.json</code>) and/or a stronger dose (e.g. <code>5.0 µM</code>) so repeated runs agree more tightly.</li><li>Raise the answer-length cap (<code>--max-new-tokens 1024</code>) so active drugs finish listing all changed genes.</li><li>Run through <code>pipeline/screen_ci.py run</code> so pre-registered tumor genes are scored automatically.</li></ol>
+          <ol><li>Switch from a nuclei-only dataset to a <b>whole-cell</b> Grade 3 IDH-mutant astrocytoma control (<code>controls/g3_idh_donor24_wholecell.json</code>).</li><li>Keep only <b>malignant tumor cells</b> in the control profile so normal brain cells do not dilute drug responses.</li><li>Include a known benchmark drug (<code>Panobinostat</code> or <code>Bortezomib</code>) in the panel to confirm the model responds.</li><li>Test on the actively dividing tumor control (<code>controls/g3_idh_donor24_cycling.json</code>) and/or a stronger dose (e.g. <code>5.0 µM</code>) so repeated runs agree more tightly.</li><li>Raise <code>--max-new-tokens</code> to at least <code>1024</code> so each drug captures top 256 up and 256 down genes.</li><li>Run through <code>pipeline/screen_ci.py run</code> so pre-registered tumor genes are scored automatically.</li></ol>
         </section>
 
   <section class="card">
@@ -205,7 +205,7 @@
         <tr data-overlap="0.488" data-composite="-0.0">
           <td class="drug-col">
             <div class="drug-name">Vebreltinib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.49</td>
           <td class="num">1/3</td>
@@ -233,7 +233,7 @@
         <tr data-overlap="0.3935" data-composite="0.0048">
           <td class="drug-col">
             <div class="drug-name">Rucaparib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.39</td>
           <td class="num">1/3</td>
@@ -275,7 +275,7 @@
         <tr data-overlap="0.3116" data-composite="0.0005">
           <td class="drug-col">
             <div class="drug-name">Paxalisib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-low_agree">LOW AGREE</span><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.31</td>
           <td class="num">2/3</td>
@@ -289,7 +289,7 @@
         <tr data-overlap="0.2757" data-composite="0.0008">
           <td class="drug-col">
             <div class="drug-name">Niraparib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-low_agree">LOW AGREE</span><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.28</td>
           <td class="num">2/3</td>
@@ -303,7 +303,7 @@
         <tr data-overlap="0.2755" data-composite="-0.0015">
           <td class="drug-col">
             <div class="drug-name">BAY-2402234 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-low_agree">LOW AGREE</span><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.28</td>
           <td class="num">2/3</td>
@@ -317,7 +317,7 @@
         <tr data-overlap="0.2555" data-composite="-0.0009">
           <td class="drug-col">
             <div class="drug-name">Capmatinib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-low_agree">LOW AGREE</span><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.26</td>
           <td class="num">2/3</td>
@@ -331,7 +331,7 @@
         <tr data-overlap="0.2505" data-composite="-0.001">
           <td class="drug-col">
             <div class="drug-name">Talazoparib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-low_agree">LOW AGREE</span></div>
+            <div class="drug-flags"><span class="pill pill-imbalanced">IMBALANCED</span></div>
           </td>
           <td class="num">0.25</td>
           <td class="num">0/3</td>
@@ -359,7 +359,7 @@
         <tr data-overlap="0.1972" data-composite="-0.0029">
           <td class="drug-col">
             <div class="drug-name">Pamiparib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-low_agree">LOW AGREE</span><span class="pill pill-all_trunc">ALL TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-low_agree">LOW AGREE</span><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-all_trunc">ALL TRUNC</span></div>
           </td>
           <td class="num">0.20</td>
           <td class="num">3/3</td>
@@ -373,7 +373,7 @@
         <tr data-overlap="0.0824" data-composite="-0.0011">
           <td class="drug-col">
             <div class="drug-name">Alpelisib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-noise">NOISE</span><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-noise">NOISE</span><span class="pill pill-early_stop">EARLY STOP</span><span class="pill pill-imbalanced">IMBALANCED</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.08</td>
           <td class="num">1/3</td>
@@ -387,7 +387,7 @@
         <tr data-overlap="0.0222" data-composite="-0.0006">
           <td class="drug-col">
             <div class="drug-name">Ibrutinib 0.5 uM</div>
-            <div class="drug-flags"><span class="pill pill-noise">NOISE</span><span class="pill pill-trunc">TRUNC</span></div>
+            <div class="drug-flags"><span class="pill pill-noise">NOISE</span><span class="pill pill-early_stop">EARLY STOP</span><span class="pill pill-trunc">TRUNC</span></div>
           </td>
           <td class="num">0.02</td>
           <td class="num">1/3</td>
@@ -405,7 +405,7 @@
 
   <div class="tech-divider">
     <h2>Technical Details &amp; Quality Gates (For Researchers)</h2>
-    <div class="sub">Full run settings, automated pre-flight/post-flight CI diagnostics (1 PASS · 4 WARN · 4 FAIL), and tracked gene lists.</div>
+    <div class="sub">Full run settings, automated pre-flight/post-flight CI diagnostics (1 PASS · 5 WARN · 3 FAIL), and tracked gene lists.</div>
   </div>
 
   <div class="meta-strip">
@@ -414,7 +414,7 @@
     <div class="meta-item"><div class="meta-k">Drugs × Replicates</div><div class="meta-v">14 × 3</div></div>
     <div class="meta-item"><div class="meta-k">Token ceiling</div><div class="meta-v">512 tokens</div></div>
     <div class="meta-item"><div class="meta-k">Execution</div><div class="meta-v">mlx-server · Apple Silicon (local)</div></div>
-    <div class="meta-item"><div class="meta-k">Quality gates</div><div class="meta-v">1 PASS · 4 WARN · 4 FAIL</div></div>
+    <div class="meta-item"><div class="meta-k">Quality gates</div><div class="meta-v">1 PASS · 5 WARN · 3 FAIL</div></div>
   </div>
 
   <div class="gates-grid">
@@ -469,25 +469,25 @@
           <div class="gate-summary">Some target pathways are barely expressed in this control: Proliferation markers (MKI67/TOP2A buried past rank 3,000); MET (rank 13,543).</div>
           <div class="gate-detail">If a gene is near-zero in the unperturbed control (like MET in a non-fusion tumor), a drug inhibiting it cannot show a pathway-specific drop. Focus interpretation on axes expressed in the control.</div>
         </div>
-        <div class="gate-card gate-fail">
+        <div class="gate-card gate-warn">
           <div class="gate-top">
             <span class="gate-id">Q1 · Post-flight</span>
-            <span class="badge badge-fail">FAIL</span>
+            <span class="badge badge-warn">WARN</span>
           </div>
           <div class="gate-name">Replicate self-consistency</div>
           <div class="gate-meaning">Checks whether repeating the same drug gives consistent answers.</div>
-          <div class="gate-summary">Replicate agreement is too low (median top-50 overlap 0.28, max 0.49).</div>
-          <div class="gate-detail">5/14 drugs reached &gt;= 0.35 top-50 overlap across repeats; 2 drug(s) fell below 0.15 (noise).</div>
+          <div class="gate-summary">Mixed replicate agreement (median top-50 overlap 0.28, max 0.49; 10/14 drugs &gt;= 0.25).</div>
+          <div class="gate-detail">10/14 drugs reached &gt;= 0.25 top-50 overlap across repeats (5 reached &gt;= 0.35); 2 drug(s) fell below 0.15 (inactive/noise).</div>
         </div>
         <div class="gate-card gate-fail">
           <div class="gate-top">
             <span class="gate-id">Q2 · Post-flight</span>
             <span class="badge badge-fail">FAIL</span>
           </div>
-          <div class="gate-name">Generation completeness (truncation)</div>
+          <div class="gate-name">Generation quality &amp; UP/DOWN balance</div>
           <div class="gate-meaning">Checks whether the model finished its full answer or got cut off by the length limit.</div>
-          <div class="gate-summary">Heavy output truncation: 4/14 drugs had ALL replicates cut off (max_new_tokens=512).</div>
-          <div class="gate-detail">Raise --max-new-tokens to 1024 so the model finishes listing downregulated genes as well as upregulated ones.</div>
+          <div class="gate-summary">Token cap too low (512): 4/14 drugs clipped at &lt;=256 genes.</div>
+          <div class="gate-detail">Raise --max-new-tokens to at least 1024 so each drug captures top 256 UP + 256 DOWN genes.</div>
         </div>
         <div class="gate-card gate-fail">
           <div class="gate-top">

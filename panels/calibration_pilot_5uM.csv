@@ -1,0 +1,6 @@
+id,type,name,smiles,concentration,unit,genes,text,moa
+panobinostat_5uM,drug,Panobinostat,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1,5.0,uM,,,positive control; pan-HDAC inhibitor; PubChem CID 6918837
+bortezomib_5uM,drug,Bortezomib,CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O,5.0,uM,,,positive control; proteasome inhibitor; PubChem CID 387447
+decitabine_5uM,drug,Decitabine,Nc1ncn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)n1,5.0,uM,,,DNMT1 hypomethylator; G-CIMP target; PubChem CID 451668
+bay2402234_5uM,drug,BAY-2402234,CCn1c(CO)nn(-c2cc(O[C@@H](C)C(F)(F)F)c(C(=O)Nc3c(F)cccc3Cl)cc2F)c1=O,5.0,uM,,,DHODH inhibitor; IDH-mutant glioma lead; PubChem CID 134470179
+ibrutinib_5uM,drug,Ibrutinib,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1,5.0,uM,,,negative/off-target comparator; BTK inhibitor; PubChem CID 24821094
