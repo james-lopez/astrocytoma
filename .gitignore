@@ -23,6 +23,7 @@ __pycache__/
 .DS_Store
 # local tooling
 .claude/
+.env.local
 # never commit clinical, imaging, or document files
 *.pdf
 *.dcm

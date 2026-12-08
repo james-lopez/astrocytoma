@@ -1311,6 +1311,20 @@ function toggleNoise() {{
 
 # ------------------------------------------------------------------ CLI commands
 
+def _open_in_browser(target: str | Path) -> None:
+    browser = os.environ.get("ASTROCYTOMA_BROWSER", "").strip()
+    if not browser:
+        env_local = ROOT / ".env.local"
+        if env_local.is_file():
+            for line in env_local.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line.startswith("ASTROCYTOMA_BROWSER="):
+                    browser = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    break
+    cmd = ["open", "-a", browser, str(target)] if browser else ["open", str(target)]
+    subprocess.run(cmd, check=False)
+
+
 def print_gates(gates: list[GateResult] | list[dict[str, Any]]) -> None:
     print(f"\n{'ID':<4} {'STAGE':<10} {'STATUS':<6} {'GATE':<34} SUMMARY")
     print("-" * 110)
@@ -1348,7 +1362,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     print(f"Report JSON: {out_json}")
 
     if args.open:
-        subprocess.run(["open", str(out_html)], check=False)
+        _open_in_browser(out_html)
     return 0
 
 
@@ -1418,7 +1432,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(f"\nOVERALL: {report['overall']['status']} — {report['overall']['explanation']}")
     print(f"Report HTML: {out_html}")
     if args.open:
-        subprocess.run(["open", str(out_html)], check=False)
+        _open_in_browser(out_html)
     return 0
 
 

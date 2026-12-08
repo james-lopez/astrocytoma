@@ -430,7 +430,13 @@ def start(domain, target, open_browser, yes=False, bits=None):
             raise
     print(f"CellGemma is running at {URL}\nStop it with ./stop.sh when you are done: the model stays in memory until then.")
     if open_browser:
-        subprocess.run(["open", URL], check=True)
+        browser = os.environ.get("ASTROCYTOMA_BROWSER", "").strip()
+        if not browser and (ROOT / ".env.local").is_file():
+            for line in (ROOT / ".env.local").read_text(encoding="utf-8").splitlines():
+                if line.strip().startswith("ASTROCYTOMA_BROWSER="):
+                    browser = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    break
+        subprocess.run(["open", "-a", browser, URL] if browser else ["open", URL], check=True)
 
 
 def status(target):
