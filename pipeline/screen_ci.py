@@ -542,7 +542,7 @@ def analyze_screen(
             if max_tot >= 200 and tot < 25:
                 n_early_stop_reps += 1
                 early_stop_drugs.add(pid)
-            elif tot >= 100 and (min(nu, nd) / max(nu, nd, 1)) < 0.20:
+            elif tot >= 100 and min(nu, nd) < 10:
                 n_imbalanced_reps += 1
                 imbalanced_drugs.add(pid)
 
