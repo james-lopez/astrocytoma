@@ -1,0 +1,15 @@
+{#- CellGemma chat template for mlx_lm.server (--chat-template).
+    google/cellgemma-e4b ships no chat template. This one renders a single user message
+    exactly as the model card requires:
+        <bos><|turn>user\n{prompt}<turn|>\n<|turn>model\n
+    so /v1/chat/completions produces the same tokens as Google's reference code.
+    The content is not trimmed: CellGemma prompts end with "Target: " (trailing space).
+    Requests should also send "stop": ["<turn|>"]. -#}
+{%- if messages | length != 1 or messages[0]['role'] != 'user' -%}
+{{- raise_exception('CellGemma is not a chat model. Send exactly one user message containing a complete CellGemma prompt (no system prompt, no conversation history).') -}}
+{%- endif -%}
+{%- set content = messages[0]['content'] -%}
+{%- if content is not string -%}
+{%- set content = content | map(attribute='text') | join('') -%}
+{%- endif -%}
+{{- bos_token + '<|turn>user\n' + content + '<turn|>\n<|turn>model\n' -}}

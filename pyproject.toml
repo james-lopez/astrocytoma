@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cellgemma-kit"
+version = "0.1.0"
+description = "Local Apple Silicon CellGemma perturbation screening and CI audit pipeline for IDH1-mutant astrocytoma. Research use only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+  # Toolkit
+  "numpy>=1.26",
+  "safetensors>=0.4",
+  "huggingface_hub>=0.30",
+  "httpx>=0.27",
+  # Apple silicon inference. mlx-lm >= 0.31.3 supports Gemma 4 E4B (Per-Layer Embeddings, KV sharing).
+  "mlx-lm>=0.31.3",
+  # Web app
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "python-multipart>=0.0.9",
+  # Single-cell .h5ad data
+  "anndata>=0.10",
+  "scipy>=1.11",
+  "pandas>=2.0",
+  # RDKit canonical SMILES
+  "rdkit>=2024.3",
+]
+
+[project.scripts]
+cellgemma = "cellgemma_kit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cellgemma_kit"]

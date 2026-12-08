@@ -1,0 +1,64 @@
+{
+  "name": "IDH1 R132H Astrocytoma Readout Axes",
+  "description": "Pre-registered transcriptional axes for in silico screening on IDH1 R132H astrocytoma control profiles. Each axis specifies the genes to track and the desired therapeutic direction ('up' or 'down'). Research hypotheses only.",
+  "axes": [
+    {
+      "id": "proliferation",
+      "label": "Proliferation / Cell Cycle",
+      "desired_direction": "down",
+      "include_in_idh1_composite": true,
+      "rationale": "IDH-mutant grade 3 astrocytoma exhibits elevated mitotic activity. Drugs that suppress mitotic / S-phase genes are cytostatic/cytotoxic candidates.",
+      "genes": ["MKI67", "TOP2A", "PCNA", "CDK1", "CCNB1", "CCNA2", "BIRC5", "AURKA", "RRM2", "TYMS"]
+    },
+    {
+      "id": "idh_stem_opc",
+      "label": "IDH1 Stem / OPC Lock-in",
+      "desired_direction": "down",
+      "include_in_idh1_composite": true,
+      "rationale": "2-HG produced by IDH1 R132H blocks glial differentiation and keeps malignant cells in undifferentiated stem/OPC-like states.",
+      "genes": ["SOX2", "OLIG1", "OLIG2", "PDGFRA", "ASCL1", "DLL3", "HES6", "NES", "BCAN", "CSPG4"]
+    },
+    {
+      "id": "glial_diff",
+      "label": "Glial Differentiation",
+      "desired_direction": "up",
+      "include_in_idh1_composite": true,
+      "rationale": "Pushing IDH-mutant glioma cells toward mature astrocytic/glial expression programs opposes the 2-HG differentiation block.",
+      "genes": ["GFAP", "AQP4", "SLC1A3", "APOE", "CLU", "S100B", "ALDOC", "CST3"]
+    },
+    {
+      "id": "immune_visibility",
+      "label": "Immune Visibility (MHC-I / IFN)",
+      "desired_direction": "up",
+      "include_in_idh1_composite": true,
+      "rationale": "IDH-mutant tumors suppress antigen presentation via 2-HG, making them immune-cold. Increasing MHC-I and antigen-processing genes tests immune-sensitization hypotheses.",
+      "genes": ["HLA-A", "HLA-B", "HLA-C", "B2M", "TAP1", "TAP2", "PSMB8", "PSMB9", "IRF1", "STAT1"]
+    },
+    {
+      "id": "stress_cytostasis",
+      "label": "Growth Arrest / Nucleotide Stress",
+      "desired_direction": "up",
+      "include_in_idh1_composite": true,
+      "rationale": "Tracks p53-independent integrated stress response and growth arrest (key readout for DHODH inhibition like BAY-2402234 and DNA-damaging agents).",
+      "genes": ["CDKN1A", "GDF15", "ATF4", "DDIT3", "MDM2", "BBC3", "PMAIP1", "BTG2", "SESN2"]
+    },
+    {
+      "id": "pi3k_mtor",
+      "label": "PI3K / mTOR / Glycolysis",
+      "desired_direction": "down",
+      "include_in_idh1_composite": false,
+      "rationale": "Tracks downstream PI3K/AKT/mTOR and glycolytic transcriptional output relevant to PIK3CA H1047R (secondary axis; requires active PI3K signaling in control).",
+      "genes": ["CCND1", "MYC", "LDHA", "HK2", "SLC2A1", "VEGFA", "EIF4EBP1", "RPS6KB1"]
+    },
+    {
+      "id": "met_signaling",
+      "label": "MET / MAPK Pathway",
+      "desired_direction": "down",
+      "include_in_idh1_composite": false,
+      "rationale": "Tracks MET and downstream MAPK transcriptional targets. Only interpretable if the control cell actually expresses MET / carries a MET fusion.",
+      "genes": ["MET", "DUSP6", "ETV4", "ETV5", "SPRY2", "SPRY4", "FOSL1"]
+    }
+  ],
+  "positive_control_drugs": ["panobinostat", "bortezomib", "vorinostat", "doxorubicin", "trametinib"],
+  "negative_control_drugs": ["ibrutinib", "tirabrutinib", "dexamethasone"]
+}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CellGemma on Mac</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="16" fill="none" stroke="#8FA3F0" stroke-width="2"/>
+      <circle cx="14" cy="16" r="6" fill="#3B5BDB"/>
+      <circle cx="24.5" cy="23" r="2.5" fill="#8FA3F0"/>
+      <circle cx="24" cy="12" r="1.6" fill="#8FA3F0"/>
+    </svg>
+    <div class="signpost">
+      <span class="signpost-title">CellGemma on Mac</span>
+      <span class="signpost-sub">In silico perturbation response prediction, running locally with MLX</span>
+    </div>
+    <span class="model-pill" title="The model running on this Mac"><span id="modelName">local MLX model</span></span>
+  </div>
+</header>
+
+<div class="notice" role="note">
+  <strong>Research use only.</strong> Predictions are hypotheses that need laboratory validation. Do not use them for
+  clinical diagnosis, patient care or medical decisions. Everything runs on this Mac: your inputs and results stay here.
+</div>
+<div class="notice notice--mock" id="mockBanner" hidden role="alert">
+  <strong>Mock mode:</strong> this app is not connected to the model. Results below are random placeholders, not predictions.
+</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" class="tab active" data-tab="predict" aria-selected="true">Predict</button>
+  <button role="tab" class="tab" data-tab="screens" aria-selected="false">Screens</button>
+  <button role="tab" class="tab" data-tab="controls" aria-selected="false">Control profiles</button>
+  <button role="tab" class="tab" data-tab="help" aria-selected="false">API and help</button>
+</nav>
+
+<main>
+<!-- ============================================================ PREDICT -->
+<section id="tab-predict" class="panel" role="tabpanel">
+  <div class="grid">
+    <form id="predictForm" class="card">
+      <h2>Perturbation</h2>
+      <label>Type
+        <select name="ptype" id="ptype">
+          <option value="drug">Small molecule</option>
+          <option value="knockdown">CRISPRi gene knockdown</option>
+          <option value="activation">CRISPRa gene activation</option>
+          <option value="cytokine">Cytokine</option>
+          <option value="clinical">Clinical treatment</option>
+          <option value="raw">Pre-formatted text (advanced)</option>
+        </select>
+      </label>
+      <div class="ptype-fields" data-for="drug">
+        <label>Drug name <input name="drug_name" value="Panobinostat"></label>
+        <label>SMILES <span class="hint">use a verified SMILES, for example from PubChem</span>
+          <input name="smiles" value="Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1"></label>
+        <div class="row">
+          <label>Concentration <input name="concentration" value="0.5"></label>
+          <label>Unit <select name="unit"><option>uM</option><option>nM</option><option>mM</option></select></label>
+        </div>
+      </div>
+      <div class="ptype-fields" data-for="knockdown activation cytokine" hidden>
+        <label>Gene symbol(s) <span class="hint">HGNC symbols; separate with + for a combination</span>
+          <input name="genes" value="MYC"></label>
+      </div>
+      <div class="ptype-fields" data-for="clinical" hidden>
+        <label>Treatment name <input name="treatment" placeholder="e.g. anti-PD-1"></label>
+      </div>
+      <div class="ptype-fields" data-for="raw" hidden>
+        <label>Perturbation text <textarea name="rawtext" rows="5"></textarea></label>
+      </div>
+
+      <h2>Control cells</h2>
+      <label>Decoder (dataset context)
+        <select name="decoder" id="decoder"></select>
+      </label>
+      <p class="hint" id="decoderHint"></p>
+      <label>Control profile
+        <select name="control" id="controlSelect"></select>
+      </label>
+      <p class="hint">CellGemma uses a fixed prompt built from this perturbation, the control profile and the dataset baseline.</p>
+      <button type="button" id="previewPrompt" class="btn btn--secondary btn--small"
+              aria-controls="promptPreview" aria-expanded="false">Preview prompt</button>
+      <pre id="promptPreview" aria-label="Generated user prompt" tabindex="0" hidden></pre>
+
+      <h2>Sampling</h2>
+      <label>Run mode
+        <select id="runMode">
+          <option value="quick">Quick</option>
+          <option value="research">Research</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Model samples <input name="replicates" type="number" required min="1" max="5" value="3"></label>
+        <label>Tokens per sample <input name="max_new_tokens" type="number" required min="16" max="2048" value="1024"></label>
+      </div>
+      <label id="seedField">Base seed <input name="seed" type="number" min="0" max="2147483647"></label>
+      <p class="hint" id="samplingHint" aria-live="polite"></p>
+      <label id="vectorField"><input type="checkbox" name="vectors"> Include all decoded genes in JSON</label>
+      <label>Readout genes <span class="hint">optional, e.g. GPNMB CD274</span><input name="readout" placeholder=""></label>
+      <button class="btn btn--primary" type="submit" id="predictBtn">Run prediction</button>
+      <p class="hint">Keep this tab open until the prediction finishes. Use Screens for queued jobs.</p>
+    </form>
+
+    <div class="card results" id="predictResults">
+      <h2>Results</h2>
+      <p class="muted" id="predictStatus">Run a prediction to see the ranked genes here.</p>
+      <div id="predictSummary"></div>
+      <figure id="chartWrap" hidden>
+        <figcaption>Top predicted changes (mean log-fold change across replicates). Bars to the right are up-regulated,
+          to the left down-regulated.</figcaption>
+        <div id="chart"></div>
+      </figure>
+      <div id="readouts"></div>
+      <div class="table-wrap"><table id="geneTable" hidden></table></div>
+      <div class="row" id="downloads" hidden>
+        <button class="btn btn--secondary" id="dlCsv" type="button">Download top genes (CSV)</button>
+        <button class="btn btn--secondary" id="dlJson" type="button">Download JSON (with provenance)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SCREENS -->
+<section id="tab-screens" class="panel" role="tabpanel" hidden>
+  <div class="grid">
+    <form id="screenForm" class="card">
+      <h2>New screen</h2>
+      <label>Name <input name="job_name" value="my-screen"></label>
+      <label>Perturbations CSV <span class="hint">columns: id, type, name, smiles, concentration, unit, genes, text</span>
+        <input type="file" name="file" accept=".csv,text/csv" required></label>
+      <p class="hint"><a href="#" id="exampleCsv">Download an example CSV</a></p>
+      <label>Decoder <select name="decoder" id="screenDecoder"></select></label>
+      <label>Control profile <select name="control" id="screenControl"></select></label>
+      <div class="row">
+        <label>Replicates <input name="replicates" type="number" min="1" max="20" value="3"></label>
+        <label>Max new tokens <input name="max_new_tokens" type="number" min="64" max="8192" step="64" value="512"></label>
+      </div>
+      <p class="hint">Samples run one at a time: rows &times; replicates in total. Plan on very roughly half a minute to a
+        minute per sample at 512 tokens, depending on your Mac. You can close this tab; the screen keeps running
+        until you stop the app.</p>
+      <label>Readout genes <span class="hint">consistency scores require at least two model samples per row</span>
+        <input name="readout_genes" placeholder="e.g. GPNMB"></label>
+      <label>Seed <span class="hint">optional, for reproducibility</span><input name="seed" type="number" min="0" max="2147483647"></label>
+      <button class="btn btn--primary" type="submit">Submit screen</button>
+    </form>
+    <div class="card">
+      <div class="row space-between">
+        <h2>Screens</h2>
+        <button class="btn btn--secondary btn--small" id="refreshJobs" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap"><table id="jobsTable"></table></div>
+      <div id="jobDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTROLS -->
+<section id="tab-controls" class="panel" role="tabpanel" hidden>
+  <div class="grid">
+    <form id="h5adForm" class="card">
+      <h2>Build a control profile from your data</h2>
+      <p>Choose an <code>.h5ad</code> file with <strong>raw counts</strong>. The app pseudobulks the control cells, keeps
+        the decoder's protein-coding genes, normalizes to the decoder's library depth and applies log1p. The file is
+        read on this Mac only, and the app's temporary copy is deleted as soon as the profile is built.</p>
+      <label>File <input type="file" name="file" accept=".h5ad" required></label>
+      <label>Decoder <select name="decoder" id="h5adDecoder"></select></label>
+      <div class="row">
+        <label>Control column (obs) <input name="control_key" placeholder="e.g. treatment"></label>
+        <label>Control value(s) <input name="control_values" placeholder="e.g. DMSO"></label>
+      </div>
+      <div class="row">
+        <label>Counts layer <input name="layer" placeholder="blank = X"></label>
+        <label>Gene symbol column (var) <input name="gene_symbol_column" placeholder="if var names are Ensembl IDs"></label>
+      </div>
+      <label>Mode
+        <select name="mode"><option value="pool">One pooled profile</option><option value="micro">Micro-pseudobulks (one per k cells)</option></select>
+      </label>
+      <button class="btn btn--primary" type="submit">Build profile</button>
+      <p class="hint">Very large files: run <code>cellgemma preprocess</code> in a terminal and add the small JSON instead.</p>
+    </form>
+    <div class="card">
+      <h2>Saved profiles</h2>
+      <label>Add a profile JSON <input type="file" id="jsonProfile" accept=".json"></label>
+      <div class="table-wrap"><table id="controlsTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HELP -->
+<section id="tab-help" class="panel" role="tabpanel" hidden>
+  <div class="card prose">
+    <h2>Using the API</h2>
+    <p>Everything this page does is available from scripts and notebooks while the app is running. See the
+      <a href="docs" target="_blank">interactive API reference</a>. No key or login is needed: the app only answers
+      requests made on this Mac.</p>
+    <pre><code id="curlExample"></code></pre>
+    <h3>Python</h3>
+    <pre><code>import httpx
+r = httpx.post("http://127.0.0.1:18792/v1/predict", timeout=1800,
+    json={"perturbation": {"type": "knockdown", "genes": ["MYC"]},
+          "control": {"decoder": "k562", "bundled_cell": 0},
+          "sampling": {"replicates": 3, "max_new_tokens": 1024, "seed": 42}})
+for row in r.json()["top_genes"][:10]:
+    print(row["direction"], row["gene"], row["mean_lfc"])</code></pre>
+    <h3>R</h3>
+    <pre><code>library(curl); library(jsonlite)
+h <- new_handle()
+handle_setheaders(h, "Content-Type" = "application/json")
+handle_setopt(h, timeout = 3600, postfields = toJSON(auto_unbox = TRUE, list(
+  perturbation = list(type = "knockdown", genes = list("MYC")),
+  control = list(decoder = "k562", bundled_cell = 0),
+  sampling = list(replicates = 3, max_new_tokens = 1024, seed = 42))))
+res <- fromJSON(rawToChar(curl_fetch_memory("http://127.0.0.1:18792/v1/predict", handle = h)$content))
+head(res$top_genes)</code></pre>
+    <p>Use <code>POST /v1/prompt</code> to inspect the exact prompt for a perturbation, or run
+      <code>pipeline/screen_ci.py</code> for pre-flight validation and CI audit reports.</p>
+    <h3>Good practice</h3>
+    <ul>
+      <li>Outputs are sampled (temperature 0.7). Run at least 3 replicates and look at genes that recur.</li>
+      <li>Pick the decoder that matches your assay and cell context. Decoders do not transfer between assay types.</li>
+      <li>Compare the perturbation-specific residual with the total log-fold change, which includes a shared mean shift.</li>
+      <li>Record the provenance JSON (model, decoder, control, sampling, seed) with any result you publish.</li>
+      <li>Quantized MLX weights can differ from the full-precision model. Confirm important findings at higher
+        precision or in the lab.</li>
+    </ul>
+    <p id="limits" class="muted"></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>CellGemma (<a href="https://huggingface.co/google/cellgemma-e4b">google/cellgemma-e4b</a>, Apache 2.0) is a
+    Google DeepMind model. This app runs it on Apple silicon with MLX. Research use only.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

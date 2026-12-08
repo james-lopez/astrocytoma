@@ -1,0 +1,21 @@
+id,type,name,smiles,concentration,unit,genes,text,moa
+panobinostat_0.5uM,drug,Panobinostat,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1,0.5,uM,,,positive control; pan-HDAC inhibitor; PubChem CID 6918837
+bortezomib_0.5uM,drug,Bortezomib,CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O,0.5,uM,,,positive control; proteasome inhibitor; PubChem CID 387447
+bay2402234_0.5uM,drug,BAY-2402234,CCn1c(CO)nn(-c2cc(O[C@@H](C)C(F)(F)F)c(C(=O)Nc3c(F)cccc3Cl)cc2F)c1=O,0.5,uM,,,DHODH inhibitor; IDH-mutant glioma lead; PubChem CID 134470179
+brequinar_0.5uM,drug,Brequinar,Cc1c(-c2ccc(-c3ccccc3F)cc2)nc2ccc(F)cc2c1C(=O)O,0.5,uM,,,DHODH inhibitor comparator; PubChem CID 57030
+temozolomide_0.5uM,drug,Temozolomide,Cn1nnc2c(C(N)=O)ncn2c1=O,0.5,uM,,,DNA alkylator; standard of care; PubChem CID 5394
+decitabine_0.5uM,drug,Decitabine,Nc1ncn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)n1,0.5,uM,,,DNMT1 hypomethylator; G-CIMP target; PubChem CID 451668
+azacitidine_0.5uM,drug,Azacitidine,Nc1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)n1,0.5,uM,,,DNMT1 hypomethylator; G-CIMP target; PubChem CID 9444
+vorasidenib_0.5uM,drug,Vorasidenib,C[C@@H](Nc1nc(N[C@H](C)C(F)(F)F)nc(-c2cccc(Cl)n2)n1)C(F)(F)F,0.5,uM,,,mutant IDH1/2 inhibitor (slow epigenetic MOA); PubChem CID 117817422
+ivosidenib_0.5uM,drug,Ivosidenib,N#Cc1ccnc(N2C(=O)CC[C@H]2C(=O)N(c2cncc(F)c2)[C@H](C(=O)NC2CC(F)(F)C2)c2ccccc2Cl)c1,0.5,uM,,,mutant IDH1 inhibitor (slow epigenetic MOA); PubChem CID 71657455
+olaparib_0.5uM,drug,Olaparib,O=C(c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F)N1CCN(C(=O)C2CC2)CC1,0.5,uM,,,PARP inhibitor; PubChem CID 23725625
+niraparib_0.5uM,drug,Niraparib,NC(=O)c1cccc2cn(-c3ccc([C@@H]4CCCNC4)cc3)nc12,0.5,uM,,,PARP inhibitor; PubChem CID 24958200
+talazoparib_0.5uM,drug,Talazoparib,Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1,0.5,uM,,,PARP inhibitor; PubChem CID 135565082
+pamiparib_0.5uM,drug,Pamiparib,C[C@]12CCCN1CC1=NNC(=O)c3cc(F)cc4[nH]c2c1c34,0.5,uM,,,PARP inhibitor; PubChem CID 135565554
+paxalisib_0.5uM,drug,Paxalisib,CC1(C)OCCn2c1nc1c(N3CCOCC3)nc(-c3cnc(N)nc3)nc12,0.5,uM,,,brain-penetrant PI3K/mTOR inhibitor; PubChem CID 57384863
+alpelisib_0.5uM,drug,Alpelisib,Cc1nc(NC(=O)N2CCC[C@H]2C(N)=O)sc1-c1ccnc(C(C)(C)C(F)(F)F)c1,0.5,uM,,,PI3K-alpha inhibitor; PubChem CID 56649450
+inavolisib_0.5uM,drug,Inavolisib,C[C@H](Nc1ccc2c(c1)OCCn1cc(N3C(=O)OC[C@H]3C(F)F)nc1-2)C(N)=O,0.5,uM,,,PI3K-alpha inhibitor; PubChem CID 124173720
+vebreltinib_0.5uM,drug,Vebreltinib,Cn1cc2cc(C(F)(F)c3nnc4ccc(-c5cnn(C6CC6)c5)nn34)c(F)cc2n1,0.5,uM,,,MET inhibitor (APL-101); PubChem CID 72202701
+tepotinib_0.5uM,drug,Tepotinib,CN1CCC(COc2cnc(-c3cccc(Cn4nc(-c5cccc(C#N)c5)ccc4=O)c3)nc2)CC1,0.5,uM,,,MET inhibitor; PubChem CID 25171648
+capmatinib_0.5uM,drug,Capmatinib,CNC(=O)c1ccc(-c2cnc3ncc(Cc4ccc5ncccc5c4)n3n2)cc1F,0.5,uM,,,MET inhibitor; PubChem CID 25145656
+ibrutinib_0.5uM,drug,Ibrutinib,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1,0.5,uM,,,negative/off-target comparator; BTK inhibitor; PubChem CID 24821094

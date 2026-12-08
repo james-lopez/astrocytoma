@@ -1,0 +1,20 @@
+# model weights (downloaded and converted by ./setup.sh)
+models/
+# local web app jobs, raw datasets, and logs
+data/
+runs/
+results/
+*.sqlite3
+*.h5ad
+*.mtx
+*.mtx.gz
+*.tsv.gz
+# python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# macOS
+.DS_Store
+# local tooling
+.claude/
