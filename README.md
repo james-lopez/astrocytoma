@@ -44,6 +44,7 @@ cd astrocytoma
 
 - `controls/` — whole-cell 10x raw-UMI Grade 3 IDH-mutant astrocytoma neoplastic controls (`donor24`, CZ CELLxGENE CC-BY 4.0: `wholecell` 20,060 cells, `cycling` 663 cells)
 - `panels/idh1_panel_0.5uM.csv` — 20-drug panel (PubChem RDKit-canonical SMILES + calibration controls)
+- `runs/` — archived historical screen reports (`report.html`, `report.ci.json`, `summary.csv`)
 - `pipeline/screen_ci.py` — pre-flight (`P1`–`P5`), post-flight (`Q1`–`Q4`), background-subtracted axis scoring, HTML report
 - `pipeline/idh1_axes.json` — pre-registered readout gene axes
 - `pipeline/build_h5ad.py`, `merge_h5ad.py` — raw-count `.h5ad` prep utilities

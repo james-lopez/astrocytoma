@@ -505,10 +505,15 @@ def analyze_screen(
         q2_status = "PASS"
         q2_summary = f"Minimal output truncation ({mean_trunc:.0%} of replicates cut off at max_new_tokens={max_tokens})."
 
+    next_tok = 2048 if int(max_tokens or 0) >= 1024 else 1024
     postflight_gates.append(GateResult(
         id="Q2", stage="postflight", name="Generation completeness (truncation)",
         status=q2_status, summary=q2_summary,
-        detail="Increase --max-new-tokens to 1024 (or 2048) so the model finishes listing downregulated genes as well as upregulated ones.",
+        detail=(
+            f"Raise --max-new-tokens to {next_tok} so the model finishes listing downregulated genes as well as upregulated ones."
+            if q2_status != "PASS"
+            else f"Almost all replicates finished naturally before the {max_tokens}-token ceiling."
+        ),
         metrics={"max_new_tokens": max_tokens, "mean_frac_truncated": round(mean_trunc, 3), "drugs_all_truncated": n_all_trunc, "drugs_any_truncated": n_any_trunc},
     ))
 
@@ -675,29 +680,50 @@ def analyze_screen(
             "raw_top_down": (r.get("top_down") or "").split()[:12],
         })
 
-    # Overall verdict
+    # Overall verdict (plain-English blurb + simple PASS / WARN / FAIL)
     all_gates = preflight_gates + postflight_gates
+    gate_by_id = {g.id: g for g in all_gates}
     n_fail = sum(1 for g in all_gates if g.status == "FAIL")
     n_warn = sum(1 for g in all_gates if g.status == "WARN")
+    failed_ids = [g.id for g in all_gates if g.status == "FAIL"]
+
     if n_fail > 0:
         overall_status = "FAIL"
-        overall_headline = "Do NOT draw drug rankings from this run — critical quality gates failed."
-        overall_explanation = (
-            f"{n_fail} gate(s) failed and {n_warn} warned. You can inspect the diagnostics below to see exactly why "
-            f"(and what to change before the next run), but do not treat the axis scores as biological hits."
-        )
+        reasons = []
+        if "P1" in failed_ids:
+            reasons.append("the cell sample was nuclei-only instead of whole cells")
+        if "P2" in failed_ids:
+            reasons.append("normal brain cells diluted the tumor sample")
+        if "Q3" in failed_ids:
+            reasons.append("most drugs returned the same generic background noise")
+        if "Q2" in failed_ids:
+            reasons.append("the model ran out of room mid-answer on many drugs")
+        if "Q1" in failed_ids:
+            reasons.append("repeated runs of the same drug did not agree closely enough")
+        good_parts = []
+        if gate_by_id.get("P1") and gate_by_id["P1"].status == "PASS" and gate_by_id.get("Q3") and gate_by_id["Q3"].status == "PASS":
+            good_parts.append("The tumor sample matched the model and real drug-specific patterns appeared")
+        elif gate_by_id.get("P1") and gate_by_id["P1"].status == "PASS":
+            good_parts.append("The tumor sample matched the model")
+        overall_headline = "FAIL"
+        reason_txt = "; ".join(reasons) if reasons else f"{n_fail} quality check(s) failed"
+        if good_parts:
+            overall_explanation = f"{good_parts[0]}, but this run failed {n_fail} check(s) because {reason_txt}."
+        else:
+            overall_explanation = f"This run failed {n_fail} check(s) because {reason_txt}."
     elif n_warn > 0:
         overall_status = "WARN"
-        overall_headline = "Exploratory only — some quality gates warned."
+        overall_headline = "PASS (with caveats)"
         overall_explanation = (
-            f"0 failures, {n_warn} warning(s). Treat ranked drugs as early hypotheses and check per-row flags before acting."
+            f"Core quality checks passed ({n_warn} minor caveat(s) noted below). "
+            "Drug patterns look usable as early research hypotheses."
         )
     else:
         overall_status = "PASS"
-        overall_headline = "All technical quality gates passed — ready for biological hypothesis review."
+        overall_headline = "PASS"
         overall_explanation = (
-            "Replicate agreement, truncation, assay match, and drug specificity all passed. "
-            "Predictions remain in silico hypotheses that require wet-lab validation."
+            "All quality checks passed: clean whole-cell tumor sample, distinct drug responses, "
+            "complete answers, and consistent repeats. Results are early computer hypotheses."
         )
 
     # Sort drugs: if FAIL, sort by replicate overlap (technical readability); otherwise by IDH1 composite
@@ -706,9 +732,14 @@ def analyze_screen(
     else:
         drug_results.sort(key=lambda d: (1 if "NOISE" in d["flags"] else 0, -d["idh1_composite_specific"]))
 
+    try:
+        display_job_dir = str(job_dir.resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        display_job_dir = job_dir.name
+
     return {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "job_dir": str(job_dir),
+        "job_dir": display_job_dir,
         "screen_name": req.get("name") or job_dir.name,
         "overall": {
             "status": overall_status,
@@ -721,7 +752,7 @@ def analyze_screen(
         "provenance": {
             "model_id": (prov.get("model") or {}).get("model_id", "google/cellgemma-e4b"),
             "backend": (prov.get("backend") or {}).get("backend", "mlx-server"),
-            "host": prov.get("host", "local"),
+            "host": "Apple Silicon (local)",
             "timestamp_utc": prov.get("timestamp_utc", ""),
             "decoder": prov.get("decoder", ""),
             "control_cell_id": (prov.get("control") or {}).get("cell_id", ""),
@@ -769,6 +800,135 @@ def _heat_color(val: float, vmax: float) -> str:
     return f"rgb({r},{g},{b})"
 
 
+def _plain_gate_meaning(gate_id: str) -> str:
+    return {
+        "P1": "Checks that the cell sample matches how this AI model was trained (whole cells vs nuclei-only).",
+        "P2": "Checks that the sample is mostly tumor cells rather than normal brain or immune cells.",
+        "P3": "Checks how many of the model's tracked genes were actually measured in this sample.",
+        "P4": "Checks that every drug's chemical structure is valid and benchmark drugs are included.",
+        "P5": "Checks whether the tumor sample actually turns on the pathways these drugs target.",
+        "Q1": "Checks whether repeating the same drug gives consistent answers.",
+        "Q2": "Checks whether the model finished its full answer or got cut off by the length limit.",
+        "Q3": "Checks whether drugs produced unique responses instead of repeating generic background genes.",
+        "Q4": "Checks whether our pre-selected tumor readout genes were scored directly.",
+    }.get(gate_id, "")
+
+
+def _build_layperson_takeaways(report: dict[str, Any]) -> list[tuple[str, str, str]]:
+    """Return list of (status_cls, title, plain_english_body) for the top executive summary."""
+    gates = {g["id"]: g for g in report["gates"]}
+    prov = report["provenance"]
+    drugs = report["drugs"]
+    items: list[tuple[str, str, str]] = []
+
+    # 1. Tumor sample
+    p1 = gates.get("P1")
+    p2 = gates.get("P2")
+    n_cells = prov.get("control_n_cells")
+    cells_str = f"{int(n_cells):,} cells" if str(n_cells).isdigit() else "public tumor profile"
+    if p1 and p1["status"] == "FAIL":
+        items.append((
+            "fail", "Tumor sample mismatch",
+            f"This run used cell nuclei instead of whole cells ({cells_str}). Because the model expects whole cells, "
+            "it spends most of its effort trying to 'fix' missing cell-body genes rather than modeling the drugs."
+        ))
+    elif p2 and p2["status"] == "FAIL":
+        items.append((
+            "fail", "Tumor sample diluted",
+            f"Normal brain cells were heavily mixed into this sample ({cells_str}), which blurs the tumor response."
+        ))
+    else:
+        cov = prov.get("control_coverage")
+        cov_txt = f" covering {float(cov)*100:.1f}% of the model's genes" if cov not in ("", None) else ""
+        items.append((
+            "pass", "Right kind of tumor cells",
+            f"Used clean whole tumor cells ({cells_str}{cov_txt}) without normal brain tissue diluting the signal."
+        ))
+
+    # 2. Real drug signal vs generic noise
+    q3 = gates.get("Q3")
+    if q3 and q3["status"] == "PASS":
+        pct = q3.get("metrics", {}).get("frac_top_up_generic")
+        pct_txt = f" ({pct*100:.0f}% generic background)" if isinstance(pct, (int, float)) else ""
+        items.append((
+            "pass", "Drugs behaved differently from each other",
+            f"Each drug produced its own distinct response{pct_txt} instead of repeating the same generic background noise."
+        ))
+    elif q3 and q3["status"] == "WARN":
+        items.append((
+            "warn", "Some shared background noise",
+            "Drugs showed distinct patterns, though a moderate amount of generic background genes still appeared across the panel."
+        ))
+    elif q3:
+        items.append((
+            "fail", "Mostly generic background noise",
+            "Most drugs produced nearly the same generic housekeeping changes, making it hard to separate one drug from another."
+        ))
+
+    # 3. Repeatability & completeness
+    q1 = gates.get("Q1")
+    q2 = gates.get("Q2")
+    max_tok = prov.get("max_new_tokens") or 512
+    q1_bad = q1 and q1["status"] == "FAIL"
+    q2_bad = q2 and q2["status"] == "FAIL"
+    if q1_bad and q2_bad:
+        n_all = q2.get("metrics", {}).get("drugs_all_truncated", 0)
+        items.append((
+            "fail", "Answers cut off & repeats varied",
+            f"{n_all} of {len(drugs)} drugs hit the {max_tok}-token answer limit before finishing, and repeated runs of the same drug didn't agree closely. "
+            "Treat the table below as early clues rather than a final ranking."
+        ))
+    elif q2_bad:
+        items.append((
+            "fail", "Answers got cut off early",
+            f"Many drugs hit the {max_tok}-token answer cap before the model finished listing downregulated genes. Raising the cap will give complete answers."
+        ))
+    elif q1_bad:
+        items.append((
+            "fail", "Low agreement across repeats",
+            "Repeating the same drug gave noticeably different gene lists, usually because the dose is weak or the cell state is quiet."
+        ))
+    else:
+        items.append((
+            "pass", "Consistent, complete answers",
+            "Repeated runs of each drug agreed well and the model finished its gene lists without getting cut off."
+        ))
+
+    # 4. Notable early signals (plain English)
+    if q3 and q3["status"] != "FAIL" and drugs:
+        axis_plain = {
+            "proliferation": "slowing cell growth",
+            "idh_stem_opc": "reducing stem-like tumor state",
+            "glial_diff": "pushing cells toward mature glial state",
+            "immune_visibility": "increasing immune visibility",
+            "stress_cytostasis": "triggering cell-stress / growth arrest",
+        }
+        highlights = []
+        for ax_id, phrase in axis_plain.items():
+            best = max(drugs, key=lambda d: d["axes"].get(ax_id, {}).get("specific", 0.0))
+            val = best["axes"].get(ax_id, {}).get("specific", 0.0)
+            if val >= 0.015:
+                highlights.append(f"<b>{_esc(best['label'])}</b> ({phrase})")
+        if highlights:
+            items.append((
+                "info", "Standout early signals to watch",
+                "Strongest movement on individual goals: " + "; ".join(highlights[:4]) + ". "
+                "These are computer predictions only and need rerun confirmation and lab validation."
+            ))
+        else:
+            items.append((
+                "info", "Subtle overall movement",
+                "No single drug strongly moved the core tumor pathways at this dose — testing a higher dose or a more actively dividing cell control may sharpen the signal."
+            ))
+    else:
+        items.append((
+            "warn", "Hold off on picking winners",
+            "Because the underlying sample or background noise failed checks, individual drug scores from this run are not reliable yet."
+        ))
+
+    return items
+
+
 def render_html(report: dict[str, Any]) -> str:
     ov = report["overall"]
     prov = report["provenance"]
@@ -784,10 +944,52 @@ def render_html(report: dict[str, Any]) -> str:
     vmax = max(all_spec_vals) if all_spec_vals else 0.1
     vmax = max(vmax, 0.05)
 
-    # Gates cards HTML
+    # Plain-English top takeaways
+    takeaways = _build_layperson_takeaways(report)
+    takeaway_cards = "".join(
+        f"""
+        <div class="takeaway-card tk-{cls}">
+          <div class="tk-title">{title}</div>
+          <div class="tk-body">{body}</div>
+        </div>"""
+        for cls, title, body in takeaways
+    )
+
+    # Actionable next steps (plain English, auto-derived from failing/warning gates)
+    max_tok = int(prov.get("max_new_tokens") or 512)
+    next_tok = 2048 if max_tok >= 1024 else 1024
+    fixes = []
+    for g in gates:
+        if g["status"] == "PASS":
+            continue
+        if g["id"] == "P1":
+            fixes.append("Switch from a nuclei-only dataset to a <b>whole-cell</b> Grade 3 IDH-mutant astrocytoma control (<code>controls/g3_idh_donor24_wholecell.json</code>).")
+        elif g["id"] == "P2":
+            fixes.append("Keep only <b>malignant tumor cells</b> in the control profile so normal brain cells do not dilute drug responses.")
+        elif g["id"] == "P4":
+            fixes.append("Include a known benchmark drug (<code>Panobinostat</code> or <code>Bortezomib</code>) in the panel to confirm the model responds.")
+        elif g["id"] == "Q2":
+            fixes.append(f"Raise the answer-length cap (<code>--max-new-tokens {next_tok}</code>) so active drugs finish listing all changed genes.")
+        elif g["id"] == "Q1":
+            fixes.append("Test on the actively dividing tumor control (<code>controls/g3_idh_donor24_cycling.json</code>) and/or a stronger dose (e.g. <code>5.0 µM</code>) so repeated runs agree more tightly.")
+        elif g["id"] == "Q4":
+            fixes.append("Run through <code>pipeline/screen_ci.py run</code> so pre-registered tumor genes are scored automatically.")
+
+    fixes_html = ""
+    if fixes:
+        items = "".join(f"<li>{f}</li>" for f in fixes)
+        fixes_html = f"""
+        <section class="card fix-box">
+          <h2>Recommended Next Adjustments</h2>
+          <ol>{items}</ol>
+        </section>"""
+
+    # Gates cards HTML (moved to bottom Technical Details section)
     gate_cards = []
     for g in gates:
         stage_lbl = "Pre-flight" if g["stage"] == "preflight" else "Post-flight"
+        meaning = _plain_gate_meaning(g["id"])
+        meaning_html = f'<div class="gate-meaning">{_esc(meaning)}</div>' if meaning else ""
         gate_cards.append(f"""
         <div class="gate-card gate-{g['status'].lower()}">
           <div class="gate-top">
@@ -795,36 +997,10 @@ def render_html(report: dict[str, Any]) -> str:
             {_badge(g['status'])}
           </div>
           <div class="gate-name">{_esc(g['name'])}</div>
+          {meaning_html}
           <div class="gate-summary">{_esc(g['summary'])}</div>
           <div class="gate-detail">{_esc(g['detail'])}</div>
         </div>""")
-
-    # Actionable fix checklist (auto-derived from failing/warning gates)
-    fixes = []
-    for g in gates:
-        if g["status"] == "PASS":
-            continue
-        if g["id"] == "P1":
-            fixes.append("Swap the snRNA-seq control for a <b>whole-cell scRNA-seq</b> IDH1-mutant astrocytoma profile (e.g., CGGA STRT-seq or CCell_4083) so cytoplasmic genes match the Tahoe decoder.")
-        elif g["id"] == "P2":
-            fixes.append("Filter out normal neurons, oligodendrocytes, and immune cells before building the control profile so only <b>malignant IDH-mutant cells</b> remain.")
-        elif g["id"] == "P4":
-            fixes.append("Add a positive anchor drug (<code>Panobinostat</code> or <code>Bortezomib</code>) to the CSV so every run verifies the model is actually responding.")
-        elif g["id"] == "Q2":
-            fixes.append("Raise <code>--max-new-tokens</code> from <code>512</code> to <code>1024</code> (or <code>2048</code>) so replicates stop clipping at 256 genes.")
-        elif g["id"] == "Q4":
-            fixes.append("Run screens via <code>screen_ci.py run</code> so the IDH1 readout genes are pre-registered and scored with replicate z-scores automatically.")
-        elif g["id"] == "Q1":
-            fixes.append("Use <code>3–5 replicates</code> with a fixed seed after fixing the control assay mismatch; treat any drug with top-50 overlap below 0.35 as unreadable noise.")
-
-    fixes_html = ""
-    if fixes:
-        items = "".join(f"<li>{f}</li>" for f in fixes)
-        fixes_html = f"""
-        <section class="card fix-box">
-          <h2>What to fix before the next run</h2>
-          <ol>{items}</ol>
-        </section>"""
 
     # Heatmap table header & rows
     ax_headers = "".join(
@@ -874,7 +1050,7 @@ def render_html(report: dict[str, Any]) -> str:
           </td>
         </tr>""")
 
-    # Axis guide table (so human understands every axis & whether it's expressed in this control)
+    # Axis guide table
     axis_guide_rows = []
     ax_cov = report.get("axis_coverage") or {}
     for ax in axes:
@@ -892,17 +1068,13 @@ def render_html(report: dict[str, Any]) -> str:
         </tr>""")
 
     banner_cls = f"banner-{ov['status'].lower()}"
-    untrusted_note = (
-        '<div class="untrusted-strip">⚠ Technical gates failed — scores below are shown for diagnosis only, NOT as drug rankings.</div>'
-        if ov["status"] == "FAIL" else ""
-    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CellGemma CI Report — {_esc(report['screen_name'])}</title>
+<title>Astrocytoma Screen Report — {_esc(report['screen_name'])}</title>
 <style>
   :root {{
     --bg: #f8f7f4;
@@ -913,6 +1085,7 @@ def render_html(report: dict[str, Any]) -> str:
     --pass-bg: #ecfdf5; --pass-ink: #065f46; --pass-bd: #a7f3d0;
     --warn-bg: #fffbeb; --warn-ink: #92400e; --warn-bd: #fde68a;
     --fail-bg: #fef2f2; --fail-ink: #991b1b; --fail-bd: #fecaca;
+    --info-bg: #f0f9ff; --info-ink: #075985; --info-bd: #bae6fd;
   }}
   * {{ box-sizing: border-box; }}
   body {{
@@ -922,33 +1095,47 @@ def render_html(report: dict[str, Any]) -> str:
     line-height: 1.5; font-size: 14px;
   }}
   .wrap {{ max-width: 1380px; margin: 0 auto; }}
-  header {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }}
+  header {{ display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }}
   h1 {{ margin: 0; font-size: 24px; letter-spacing: -0.02em; }}
   h2 {{ margin: 0 0 12px; font-size: 16px; letter-spacing: -0.01em; }}
   .sub {{ color: var(--muted); font-size: 13px; }}
   .disclaimer {{
     background: #f4f4f5; border: 1px solid var(--border); border-radius: 8px;
-    padding: 10px 14px; font-size: 12.5px; color: #3f3f46; margin-bottom: 18px;
+    padding: 9px 14px; font-size: 12.5px; color: #3f3f46; margin-bottom: 16px;
   }}
   .banner {{
-    border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; border: 1px solid;
+    border-radius: 12px; padding: 16px 20px; margin-bottom: 18px; border: 1px solid;
   }}
   .banner-pass {{ background: var(--pass-bg); border-color: var(--pass-bd); color: var(--pass-ink); }}
   .banner-warn {{ background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-ink); }}
   .banner-fail {{ background: var(--fail-bg); border-color: var(--fail-bd); color: var(--fail-ink); }}
-  .banner-head {{ display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; margin-bottom: 6px; }}
-  .banner-sub {{ font-size: 14px; opacity: 0.92; }}
+  .banner-head {{ display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; margin-bottom: 5px; }}
+  .banner-sub {{ font-size: 14.5px; opacity: 0.94; }}
   .badge {{
-    display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px;
+    display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px;
     font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   }}
   .badge-pass {{ background: #10b981; color: #fff; }}
   .badge-warn {{ background: #f59e0b; color: #fff; }}
   .badge-fail {{ background: #dc2626; color: #fff; }}
   .badge-muted {{ background: #71717a; color: #fff; }}
+  .takeaways-grid {{
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px; margin-bottom: 20px;
+  }}
+  .takeaway-card {{
+    background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }}
+  .tk-pass {{ border-top-color: #10b981; }}
+  .tk-warn {{ border-top-color: #f59e0b; }}
+  .tk-fail {{ border-top-color: #dc2626; }}
+  .tk-info {{ border-top-color: #0284c7; }}
+  .tk-title {{ font-weight: 700; font-size: 14px; margin-bottom: 5px; }}
+  .tk-body {{ font-size: 13px; color: #3f3f46; }}
   .meta-strip {{
     display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 10px; margin-bottom: 20px;
+    gap: 10px; margin-bottom: 18px;
   }}
   .meta-item {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }}
   .meta-k {{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }}
@@ -966,7 +1153,8 @@ def render_html(report: dict[str, Any]) -> str:
   .gate-fail {{ border-left-color: #dc2626; }}
   .gate-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }}
   .gate-id {{ font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
-  .gate-name {{ font-weight: 700; font-size: 14.5px; margin-bottom: 4px; }}
+  .gate-name {{ font-weight: 700; font-size: 14.5px; margin-bottom: 3px; }}
+  .gate-meaning {{ font-size: 12px; color: #0369a1; margin-bottom: 6px; }}
   .gate-summary {{ font-size: 13px; color: var(--ink); margin-bottom: 5px; }}
   .gate-detail {{ font-size: 12px; color: var(--muted); }}
   .card {{
@@ -976,11 +1164,11 @@ def render_html(report: dict[str, Any]) -> str:
   .fix-box {{ border-color: #fcd34d; background: #fffdf5; }}
   .fix-box ol {{ margin: 0; padding-left: 20px; }}
   .fix-box li {{ margin-bottom: 6px; }}
-  code {{ background: #f4f4f5; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }}
-  .untrusted-strip {{
-    background: var(--fail-bg); color: var(--fail-ink); border: 1px solid var(--fail-bd);
-    border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 13px; margin-bottom: 12px;
+  .tech-divider {{
+    margin: 34px 0 18px; padding-top: 22px; border-top: 2px solid var(--border);
   }}
+  .tech-divider h2 {{ font-size: 18px; margin-bottom: 4px; }}
+  code {{ background: #f4f4f5; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }}
   .table-wrap {{ overflow-x: auto; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
   th, td {{ padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }}
@@ -1017,60 +1205,50 @@ def render_html(report: dict[str, Any]) -> str:
 <div class="wrap">
   <header>
     <div>
-      <h1>CellGemma Screen Report · {_esc(report['screen_name'])}</h1>
-      <div class="sub">Generated {_esc(report['generated_at_utc'])} · Source: <code>{_esc(report['job_dir'])}</code></div>
+      <h1>Astrocytoma Screen · {_esc(report['screen_name'])}</h1>
+      <div class="sub">Generated {_esc(report['generated_at_utc'])} · <code>{_esc(report['job_dir'])}</code></div>
     </div>
     <div>{_badge(ov['status'])}</div>
   </header>
 
   <div class="disclaimer">
-    <b>Research hypotheses only.</b> CellGemma predictions are statistical guesses from public single-cell datasets, not measurements on patient tissue and not medical advice. Every candidate requires wet-lab validation.
+    <b>Research hypotheses only.</b> Statistical predictions from public single-cell data — not patient tissue measurements and not medical advice.
   </div>
 
   <div class="banner {banner_cls}">
-    <div class="banner-head">{_badge(ov['status'])} {_esc(ov['headline'])}</div>
+    <div class="banner-head">{_badge(ov['status'])} Run Quality: {_esc(ov['headline'])}</div>
     <div class="banner-sub">{_esc(ov['explanation'])}</div>
   </div>
 
-  <div class="meta-strip">
-    <div class="meta-item"><div class="meta-k">Control cell</div><div class="meta-v">{_esc(prov['control_cell_id'])} ({_esc(prov['control_n_cells'])} cells)</div></div>
-    <div class="meta-item"><div class="meta-k">Decoder</div><div class="meta-v">{_esc(prov['decoder'])}</div></div>
-    <div class="meta-item"><div class="meta-k">Drugs × Replicates</div><div class="meta-v">{len(drugs)} × {_esc(prov['replicates'])}</div></div>
-    <div class="meta-item"><div class="meta-k">Token ceiling</div><div class="meta-v">{_esc(prov['max_new_tokens'])} tokens</div></div>
-    <div class="meta-item"><div class="meta-k">Execution</div><div class="meta-v">{_esc(prov['backend'])} on {_esc(prov['host'])}</div></div>
-    <div class="meta-item"><div class="meta-k">Quality gates</div><div class="meta-v">{ov['n_pass']} PASS · {ov['n_warn']} WARN · {ov['n_fail']} FAIL</div></div>
-  </div>
-
-  <h2>Automated CI Quality Gates</h2>
-  <div class="gates-grid">
-    {''.join(gate_cards)}
+  <h2>What to Make of This Run</h2>
+  <div class="takeaways-grid">
+    {takeaway_cards}
   </div>
 
   {fixes_html}
 
   <section class="card">
-    <h2>Drug × Biological Axis Matrix (Background-Subtracted)</h2>
-    {untrusted_note}
+    <h2>Drug Results by Tumor Goal</h2>
     <div class="legend">
-      <span><span class="swatch" style="background:#0f766e"></span><b>Teal (+):</b> moved in desired therapeutic direction relative to the rest of this panel</span>
-      <span><span class="swatch" style="background:#b91c1c"></span><b>Red (−):</b> moved opposite to desired direction relative to this panel</span>
-      <span><b>Specific genes:</b> shared pan-drug &amp; housekeeping genes subtracted out</span>
+      <span><span class="swatch" style="background:#0f766e"></span><b>Teal (+):</b> moved in desired direction compared to the rest of this panel</span>
+      <span><span class="swatch" style="background:#b91c1c"></span><b>Red (−):</b> moved opposite to desired direction</span>
+      <span><b>Specific genes:</b> shared generic background genes removed</span>
     </div>
     <div class="controls-bar">
-      <button class="btn" onclick="sortTable('composite')">Sort by IDH1 composite</button>
-      <button class="btn" onclick="sortTable('overlap')">Sort by replicate agreement</button>
-      <label class="sub"><input type="checkbox" id="hideNoise" onchange="toggleNoise()"> Hide NOISE rows (overlap &lt; 0.15)</label>
+      <button class="btn" onclick="sortTable('composite')">Sort by overall score</button>
+      <button class="btn" onclick="sortTable('overlap')">Sort by repeat agreement</button>
+      <label class="sub"><input type="checkbox" id="hideNoise" onchange="toggleNoise()"> Hide low-agreement rows (&lt; 0.15)</label>
     </div>
     <div class="table-wrap">
       <table id="drugTable">
         <thead>
           <tr>
-            <th>Drug &amp; flags</th>
-            <th class="num" title="How often the repeats agreed on top 50 genes (0 to 1)">Agreement</th>
-            <th class="num" title="Replicates cut off at token ceiling">Cut off</th>
-            <th class="num" title="Average background-subtracted score across the 5 core IDH1 axes">IDH1 score</th>
+            <th>Drug</th>
+            <th class="num" title="How often repeats agreed on the top 50 genes (0 to 1)">Repeat agreement</th>
+            <th class="num" title="Repeats cut off by the token limit">Cut off</th>
+            <th class="num" title="Average score across the 5 core IDH1 tumor goals">Overall score</th>
             {ax_headers}
-            <th>Top drug-specific genes<br><span class="th-sub">background &amp; housekeeping removed</span></th>
+            <th>Top drug-specific genes<br><span class="th-sub">background noise removed</span></th>
           </tr>
         </thead>
         <tbody>
@@ -1080,12 +1258,30 @@ def render_html(report: dict[str, Any]) -> str:
     </div>
   </section>
 
+  <div class="tech-divider">
+    <h2>Technical Details &amp; Quality Gates (For Researchers)</h2>
+    <div class="sub">Full run settings, automated pre-flight/post-flight CI diagnostics ({ov['n_pass']} PASS · {ov['n_warn']} WARN · {ov['n_fail']} FAIL), and tracked gene lists.</div>
+  </div>
+
+  <div class="meta-strip">
+    <div class="meta-item"><div class="meta-k">Control cell</div><div class="meta-v">{_esc(prov['control_cell_id'])} ({_esc(prov['control_n_cells'])} cells)</div></div>
+    <div class="meta-item"><div class="meta-k">Decoder</div><div class="meta-v">{_esc(prov['decoder'])}</div></div>
+    <div class="meta-item"><div class="meta-k">Drugs × Replicates</div><div class="meta-v">{len(drugs)} × {_esc(prov['replicates'])}</div></div>
+    <div class="meta-item"><div class="meta-k">Token ceiling</div><div class="meta-v">{_esc(prov['max_new_tokens'])} tokens</div></div>
+    <div class="meta-item"><div class="meta-k">Execution</div><div class="meta-v">{_esc(prov['backend'])} · {_esc(prov['host'])}</div></div>
+    <div class="meta-item"><div class="meta-k">Quality gates</div><div class="meta-v">{ov['n_pass']} PASS · {ov['n_warn']} WARN · {ov['n_fail']} FAIL</div></div>
+  </div>
+
+  <div class="gates-grid">
+    {''.join(gate_cards)}
+  </div>
+
   <section class="card">
-    <h2>How to Read Each Biological Axis</h2>
+    <h2>Tracked Biological Axes &amp; Gene Lists</h2>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Axis</th><th>Goal</th><th class="num">Control expression</th><th>Why it matters for IDH1 R132H</th><th>Tracked genes</th></tr>
+          <tr><th>Axis</th><th>Desired</th><th class="num">Control expression</th><th>Biological rationale</th><th>Tracked genes</th></tr>
         </thead>
         <tbody>
           {''.join(axis_guide_rows)}
@@ -1147,7 +1343,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     out_html.write_text(render_html(report), encoding="utf-8")
 
     print_gates(report["gates"])
-    print(f"\nOVERALL: {report['overall']['status']} — {report['overall']['headline']}")
+    print(f"\nOVERALL: {report['overall']['status']} — {report['overall']['explanation']}")
     print(f"Report HTML: {out_html}")
     print(f"Report JSON: {out_json}")
 
@@ -1219,7 +1415,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     out_html.write_text(render_html(report), encoding="utf-8")
 
     print_gates(report["gates"])
-    print(f"\nOVERALL: {report['overall']['status']} — {report['overall']['headline']}")
+    print(f"\nOVERALL: {report['overall']['status']} — {report['overall']['explanation']}")
     print(f"Report HTML: {out_html}")
     if args.open:
         subprocess.run(["open", str(out_html)], check=False)

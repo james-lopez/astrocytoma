@@ -2,13 +2,18 @@
 models/
 # local web app jobs, raw datasets, and logs
 data/
-runs/
 results/
 *.sqlite3
 *.h5ad
 *.mtx
 *.mtx.gz
 *.tsv.gz
+# heavy/local raw run intermediates (archive report.html, report.ci.json, summary.csv)
+runs/*/vectors/
+runs/*/replicates.jsonl
+runs/*/rows.jsonl
+runs/*/control_profile.json
+runs/*/provenance.json
 # python
 .venv/
 __pycache__/
@@ -18,3 +23,19 @@ __pycache__/
 .DS_Store
 # local tooling
 .claude/
+# never commit clinical, imaging, or document files
+*.pdf
+*.dcm
+*.DCM
+*.dicom
+DICOMDIR
+*.zip
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
