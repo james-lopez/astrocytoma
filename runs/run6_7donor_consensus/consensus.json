@@ -1,0 +1,1154 @@
+{
+  "generated_at_utc": "2026-12-11 22:37 UTC",
+  "n_donors": 7,
+  "donors": [
+    {
+      "short": "Donor 47 (G2)",
+      "grade": "Grade 2",
+      "detail": "Recurrent, 937 cycling cells",
+      "run_dir": "run5a_g2_donor47_5uM",
+      "status": "WARN",
+      "n_fail": 0
+    },
+    {
+      "short": "Donor 15 (G2)",
+      "grade": "Grade 2",
+      "detail": "Primary, 143 cycling cells",
+      "run_dir": "run6b_g2_donor15_5uM",
+      "status": "WARN",
+      "n_fail": 0
+    },
+    {
+      "short": "Donor 44 (G2)",
+      "grade": "Grade 2",
+      "detail": "Recurrent, 227 S/G2M cells",
+      "run_dir": "run6c_g2_donor44_5uM",
+      "status": "WARN",
+      "n_fail": 0
+    },
+    {
+      "short": "Donor 24 (G3)",
+      "grade": "Grade 3",
+      "detail": "Primary, 663 cycling cells",
+      "run_dir": "run4_g3_idh_cycling_5uM",
+      "status": "WARN",
+      "n_fail": 0
+    },
+    {
+      "short": "Donor 5 (G4)",
+      "grade": "Grade 4",
+      "detail": "Progressed G3->G4, MGMT-meth, 1,264 cycling cells",
+      "run_dir": "run5b_g4_donor5_5uM",
+      "status": "WARN",
+      "n_fail": 0
+    },
+    {
+      "short": "Donor 38 (G4)",
+      "grade": "Grade 4",
+      "detail": "Recurrent, MGMT-unmeth, MET+, 1,998 cycling cells",
+      "run_dir": "run5c_g4_donor38_5uM",
+      "status": "PASS",
+      "n_fail": 0
+    },
+    {
+      "short": "Donor 6 (G4)",
+      "grade": "Grade 4",
+      "detail": "Recurrent post-RT, MET+, 3,737 cycling cells",
+      "run_dir": "run6a_g4_donor6_5uM",
+      "status": "PASS",
+      "n_fail": 0
+    }
+  ],
+  "drugs": [
+    {
+      "id": "temozolomide_5uM",
+      "label": "Temozolomide 5.0 uM",
+      "drug_class": "Alkylator",
+      "mean_agreement": 0.511,
+      "cross_donor_cosine": 0.711,
+      "mean_composite": 0.0114,
+      "mean_proliferation": 0.0349,
+      "mean_stem": 0.006,
+      "mean_stress": 0.0083,
+      "donors_pos_composite": 7,
+      "donors_pos_prolif": 6,
+      "n_donors": 7,
+      "consensus_up": [],
+      "consensus_down": [
+        "CKB",
+        "MARCKSL1",
+        "TUBB"
+      ],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.382,
+          "composite": 0.0066,
+          "proliferation": 0.0275,
+          "stem": -0.0043,
+          "stress": 0.0062,
+          "flags": []
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.611,
+          "composite": 0.0224,
+          "proliferation": 0.0662,
+          "stem": 0.0255,
+          "stress": 0.0119,
+          "flags": []
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.25,
+          "composite": 0.0057,
+          "proliferation": 0.0032,
+          "stem": 0.0135,
+          "stress": -0.0016,
+          "flags": []
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.559,
+          "composite": 0.0162,
+          "proliferation": 0.0662,
+          "stem": -0.0004,
+          "stress": 0.0092,
+          "flags": []
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.521,
+          "composite": 0.0092,
+          "proliferation": 0.0246,
+          "stem": 0.0004,
+          "stress": 0.0126,
+          "flags": []
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.681,
+          "composite": 0.0125,
+          "proliferation": 0.0416,
+          "stem": 0.0006,
+          "stress": 0.0114,
+          "flags": []
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.571,
+          "composite": 0.0073,
+          "proliferation": 0.0151,
+          "stem": 0.0067,
+          "stress": 0.0083,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "bortezomib_5uM",
+      "label": "Bortezomib 5.0 uM",
+      "drug_class": "Proteasome (pos ctrl)",
+      "mean_agreement": 0.452,
+      "cross_donor_cosine": 0.715,
+      "mean_composite": 0.0006,
+      "mean_proliferation": -0.0058,
+      "mean_stem": 0.0121,
+      "mean_stress": 0.0007,
+      "donors_pos_composite": 4,
+      "donors_pos_prolif": 0,
+      "n_donors": 7,
+      "consensus_up": [
+        "HSPH1",
+        "HSPA1B",
+        "DNAJB1"
+      ],
+      "consensus_down": [
+        "CST3",
+        "SOX4",
+        "HDGF"
+      ],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.378,
+          "composite": 0.0034,
+          "proliferation": -0.0049,
+          "stem": 0.0143,
+          "stress": 0.0038,
+          "flags": []
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.548,
+          "composite": 0.0038,
+          "proliferation": 0.0,
+          "stem": 0.0327,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.341,
+          "composite": 0.0055,
+          "proliferation": -0.0049,
+          "stem": 0.0122,
+          "stress": 0.0049,
+          "flags": []
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.361,
+          "composite": 0.0012,
+          "proliferation": 0.0019,
+          "stem": 0.0113,
+          "stress": -0.0009,
+          "flags": []
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.51,
+          "composite": 0.0029,
+          "proliferation": 0.0035,
+          "stem": 0.0037,
+          "stress": 0.0041,
+          "flags": []
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.534,
+          "composite": -0.0053,
+          "proliferation": -0.0128,
+          "stem": 0.0082,
+          "stress": -0.0001,
+          "flags": []
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.489,
+          "composite": -0.0072,
+          "proliferation": -0.0233,
+          "stem": 0.0021,
+          "stress": -0.0066,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "azacitidine_5uM",
+      "label": "Azacitidine 5.0 uM",
+      "drug_class": "DNMT1",
+      "mean_agreement": 0.345,
+      "cross_donor_cosine": 0.525,
+      "mean_composite": 0.0092,
+      "mean_proliferation": 0.0066,
+      "mean_stem": 0.0038,
+      "mean_stress": 0.0384,
+      "donors_pos_composite": 7,
+      "donors_pos_prolif": 2,
+      "n_donors": 7,
+      "consensus_up": [
+        "GARS1",
+        "IARS1"
+      ],
+      "consensus_down": [
+        "CKB",
+        "TUBB4B"
+      ],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.395,
+          "composite": 0.0109,
+          "proliferation": 0.0043,
+          "stem": 0.0022,
+          "stress": 0.0494,
+          "flags": []
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.443,
+          "composite": 0.012,
+          "proliferation": 0.0383,
+          "stem": 0.0167,
+          "stress": 0.0088,
+          "flags": []
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.284,
+          "composite": 0.004,
+          "proliferation": 0.0015,
+          "stem": -0.0071,
+          "stress": 0.037,
+          "flags": []
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.353,
+          "composite": 0.0117,
+          "proliferation": -0.001,
+          "stem": -0.0027,
+          "stress": 0.0587,
+          "flags": []
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.254,
+          "composite": 0.0093,
+          "proliferation": 0.0036,
+          "stem": 0.0027,
+          "stress": 0.0403,
+          "flags": []
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.36,
+          "composite": 0.0096,
+          "proliferation": 0.011,
+          "stem": 0.0162,
+          "stress": 0.0258,
+          "flags": []
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.33,
+          "composite": 0.0069,
+          "proliferation": -0.0118,
+          "stem": -0.0017,
+          "stress": 0.049,
+          "flags": []
+        }
+      ]
+    },
+    {
+      "id": "paxalisib_5uM",
+      "label": "Paxalisib 5.0 uM",
+      "drug_class": "PI3K/mTOR",
+      "mean_agreement": 0.27,
+      "cross_donor_cosine": 0.566,
+      "mean_composite": 0.0014,
+      "mean_proliferation": 0.0047,
+      "mean_stem": 0.0028,
+      "mean_stress": 0.0012,
+      "donors_pos_composite": 2,
+      "donors_pos_prolif": 2,
+      "n_donors": 7,
+      "consensus_up": [],
+      "consensus_down": [
+        "YBX1",
+        "CFL1"
+      ],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.154,
+          "composite": 0.0064,
+          "proliferation": 0.0313,
+          "stem": 0.0006,
+          "stress": 0.0,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.213,
+          "composite": -0.0007,
+          "proliferation": 0.0,
+          "stem": 0.0046,
+          "stress": -0.003,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.133,
+          "composite": 0.0054,
+          "proliferation": 0.0206,
+          "stem": 0.0147,
+          "stress": 0.0056,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.324,
+          "composite": 0.0011,
+          "proliferation": 0.006,
+          "stem": 0.0,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.415,
+          "composite": 0.0004,
+          "proliferation": -0.0014,
+          "stem": 0.0007,
+          "stress": 0.003,
+          "flags": []
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.419,
+          "composite": -0.0028,
+          "proliferation": -0.0158,
+          "stem": 0.0,
+          "stress": 0.0037,
+          "flags": []
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.228,
+          "composite": -0.0003,
+          "proliferation": -0.0081,
+          "stem": -0.0012,
+          "stress": -0.0009,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panobinostat_5uM",
+      "label": "Panobinostat 5.0 uM",
+      "drug_class": "HDAC (pos ctrl)",
+      "mean_agreement": 0.262,
+      "cross_donor_cosine": 0.519,
+      "mean_composite": 0.0066,
+      "mean_proliferation": -0.0016,
+      "mean_stem": 0.0295,
+      "mean_stress": -0.0016,
+      "donors_pos_composite": 7,
+      "donors_pos_prolif": 1,
+      "n_donors": 7,
+      "consensus_up": [
+        "SND1",
+        "ZSWIM6"
+      ],
+      "consensus_down": [
+        "SOX2"
+      ],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.257,
+          "composite": 0.0022,
+          "proliferation": -0.0021,
+          "stem": 0.017,
+          "stress": -0.0026,
+          "flags": []
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.273,
+          "composite": 0.0081,
+          "proliferation": 0.016,
+          "stem": 0.0226,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.276,
+          "composite": 0.0121,
+          "proliferation": -0.003,
+          "stem": 0.0258,
+          "stress": -0.0043,
+          "flags": []
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.283,
+          "composite": 0.0027,
+          "proliferation": -0.0113,
+          "stem": 0.0263,
+          "stress": -0.0017,
+          "flags": []
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.262,
+          "composite": 0.0059,
+          "proliferation": 0.002,
+          "stem": 0.0249,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.338,
+          "composite": 0.0021,
+          "proliferation": -0.0026,
+          "stem": 0.0227,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.146,
+          "composite": 0.013,
+          "proliferation": -0.0105,
+          "stem": 0.0675,
+          "stress": -0.0027,
+          "flags": [
+            "NOISE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talazoparib_5uM",
+      "label": "Talazoparib 5.0 uM",
+      "drug_class": "PARP",
+      "mean_agreement": 0.227,
+      "cross_donor_cosine": 0.41,
+      "mean_composite": 0.0109,
+      "mean_proliferation": 0.0492,
+      "mean_stem": -0.0,
+      "mean_stress": -0.0018,
+      "donors_pos_composite": 6,
+      "donors_pos_prolif": 7,
+      "n_donors": 7,
+      "consensus_up": [],
+      "consensus_down": [
+        "HMGB2"
+      ],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.234,
+          "composite": 0.0204,
+          "proliferation": 0.0639,
+          "stem": -0.0,
+          "stress": 0.0011,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.1,
+          "composite": 0.0057,
+          "proliferation": 0.0502,
+          "stem": 0.0007,
+          "stress": -0.0127,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.104,
+          "composite": 0.0093,
+          "proliferation": 0.0259,
+          "stem": -0.0047,
+          "stress": 0.0119,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.42,
+          "composite": 0.018,
+          "proliferation": 0.0857,
+          "stem": 0.0005,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.193,
+          "composite": 0.0009,
+          "proliferation": 0.0293,
+          "stem": -0.0093,
+          "stress": -0.0131,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.315,
+          "composite": 0.0139,
+          "proliferation": 0.0611,
+          "stem": 0.0,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.224,
+          "composite": 0.0084,
+          "proliferation": 0.0283,
+          "stem": 0.0127,
+          "stress": 0.0,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vorasidenib_5uM",
+      "label": "Vorasidenib 5.0 uM",
+      "drug_class": "IDH1/2",
+      "mean_agreement": 0.19,
+      "cross_donor_cosine": 0.333,
+      "mean_composite": 0.0089,
+      "mean_proliferation": 0.0311,
+      "mean_stem": 0.0031,
+      "mean_stress": 0.0074,
+      "donors_pos_composite": 5,
+      "donors_pos_prolif": 4,
+      "n_donors": 7,
+      "consensus_up": [],
+      "consensus_down": [],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.262,
+          "composite": 0.0121,
+          "proliferation": 0.0351,
+          "stem": 0.0067,
+          "stress": 0.0199,
+          "flags": []
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.236,
+          "composite": 0.0013,
+          "proliferation": 0.0,
+          "stem": 0.0,
+          "stress": 0.0065,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.003,
+          "composite": 0.0064,
+          "proliferation": 0.0024,
+          "stem": 0.0055,
+          "stress": -0.0043,
+          "flags": [
+            "NOISE",
+            "EARLY_STOP"
+          ]
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.236,
+          "composite": 0.0204,
+          "proliferation": 0.0858,
+          "stem": 0.002,
+          "stress": 0.0218,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.167,
+          "composite": 0.0075,
+          "proliferation": 0.0261,
+          "stem": 0.008,
+          "stress": 0.0026,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.234,
+          "composite": 0.0153,
+          "proliferation": 0.0704,
+          "stem": 0.0002,
+          "stress": 0.0056,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.191,
+          "composite": -0.0007,
+          "proliferation": -0.0019,
+          "stem": -0.0005,
+          "stress": 0.0,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibrutinib_5uM",
+      "label": "Ibrutinib 5.0 uM",
+      "drug_class": "BTK (neg ctrl)",
+      "mean_agreement": 0.164,
+      "cross_donor_cosine": 0.355,
+      "mean_composite": 0.0032,
+      "mean_proliferation": 0.0139,
+      "mean_stem": 0.0026,
+      "mean_stress": -0.0009,
+      "donors_pos_composite": 6,
+      "donors_pos_prolif": 5,
+      "n_donors": 7,
+      "consensus_up": [],
+      "consensus_down": [],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.285,
+          "composite": 0.0007,
+          "proliferation": 0.0034,
+          "stem": 0.0,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.201,
+          "composite": 0.0036,
+          "proliferation": 0.0123,
+          "stem": 0.0082,
+          "stress": -0.0023,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.133,
+          "composite": 0.0034,
+          "proliferation": 0.0037,
+          "stem": 0.0103,
+          "stress": -0.0043,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.161,
+          "composite": 0.003,
+          "proliferation": 0.0147,
+          "stem": 0.0,
+          "stress": 0.0013,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.139,
+          "composite": 0.0032,
+          "proliferation": 0.0209,
+          "stem": 0.0019,
+          "stress": 0.0,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.132,
+          "composite": 0.0061,
+          "proliferation": 0.0272,
+          "stem": 0.0,
+          "stress": -0.0011,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.094,
+          "composite": 0.0023,
+          "proliferation": 0.015,
+          "stem": -0.002,
+          "stress": 0.0,
+          "flags": [
+            "NOISE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brequinar_5uM",
+      "label": "Brequinar 5.0 uM",
+      "drug_class": "DHODH",
+      "mean_agreement": 0.166,
+      "cross_donor_cosine": 0.261,
+      "mean_composite": 0.0062,
+      "mean_proliferation": 0.0359,
+      "mean_stem": -0.0013,
+      "mean_stress": 0.0009,
+      "donors_pos_composite": 6,
+      "donors_pos_prolif": 6,
+      "n_donors": 7,
+      "consensus_up": [],
+      "consensus_down": [
+        "TUBA1A"
+      ],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.094,
+          "composite": 0.0057,
+          "proliferation": 0.0289,
+          "stem": 0.0,
+          "stress": 0.0,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.178,
+          "composite": 0.0013,
+          "proliferation": 0.0055,
+          "stem": 0.0,
+          "stress": 0.0013,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.074,
+          "composite": 0.0027,
+          "proliferation": 0.0371,
+          "stem": -0.003,
+          "stress": 0.0074,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.311,
+          "composite": 0.0101,
+          "proliferation": 0.055,
+          "stem": 0.0,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.138,
+          "composite": 0.0097,
+          "proliferation": 0.0528,
+          "stem": 0.0009,
+          "stress": -0.0027,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.146,
+          "composite": 0.0061,
+          "proliferation": 0.0328,
+          "stem": -0.0036,
+          "stress": 0.0,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.218,
+          "composite": 0.0081,
+          "proliferation": 0.0392,
+          "stem": -0.0031,
+          "stress": 0.0,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bay2402234_5uM",
+      "label": "BAY-2402234 5.0 uM",
+      "drug_class": "DHODH",
+      "mean_agreement": 0.153,
+      "cross_donor_cosine": 0.174,
+      "mean_composite": 0.0013,
+      "mean_proliferation": 0.0069,
+      "mean_stem": 0.0012,
+      "mean_stress": 0.0071,
+      "donors_pos_composite": 3,
+      "donors_pos_prolif": 2,
+      "n_donors": 7,
+      "consensus_up": [],
+      "consensus_down": [],
+      "per_donor": [
+        {
+          "donor": "Donor 47 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.145,
+          "composite": -0.0029,
+          "proliferation": -0.0043,
+          "stem": -0.0071,
+          "stress": 0.0,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 15 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.17,
+          "composite": -0.0002,
+          "proliferation": 0.0,
+          "stem": -0.001,
+          "stress": 0.0,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 44 (G2)",
+          "grade": "Grade 2",
+          "agreement": 0.115,
+          "composite": 0.0023,
+          "proliferation": 0.0024,
+          "stem": 0.0064,
+          "stress": 0.0354,
+          "flags": [
+            "NOISE"
+          ]
+        },
+        {
+          "donor": "Donor 24 (G3)",
+          "grade": "Grade 3",
+          "agreement": 0.093,
+          "composite": 0.0087,
+          "proliferation": 0.0417,
+          "stem": 0.0079,
+          "stress": 0.0057,
+          "flags": [
+            "NOISE",
+            "EARLY_STOP"
+          ]
+        },
+        {
+          "donor": "Donor 5 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.255,
+          "composite": 0.0002,
+          "proliferation": -0.0014,
+          "stem": 0.0062,
+          "stress": 0.0,
+          "flags": []
+        },
+        {
+          "donor": "Donor 38 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.185,
+          "composite": -0.0042,
+          "proliferation": -0.0158,
+          "stem": -0.0008,
+          "stress": 0.0,
+          "flags": [
+            "LOW_AGREE"
+          ]
+        },
+        {
+          "donor": "Donor 6 (G4)",
+          "grade": "Grade 4",
+          "agreement": 0.105,
+          "composite": 0.0049,
+          "proliferation": 0.0256,
+          "stem": -0.0029,
+          "stress": 0.0084,
+          "flags": [
+            "NOISE"
+          ]
+        }
+      ]
+    }
+  ],
+  "top_drug_pairs": [
+    {
+      "drug_a": "Temozolomide 5.0 uM",
+      "class_a": "Alkylator",
+      "drug_b": "Vorasidenib 5.0 uM",
+      "class_b": "IDH1/2",
+      "same_class": false,
+      "mean_cosine": 0.274,
+      "min_cosine": -0.056
+    },
+    {
+      "drug_a": "BAY-2402234 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Paxalisib 5.0 uM",
+      "class_b": "PI3K/mTOR",
+      "same_class": false,
+      "mean_cosine": 0.225,
+      "min_cosine": -0.004
+    },
+    {
+      "drug_a": "BAY-2402234 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Ibrutinib 5.0 uM",
+      "class_b": "BTK (neg ctrl)",
+      "same_class": false,
+      "mean_cosine": 0.222,
+      "min_cosine": 0.122
+    },
+    {
+      "drug_a": "BAY-2402234 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Brequinar 5.0 uM",
+      "class_b": "DHODH",
+      "same_class": true,
+      "mean_cosine": 0.216,
+      "min_cosine": -0.03
+    },
+    {
+      "drug_a": "Ibrutinib 5.0 uM",
+      "class_a": "BTK (neg ctrl)",
+      "drug_b": "Paxalisib 5.0 uM",
+      "class_b": "PI3K/mTOR",
+      "same_class": false,
+      "mean_cosine": 0.199,
+      "min_cosine": 0.126
+    },
+    {
+      "drug_a": "Brequinar 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Ibrutinib 5.0 uM",
+      "class_b": "BTK (neg ctrl)",
+      "same_class": false,
+      "mean_cosine": 0.194,
+      "min_cosine": 0.018
+    },
+    {
+      "drug_a": "BAY-2402234 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Vorasidenib 5.0 uM",
+      "class_b": "IDH1/2",
+      "same_class": false,
+      "mean_cosine": 0.137,
+      "min_cosine": -0.114
+    },
+    {
+      "drug_a": "Brequinar 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Talazoparib 5.0 uM",
+      "class_b": "PARP",
+      "same_class": false,
+      "mean_cosine": 0.134,
+      "min_cosine": -0.038
+    },
+    {
+      "drug_a": "BAY-2402234 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Talazoparib 5.0 uM",
+      "class_b": "PARP",
+      "same_class": false,
+      "mean_cosine": 0.127,
+      "min_cosine": -0.022
+    },
+    {
+      "drug_a": "Ibrutinib 5.0 uM",
+      "class_a": "BTK (neg ctrl)",
+      "drug_b": "Talazoparib 5.0 uM",
+      "class_b": "PARP",
+      "same_class": false,
+      "mean_cosine": 0.125,
+      "min_cosine": -0.016
+    },
+    {
+      "drug_a": "Brequinar 5.0 uM",
+      "class_a": "DHODH",
+      "drug_b": "Paxalisib 5.0 uM",
+      "class_b": "PI3K/mTOR",
+      "same_class": false,
+      "mean_cosine": 0.122,
+      "min_cosine": -0.113
+    },
+    {
+      "drug_a": "Talazoparib 5.0 uM",
+      "class_a": "PARP",
+      "drug_b": "Temozolomide 5.0 uM",
+      "class_b": "Alkylator",
+      "same_class": false,
+      "mean_cosine": 0.093,
+      "min_cosine": -0.051
+    }
+  ]
+}

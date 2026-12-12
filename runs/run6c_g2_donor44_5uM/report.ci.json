@@ -1,0 +1,3482 @@
+{
+  "generated_at_utc": "2026-12-11 22:37 UTC",
+  "job_dir": "runs/run6c_g2_donor44_5uM",
+  "screen_name": "run6c_g2_donor44_5uM",
+  "overall": {
+    "status": "WARN",
+    "headline": "PASS (with caveats)",
+    "explanation": "Core quality checks passed (2 minor caveat(s) noted below). Drug patterns look usable as early research hypotheses.",
+    "n_fail": 0,
+    "n_warn": 2,
+    "n_pass": 6
+  },
+  "provenance": {
+    "model_id": "google/cellgemma-e4b",
+    "backend": "mlx-server",
+    "host": "Apple Silicon (local)",
+    "timestamp_utc": "2026-12-11T22:21:52+00:00",
+    "decoder": "tahoe",
+    "control_cell_id": "g2_idh_donor44_s_g2m",
+    "control_n_cells": 227,
+    "control_coverage": 0.9752,
+    "replicates": 3,
+    "max_new_tokens": 1024,
+    "temperature": 0.5,
+    "seed": 2026
+  },
+  "axes": [
+    {
+      "id": "proliferation",
+      "label": "Proliferation / Cell Cycle",
+      "desired_direction": "down",
+      "include_in_idh1_composite": true,
+      "rationale": "IDH-mutant grade 3 astrocytoma exhibits elevated mitotic activity. Drugs that suppress mitotic / S-phase genes are cytostatic/cytotoxic candidates.",
+      "genes": [
+        "MKI67",
+        "TOP2A",
+        "PCNA",
+        "CDK1",
+        "CCNB1",
+        "CCNA2",
+        "BIRC5",
+        "AURKA",
+        "RRM2",
+        "TYMS"
+      ]
+    },
+    {
+      "id": "idh_stem_opc",
+      "label": "IDH1 Stem / OPC Lock-in",
+      "desired_direction": "down",
+      "include_in_idh1_composite": true,
+      "rationale": "2-HG produced by IDH1 R132H blocks glial differentiation and keeps malignant cells in undifferentiated stem/OPC-like states.",
+      "genes": [
+        "SOX2",
+        "OLIG1",
+        "OLIG2",
+        "PDGFRA",
+        "ASCL1",
+        "DLL3",
+        "HES6",
+        "NES",
+        "BCAN",
+        "CSPG4"
+      ]
+    },
+    {
+      "id": "glial_diff",
+      "label": "Glial Differentiation",
+      "desired_direction": "up",
+      "include_in_idh1_composite": true,
+      "rationale": "Pushing IDH-mutant glioma cells toward mature astrocytic/glial expression programs opposes the 2-HG differentiation block.",
+      "genes": [
+        "GFAP",
+        "AQP4",
+        "SLC1A3",
+        "APOE",
+        "CLU",
+        "S100B",
+        "ALDOC",
+        "CST3"
+      ]
+    },
+    {
+      "id": "immune_visibility",
+      "label": "Immune Visibility (MHC-I / IFN)",
+      "desired_direction": "up",
+      "include_in_idh1_composite": true,
+      "rationale": "IDH-mutant tumors suppress antigen presentation via 2-HG, making them immune-cold. Increasing MHC-I and antigen-processing genes tests immune-sensitization hypotheses.",
+      "genes": [
+        "HLA-A",
+        "HLA-B",
+        "HLA-C",
+        "B2M",
+        "TAP1",
+        "TAP2",
+        "PSMB8",
+        "PSMB9",
+        "IRF1",
+        "STAT1"
+      ]
+    },
+    {
+      "id": "stress_cytostasis",
+      "label": "Growth Arrest / Nucleotide Stress",
+      "desired_direction": "up",
+      "include_in_idh1_composite": true,
+      "rationale": "Tracks p53-independent integrated stress response and growth arrest (key readout for DHODH inhibition like BAY-2402234 and DNA-damaging agents).",
+      "genes": [
+        "CDKN1A",
+        "GDF15",
+        "ATF4",
+        "DDIT3",
+        "MDM2",
+        "BBC3",
+        "PMAIP1",
+        "BTG2",
+        "SESN2"
+      ]
+    },
+    {
+      "id": "pi3k_mtor",
+      "label": "PI3K / mTOR / Glycolysis",
+      "desired_direction": "down",
+      "include_in_idh1_composite": false,
+      "rationale": "Tracks downstream PI3K/AKT/mTOR and glycolytic transcriptional output relevant to PIK3CA H1047R (secondary axis; requires active PI3K signaling in control).",
+      "genes": [
+        "CCND1",
+        "MYC",
+        "LDHA",
+        "HK2",
+        "SLC2A1",
+        "VEGFA",
+        "EIF4EBP1",
+        "RPS6KB1"
+      ]
+    },
+    {
+      "id": "met_signaling",
+      "label": "MET / MAPK Pathway",
+      "desired_direction": "down",
+      "include_in_idh1_composite": false,
+      "rationale": "Tracks MET and downstream MAPK transcriptional targets. Only interpretable if the control cell actually expresses MET / carries a MET fusion.",
+      "genes": [
+        "MET",
+        "DUSP6",
+        "ETV4",
+        "ETV5",
+        "SPRY2",
+        "SPRY4",
+        "FOSL1"
+      ]
+    }
+  ],
+  "axis_coverage": {
+    "proliferation": {
+      "label": "Proliferation / Cell Cycle",
+      "total": 10,
+      "in_decoder": 10,
+      "expressed": 10,
+      "in_top3000": 4,
+      "gene_ranks": {
+        "MKI67": 2378,
+        "TOP2A": 940,
+        "PCNA": 1870,
+        "CDK1": 3197,
+        "CCNB1": 4009,
+        "CCNA2": 6472,
+        "BIRC5": 4020,
+        "AURKA": 9468,
+        "RRM2": 6761,
+        "TYMS": 1681
+      }
+    },
+    "idh_stem_opc": {
+      "label": "IDH1 Stem / OPC Lock-in",
+      "total": 10,
+      "in_decoder": 10,
+      "expressed": 10,
+      "in_top3000": 8,
+      "gene_ranks": {
+        "SOX2": 102,
+        "OLIG1": 68,
+        "OLIG2": 201,
+        "PDGFRA": 235,
+        "ASCL1": 681,
+        "DLL3": 78,
+        "HES6": 217,
+        "NES": 7579,
+        "BCAN": 41,
+        "CSPG4": 6194
+      }
+    },
+    "glial_diff": {
+      "label": "Glial Differentiation",
+      "total": 8,
+      "in_decoder": 8,
+      "expressed": 8,
+      "in_top3000": 8,
+      "gene_ranks": {
+        "GFAP": 258,
+        "AQP4": 515,
+        "SLC1A3": 264,
+        "APOE": 8,
+        "CLU": 77,
+        "S100B": 422,
+        "ALDOC": 478,
+        "CST3": 158
+      }
+    },
+    "immune_visibility": {
+      "label": "Immune Visibility (MHC-I / IFN)",
+      "total": 10,
+      "in_decoder": 10,
+      "expressed": 10,
+      "in_top3000": 4,
+      "gene_ranks": {
+        "HLA-A": 480,
+        "HLA-B": 482,
+        "HLA-C": 989,
+        "B2M": 106,
+        "TAP1": 9720,
+        "TAP2": 9458,
+        "PSMB8": 5247,
+        "PSMB9": 7996,
+        "IRF1": 6103,
+        "STAT1": 4038
+      }
+    },
+    "stress_cytostasis": {
+      "label": "Growth Arrest / Nucleotide Stress",
+      "total": 9,
+      "in_decoder": 9,
+      "expressed": 9,
+      "in_top3000": 3,
+      "gene_ranks": {
+        "CDKN1A": 7835,
+        "GDF15": 14446,
+        "ATF4": 1942,
+        "DDIT3": 2941,
+        "MDM2": 3428,
+        "BBC3": 8899,
+        "PMAIP1": 11045,
+        "BTG2": 465,
+        "SESN2": 8509
+      }
+    },
+    "pi3k_mtor": {
+      "label": "PI3K / mTOR / Glycolysis",
+      "total": 8,
+      "in_decoder": 8,
+      "expressed": 8,
+      "in_top3000": 3,
+      "gene_ranks": {
+        "CCND1": 2318,
+        "MYC": 2913,
+        "LDHA": 3644,
+        "HK2": 12287,
+        "SLC2A1": 8354,
+        "VEGFA": 8628,
+        "EIF4EBP1": 2457,
+        "RPS6KB1": 4764
+      }
+    },
+    "met_signaling": {
+      "label": "MET / MAPK Pathway",
+      "total": 7,
+      "in_decoder": 7,
+      "expressed": 5,
+      "in_top3000": 0,
+      "gene_ranks": {
+        "MET": 18461,
+        "DUSP6": 8271,
+        "ETV4": 14056,
+        "ETV5": 9752,
+        "SPRY2": 4844,
+        "SPRY4": 11855,
+        "FOSL1": 15048
+      }
+    }
+  },
+  "gates": [
+    {
+      "id": "P1",
+      "stage": "preflight",
+      "name": "Assay & cytoplasmic match",
+      "status": "PASS",
+      "summary": "Whole-cell cytoplasmic profile matches 'tahoe' assay expectations.",
+      "detail": "Median ribosomal (RPS/RPL) rank 83, mitochondrial (MT-) rank 7 (both strongly cytoplasmic; top-1,000 tissue overlap with A549 lung reference: 224/1,000).",
+      "metrics": {
+        "decoder": "tahoe",
+        "median_ribo_rank": 83.0,
+        "median_mt_rank": 7.0,
+        "top1000_overlap_with_ref": 224,
+        "top10_genes": [
+          "MT-CO1",
+          "MT-CO2",
+          "MT-ATP6",
+          "MT-ND3",
+          "MT-CO3",
+          "MT-ND4",
+          "MT-CYB",
+          "APOE",
+          "EEF1A1",
+          "RPL32"
+        ]
+      }
+    },
+    {
+      "id": "P2",
+      "stage": "preflight",
+      "name": "Malignant cell purity",
+      "status": "PASS",
+      "summary": "No heavy neuronal contamination detected in top expressed genes.",
+      "detail": "Median marker ranks \u2014 glioma: 235, neurons: 1,714.",
+      "metrics": {
+        "marker_median_ranks": {
+          "neurons": 1714.0,
+          "oligodendrocytes": 7845.0,
+          "microglia_immune": 9653.5,
+          "glioma_malignant": 235.0
+        },
+        "n_cells": 227
+      }
+    },
+    {
+      "id": "P3",
+      "stage": "preflight",
+      "name": "Decoder gene coverage",
+      "status": "PASS",
+      "summary": "Decoder gene coverage is 97.5% (19,231/19,720 genes).",
+      "detail": "Non-zero genes in control: 14,546.",
+      "metrics": {
+        "coverage": 0.9752,
+        "nonzero_genes": 14546
+      }
+    },
+    {
+      "id": "P5",
+      "stage": "preflight",
+      "name": "Target & axis expressibility",
+      "status": "WARN",
+      "summary": "Some target pathways are barely expressed in this control: MET (rank 18,461).",
+      "detail": "If a gene is near-zero in the unperturbed control (like MET in a non-fusion tumor), a drug inhibiting it cannot show a pathway-specific drop. Focus interpretation on axes expressed in the control.",
+      "metrics": {
+        "axes": {
+          "proliferation": {
+            "label": "Proliferation / Cell Cycle",
+            "total": 10,
+            "in_decoder": 10,
+            "expressed": 10,
+            "in_top3000": 4,
+            "gene_ranks": {
+              "MKI67": 2378,
+              "TOP2A": 940,
+              "PCNA": 1870,
+              "CDK1": 3197,
+              "CCNB1": 4009,
+              "CCNA2": 6472,
+              "BIRC5": 4020,
+              "AURKA": 9468,
+              "RRM2": 6761,
+              "TYMS": 1681
+            }
+          },
+          "idh_stem_opc": {
+            "label": "IDH1 Stem / OPC Lock-in",
+            "total": 10,
+            "in_decoder": 10,
+            "expressed": 10,
+            "in_top3000": 8,
+            "gene_ranks": {
+              "SOX2": 102,
+              "OLIG1": 68,
+              "OLIG2": 201,
+              "PDGFRA": 235,
+              "ASCL1": 681,
+              "DLL3": 78,
+              "HES6": 217,
+              "NES": 7579,
+              "BCAN": 41,
+              "CSPG4": 6194
+            }
+          },
+          "glial_diff": {
+            "label": "Glial Differentiation",
+            "total": 8,
+            "in_decoder": 8,
+            "expressed": 8,
+            "in_top3000": 8,
+            "gene_ranks": {
+              "GFAP": 258,
+              "AQP4": 515,
+              "SLC1A3": 264,
+              "APOE": 8,
+              "CLU": 77,
+              "S100B": 422,
+              "ALDOC": 478,
+              "CST3": 158
+            }
+          },
+          "immune_visibility": {
+            "label": "Immune Visibility (MHC-I / IFN)",
+            "total": 10,
+            "in_decoder": 10,
+            "expressed": 10,
+            "in_top3000": 4,
+            "gene_ranks": {
+              "HLA-A": 480,
+              "HLA-B": 482,
+              "HLA-C": 989,
+              "B2M": 106,
+              "TAP1": 9720,
+              "TAP2": 9458,
+              "PSMB8": 5247,
+              "PSMB9": 7996,
+              "IRF1": 6103,
+              "STAT1": 4038
+            }
+          },
+          "stress_cytostasis": {
+            "label": "Growth Arrest / Nucleotide Stress",
+            "total": 9,
+            "in_decoder": 9,
+            "expressed": 9,
+            "in_top3000": 3,
+            "gene_ranks": {
+              "CDKN1A": 7835,
+              "GDF15": 14446,
+              "ATF4": 1942,
+              "DDIT3": 2941,
+              "MDM2": 3428,
+              "BBC3": 8899,
+              "PMAIP1": 11045,
+              "BTG2": 465,
+              "SESN2": 8509
+            }
+          },
+          "pi3k_mtor": {
+            "label": "PI3K / mTOR / Glycolysis",
+            "total": 8,
+            "in_decoder": 8,
+            "expressed": 8,
+            "in_top3000": 3,
+            "gene_ranks": {
+              "CCND1": 2318,
+              "MYC": 2913,
+              "LDHA": 3644,
+              "HK2": 12287,
+              "SLC2A1": 8354,
+              "VEGFA": 8628,
+              "EIF4EBP1": 2457,
+              "RPS6KB1": 4764
+            }
+          },
+          "met_signaling": {
+            "label": "MET / MAPK Pathway",
+            "total": 7,
+            "in_decoder": 7,
+            "expressed": 5,
+            "in_top3000": 0,
+            "gene_ranks": {
+              "MET": 18461,
+              "DUSP6": 8271,
+              "ETV4": 14056,
+              "ETV5": 9752,
+              "SPRY2": 4844,
+              "SPRY4": 11855,
+              "FOSL1": 15048
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q1",
+      "stage": "postflight",
+      "name": "Replicate self-consistency",
+      "status": "PASS",
+      "summary": "Active/calibration drugs agreed well (calibration median 0.31, max 0.34; overall panel median 0.13).",
+      "detail": "4/10 drugs reached >= 0.25 top-50 overlap across repeats (0 reached >= 0.35); 6 drug(s) fell below 0.15 (inactive/noise). Positive calibration controls median: 0.31.",
+      "metrics": {
+        "median_overlap": 0.1328,
+        "max_overlap": 0.3411,
+        "calibration_median_overlap": 0.3085,
+        "n_ge_025": 4,
+        "n_below_035": 10,
+        "n_below_015": 6
+      }
+    },
+    {
+      "id": "Q2",
+      "stage": "postflight",
+      "name": "Generation quality & UP/DOWN balance",
+      "status": "WARN",
+      "summary": "Balanced UP/DOWN lists overall (1024-token cap), with 1 premature-stop and 0 imbalanced replicate(s) out of 30.",
+      "detail": "CellGemma interleaves UP and DOWN genes (~256 per side at 1024 tokens). Affected drugs: vorasidenib_5uM.",
+      "metrics": {
+        "max_new_tokens": 1024,
+        "mean_frac_truncated": 0.967,
+        "early_stop_replicates": 1,
+        "imbalanced_replicates": 0,
+        "total_replicates": 30
+      }
+    },
+    {
+      "id": "Q3",
+      "stage": "postflight",
+      "name": "Drug specificity vs generic drift",
+      "status": "PASS",
+      "summary": "Outputs are drug-specific (13% generic housekeeping in top-up calls).",
+      "detail": "Genes repeated across >=1/3 of all drugs: DCN, HSPB1, COL15A1, FAP, GDF15. Median pairwise residual cosine similarity across unrelated drugs: 0.12.",
+      "metrics": {
+        "frac_top_up_generic": 0.128,
+        "median_pairwise_cosine": 0.124,
+        "pan_drug_repeated_genes": [
+          "DCN",
+          "HSPB1",
+          "COL15A1",
+          "FAP",
+          "GDF15"
+        ]
+      }
+    },
+    {
+      "id": "Q4",
+      "stage": "postflight",
+      "name": "Pre-registered readout genes",
+      "status": "PASS",
+      "summary": "62 pre-registered readout genes scored directly in summary.csv.",
+      "detail": "MKI67, TOP2A, PCNA, CDK1, CCNB1, CCNA2, BIRC5, AURKA, RRM2, TYMS, SOX2, OLIG1, OLIG2, PDGFRA, ASCL1, DLL3, HES6, NES, BCAN, CSPG4",
+      "metrics": {
+        "readout_genes": [
+          "MKI67",
+          "TOP2A",
+          "PCNA",
+          "CDK1",
+          "CCNB1",
+          "CCNA2",
+          "BIRC5",
+          "AURKA",
+          "RRM2",
+          "TYMS",
+          "SOX2",
+          "OLIG1",
+          "OLIG2",
+          "PDGFRA",
+          "ASCL1",
+          "DLL3",
+          "HES6",
+          "NES",
+          "BCAN",
+          "CSPG4",
+          "GFAP",
+          "AQP4",
+          "SLC1A3",
+          "APOE",
+          "CLU",
+          "S100B",
+          "ALDOC",
+          "CST3",
+          "HLA-A",
+          "HLA-B",
+          "HLA-C",
+          "B2M",
+          "TAP1",
+          "TAP2",
+          "PSMB8",
+          "PSMB9",
+          "IRF1",
+          "STAT1",
+          "CDKN1A",
+          "GDF15",
+          "ATF4",
+          "DDIT3",
+          "MDM2",
+          "BBC3",
+          "PMAIP1",
+          "BTG2",
+          "SESN2",
+          "CCND1",
+          "MYC",
+          "LDHA",
+          "HK2",
+          "SLC2A1",
+          "VEGFA",
+          "EIF4EBP1",
+          "RPS6KB1",
+          "MET",
+          "DUSP6",
+          "ETV4",
+          "ETV5",
+          "SPRY2",
+          "SPRY4",
+          "FOSL1"
+        ]
+      }
+    }
+  ],
+  "drugs": [
+    {
+      "id": "panobinostat_5uM",
+      "label": "Panobinostat 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 511.3,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.2759,
+      "seconds": 98.26,
+      "flags": [],
+      "idh1_composite_specific": 0.0121,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0014,
+          "specific": -0.003,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TYMS",
+              "residual": -0.0142,
+              "specific": -0.0039,
+              "lfc": -0.0139,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0307,
+          "specific": 0.0258,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "SOX2",
+              "residual": -0.3069,
+              "specific": -0.2584,
+              "lfc": -0.3068,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": 0.0,
+          "specific": 0.0423,
+          "called": 0,
+          "total": 8,
+          "hits": []
+        },
+        "immune_visibility": {
+          "raw": -0.0001,
+          "specific": -0.0001,
+          "called": 2,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "HLA-C",
+              "residual": -0.0187,
+              "specific": -0.0187,
+              "lfc": -0.0201,
+              "desired": false
+            },
+            {
+              "gene": "TAP1",
+              "residual": 0.0174,
+              "specific": 0.0174,
+              "lfc": 0.0149,
+              "desired": true
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0,
+          "specific": -0.0043,
+          "called": 0,
+          "total": 9,
+          "hits": []
+        },
+        "pi3k_mtor": {
+          "raw": 0.0019,
+          "specific": 0.0032,
+          "called": 1,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CCND1",
+              "residual": -0.0155,
+              "specific": -0.0155,
+              "lfc": -0.0683,
+              "desired": true
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": 0.0027,
+          "specific": 0.0026,
+          "called": 1,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "SPRY2",
+              "residual": -0.0187,
+              "specific": -0.0187,
+              "lfc": -0.0158,
+              "desired": true
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "CLU",
+          "val": 0.259
+        },
+        {
+          "gene": "DHRS2",
+          "val": 0.24
+        },
+        {
+          "gene": "PEG10",
+          "val": 0.237
+        },
+        {
+          "gene": "ALDOA",
+          "val": 0.23
+        },
+        {
+          "gene": "SND1",
+          "val": 0.207
+        },
+        {
+          "gene": "SMYD3",
+          "val": 0.179
+        },
+        {
+          "gene": "PRIM2",
+          "val": 0.168
+        },
+        {
+          "gene": "PTPN1",
+          "val": 0.162
+        },
+        {
+          "gene": "DNAJC1",
+          "val": 0.152
+        },
+        {
+          "gene": "ZSWIM6",
+          "val": 0.152
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "SRI",
+          "val": -0.289
+        },
+        {
+          "gene": "QKI",
+          "val": -0.288
+        },
+        {
+          "gene": "SOX2",
+          "val": -0.258
+        },
+        {
+          "gene": "NFIX",
+          "val": -0.224
+        },
+        {
+          "gene": "PON2",
+          "val": -0.209
+        },
+        {
+          "gene": "ZNF428",
+          "val": -0.207
+        },
+        {
+          "gene": "PCM1",
+          "val": -0.202
+        },
+        {
+          "gene": "NFIB",
+          "val": -0.202
+        },
+        {
+          "gene": "TCF4",
+          "val": -0.194
+        },
+        {
+          "gene": "GTF2I",
+          "val": -0.174
+        }
+      ],
+      "raw_top_up": [
+        "DHRS2",
+        "ALDOA",
+        "PEG10",
+        "SND1",
+        "HSPA5",
+        "SMYD3",
+        "PRIM2",
+        "PTPN1",
+        "SIPA1L3",
+        "DNAJC1",
+        "OTUD7A",
+        "PDCD11"
+      ],
+      "raw_top_down": [
+        "GPM6B",
+        "SOX2",
+        "QKI",
+        "TCF4",
+        "SRI",
+        "NFIX",
+        "PON2",
+        "PCM1",
+        "CDK2AP1",
+        "ZNF428",
+        "NFIB",
+        "GNAS"
+      ]
+    },
+    {
+      "id": "temozolomide_5uM",
+      "label": "Temozolomide 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 512.0,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.2504,
+      "seconds": 104.08,
+      "flags": [],
+      "idh1_composite_specific": 0.0057,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0077,
+          "specific": 0.0032,
+          "called": 6,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TOP2A",
+              "residual": -0.0397,
+              "specific": -0.0237,
+              "lfc": -0.0165,
+              "desired": true
+            },
+            {
+              "gene": "PCNA",
+              "residual": -0.0342,
+              "specific": -0.0342,
+              "lfc": -0.0304,
+              "desired": true
+            },
+            {
+              "gene": "CCNA2",
+              "residual": -0.0135,
+              "specific": -0.0085,
+              "lfc": -0.0093,
+              "desired": true
+            },
+            {
+              "gene": "MKI67",
+              "residual": 0.012,
+              "specific": 0.0136,
+              "lfc": 0.0329,
+              "desired": false
+            },
+            {
+              "gene": "BIRC5",
+              "residual": -0.0057,
+              "specific": -0.0029,
+              "lfc": -0.0033,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0183,
+          "specific": 0.0135,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "DLL3",
+              "residual": -0.1008,
+              "specific": -0.1008,
+              "lfc": -0.1012,
+              "desired": true
+            },
+            {
+              "gene": "HES6",
+              "residual": -0.0786,
+              "specific": -0.0786,
+              "lfc": -0.0776,
+              "desired": true
+            },
+            {
+              "gene": "CSPG4",
+              "residual": -0.004,
+              "specific": -0.004,
+              "lfc": -0.0059,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0389,
+          "specific": 0.0034,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.3331,
+              "specific": -0.0744,
+              "lfc": -0.3061,
+              "desired": false
+            },
+            {
+              "gene": "SLC1A3",
+              "residual": 0.0206,
+              "specific": 0.0206,
+              "lfc": 0.0204,
+              "desired": true
+            },
+            {
+              "gene": "APOE",
+              "residual": 0.0014,
+              "specific": 0.0014,
+              "lfc": 0.0024,
+              "desired": true
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": 0.0103,
+          "specific": 0.0103,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "B2M",
+              "residual": 0.0855,
+              "specific": 0.0855,
+              "lfc": 0.1431,
+              "desired": true
+            },
+            {
+              "gene": "STAT1",
+              "residual": 0.0099,
+              "specific": 0.0099,
+              "lfc": -0.0003,
+              "desired": true
+            },
+            {
+              "gene": "TAP1",
+              "residual": 0.0074,
+              "specific": 0.0074,
+              "lfc": 0.0049,
+              "desired": true
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0027,
+          "specific": -0.0016,
+          "called": 2,
+          "total": 9,
+          "hits": [
+            {
+              "gene": "ATF4",
+              "residual": 0.0695,
+              "specific": 0.0695,
+              "lfc": 0.0887,
+              "desired": true
+            },
+            {
+              "gene": "BTG2",
+              "residual": -0.0456,
+              "specific": -0.0456,
+              "lfc": -0.0484,
+              "desired": false
+            }
+          ]
+        },
+        "pi3k_mtor": {
+          "raw": 0.0017,
+          "specific": 0.0029,
+          "called": 1,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "RPS6KB1",
+              "residual": -0.0136,
+              "specific": -0.0136,
+              "lfc": -0.0069,
+              "desired": true
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": 0.0,
+          "specific": -0.0,
+          "called": 0,
+          "total": 7,
+          "hits": []
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "GNAS",
+          "val": 0.186
+        },
+        {
+          "gene": "LGALS1",
+          "val": 0.179
+        },
+        {
+          "gene": "UBA52",
+          "val": 0.17
+        },
+        {
+          "gene": "MYL6",
+          "val": 0.12
+        },
+        {
+          "gene": "TCF4",
+          "val": 0.105
+        },
+        {
+          "gene": "FAM162A",
+          "val": 0.095
+        },
+        {
+          "gene": "B2M",
+          "val": 0.085
+        },
+        {
+          "gene": "CST3",
+          "val": 0.079
+        },
+        {
+          "gene": "NACA",
+          "val": 0.078
+        },
+        {
+          "gene": "MEOX2",
+          "val": 0.078
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "FOSB",
+          "val": -0.201
+        },
+        {
+          "gene": "CKB",
+          "val": -0.17
+        },
+        {
+          "gene": "PEA15",
+          "val": -0.167
+        },
+        {
+          "gene": "MARCKSL1",
+          "val": -0.145
+        },
+        {
+          "gene": "GLUL",
+          "val": -0.14
+        },
+        {
+          "gene": "DDX5",
+          "val": -0.129
+        },
+        {
+          "gene": "ID4",
+          "val": -0.104
+        },
+        {
+          "gene": "DLL3",
+          "val": -0.101
+        },
+        {
+          "gene": "CPE",
+          "val": -0.098
+        },
+        {
+          "gene": "JUNB",
+          "val": -0.087
+        }
+      ],
+      "raw_top_up": [
+        "RPLP2",
+        "RPL36",
+        "RPS6",
+        "RPL13A",
+        "RPS3",
+        "RPL7",
+        "RPL10A",
+        "TMSB10",
+        "RPL31",
+        "RPL28",
+        "RPS5",
+        "RPL12"
+      ],
+      "raw_top_down": [
+        "CLU",
+        "FOSB",
+        "MARCKSL1",
+        "ABCE1",
+        "GNG12",
+        "PEA15",
+        "HOXC6",
+        "GATM",
+        "CKB",
+        "GLUL",
+        "TPD52",
+        "DDX5"
+      ]
+    },
+    {
+      "id": "bortezomib_5uM",
+      "label": "Bortezomib 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 512.0,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.3411,
+      "seconds": 94.39,
+      "flags": [],
+      "idh1_composite_specific": 0.0055,
+      "axes": {
+        "proliferation": {
+          "raw": -0.0005,
+          "specific": -0.0049,
+          "called": 2,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TYMS",
+              "residual": 0.0027,
+              "specific": 0.013,
+              "lfc": 0.003,
+              "desired": false
+            },
+            {
+              "gene": "RRM2",
+              "residual": 0.0019,
+              "specific": 0.0019,
+              "lfc": 0.0098,
+              "desired": false
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.017,
+          "specific": 0.0122,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "HES6",
+              "residual": -0.17,
+              "specific": -0.17,
+              "lfc": -0.1691,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0275,
+          "specific": 0.0147,
+          "called": 2,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CST3",
+              "residual": -0.2681,
+              "specific": -0.1889,
+              "lfc": -0.2791,
+              "desired": false
+            },
+            {
+              "gene": "CLU",
+              "residual": 0.0481,
+              "specific": 0.3069,
+              "lfc": 0.0751,
+              "desired": true
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": 0.0008,
+          "specific": 0.0008,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "PSMB9",
+              "residual": 0.0076,
+              "specific": 0.0076,
+              "lfc": 0.0056,
+              "desired": true
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0091,
+          "specific": 0.0049,
+          "called": 3,
+          "total": 9,
+          "hits": [
+            {
+              "gene": "GDF15",
+              "residual": 0.1313,
+              "specific": 0.0928,
+              "lfc": 0.1308,
+              "desired": true
+            },
+            {
+              "gene": "BTG2",
+              "residual": -0.0761,
+              "specific": -0.0761,
+              "lfc": -0.079,
+              "desired": false
+            },
+            {
+              "gene": "PMAIP1",
+              "residual": 0.0271,
+              "specific": 0.0271,
+              "lfc": 0.0307,
+              "desired": true
+            }
+          ]
+        },
+        "pi3k_mtor": {
+          "raw": -0.0008,
+          "specific": 0.0004,
+          "called": 1,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "VEGFA",
+              "residual": 0.0067,
+              "specific": -0.0031,
+              "lfc": 0.0353,
+              "desired": false
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": 0.001,
+          "specific": 0.0009,
+          "called": 1,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "MET",
+              "residual": -0.0069,
+              "specific": -0.0069,
+              "lfc": 0.0137,
+              "desired": true
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "CLU",
+          "val": 0.307
+        },
+        {
+          "gene": "HSPH1",
+          "val": 0.241
+        },
+        {
+          "gene": "HSPA1A",
+          "val": 0.229
+        },
+        {
+          "gene": "HSPA1B",
+          "val": 0.221
+        },
+        {
+          "gene": "UBB",
+          "val": 0.219
+        },
+        {
+          "gene": "HSPA6",
+          "val": 0.206
+        },
+        {
+          "gene": "DNAJA1",
+          "val": 0.204
+        },
+        {
+          "gene": "DNAJB1",
+          "val": 0.198
+        },
+        {
+          "gene": "GNAS",
+          "val": 0.188
+        },
+        {
+          "gene": "TCP1",
+          "val": 0.177
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "SOX4",
+          "val": -0.224
+        },
+        {
+          "gene": "CST3",
+          "val": -0.189
+        },
+        {
+          "gene": "HES6",
+          "val": -0.17
+        },
+        {
+          "gene": "STMN1",
+          "val": -0.157
+        },
+        {
+          "gene": "HDGF",
+          "val": -0.115
+        },
+        {
+          "gene": "PLEC",
+          "val": -0.114
+        },
+        {
+          "gene": "NUCKS1",
+          "val": -0.111
+        },
+        {
+          "gene": "NR2F1",
+          "val": -0.097
+        },
+        {
+          "gene": "RABL6",
+          "val": -0.097
+        },
+        {
+          "gene": "RHOBTB3",
+          "val": -0.096
+        }
+      ],
+      "raw_top_up": [
+        "HSPH1",
+        "HSPA1A",
+        "DNAJB1",
+        "HSPA6",
+        "UBB",
+        "HSPA1B",
+        "HSPB1",
+        "HSPA8",
+        "SERPINH1",
+        "HSPD1",
+        "HSP90AA1",
+        "BAG3"
+      ],
+      "raw_top_down": [
+        "AKR1B10",
+        "CST3",
+        "STMN1",
+        "ENO3",
+        "CA12",
+        "SOX4",
+        "RABL6",
+        "FAM162A",
+        "PLEC",
+        "ACADM",
+        "TFDP1",
+        "ISG15"
+      ]
+    },
+    {
+      "id": "azacitidine_5uM",
+      "label": "Azacitidine 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 510.3,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.2838,
+      "seconds": 94.79,
+      "flags": [],
+      "idh1_composite_specific": 0.004,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0059,
+          "specific": 0.0015,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TYMS",
+              "residual": -0.0588,
+              "specific": -0.0485,
+              "lfc": -0.0585,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": -0.0023,
+          "specific": -0.0071,
+          "called": 2,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "SOX2",
+              "residual": 0.0244,
+              "specific": 0.0729,
+              "lfc": 0.0244,
+              "desired": false
+            },
+            {
+              "gene": "PDGFRA",
+              "residual": -0.0015,
+              "specific": -0.0015,
+              "lfc": -0.0023,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0534,
+          "specific": -0.0112,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.3235,
+              "specific": -0.0647,
+              "lfc": -0.2965,
+              "desired": false
+            },
+            {
+              "gene": "CST3",
+              "residual": -0.0947,
+              "specific": -0.0154,
+              "lfc": -0.1057,
+              "desired": false
+            },
+            {
+              "gene": "APOE",
+              "residual": -0.0091,
+              "specific": -0.0091,
+              "lfc": -0.0081,
+              "desired": false
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": -0.0004,
+          "specific": -0.0004,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TAP2",
+              "residual": 0.0397,
+              "specific": 0.0397,
+              "lfc": 0.0431,
+              "desired": true
+            },
+            {
+              "gene": "B2M",
+              "residual": -0.0248,
+              "specific": -0.0248,
+              "lfc": 0.0328,
+              "desired": false
+            },
+            {
+              "gene": "HLA-C",
+              "residual": -0.0184,
+              "specific": -0.0184,
+              "lfc": -0.0198,
+              "desired": false
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0412,
+          "specific": 0.037,
+          "called": 4,
+          "total": 9,
+          "hits": [
+            {
+              "gene": "DDIT3",
+              "residual": 0.1168,
+              "specific": 0.1168,
+              "lfc": 0.1164,
+              "desired": true
+            },
+            {
+              "gene": "ATF4",
+              "residual": 0.1024,
+              "specific": 0.1024,
+              "lfc": 0.1216,
+              "desired": true
+            },
+            {
+              "gene": "SESN2",
+              "residual": 0.0851,
+              "specific": 0.0851,
+              "lfc": 0.0882,
+              "desired": true
+            },
+            {
+              "gene": "PMAIP1",
+              "residual": 0.0668,
+              "specific": 0.0668,
+              "lfc": 0.0704,
+              "desired": true
+            }
+          ]
+        },
+        "pi3k_mtor": {
+          "raw": -0.023,
+          "specific": -0.0218,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "VEGFA",
+              "residual": 0.0758,
+              "specific": 0.0661,
+              "lfc": 0.1045,
+              "desired": false
+            },
+            {
+              "gene": "EIF4EBP1",
+              "residual": 0.06,
+              "specific": 0.06,
+              "lfc": 0.0542,
+              "desired": false
+            },
+            {
+              "gene": "MYC",
+              "residual": 0.0479,
+              "specific": 0.0479,
+              "lfc": 0.0483,
+              "desired": false
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": -0.0003,
+          "specific": -0.0004,
+          "called": 2,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "SPRY4",
+              "residual": 0.0028,
+              "specific": 0.0028,
+              "lfc": -0.0007,
+              "desired": false
+            },
+            {
+              "gene": "DUSP6",
+              "residual": -0.0007,
+              "specific": -0.0003,
+              "lfc": 0.0016,
+              "desired": true
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "GARS1",
+          "val": 0.227
+        },
+        {
+          "gene": "XPOT",
+          "val": 0.224
+        },
+        {
+          "gene": "IFRD1",
+          "val": 0.2
+        },
+        {
+          "gene": "IARS1",
+          "val": 0.19
+        },
+        {
+          "gene": "ASNS",
+          "val": 0.182
+        },
+        {
+          "gene": "TCEA1",
+          "val": 0.181
+        },
+        {
+          "gene": "PRRC2C",
+          "val": 0.178
+        },
+        {
+          "gene": "MARS1",
+          "val": 0.165
+        },
+        {
+          "gene": "SLC7A1",
+          "val": 0.164
+        },
+        {
+          "gene": "TNFRSF10B",
+          "val": 0.159
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "GTF2I",
+          "val": -0.215
+        },
+        {
+          "gene": "PTOV1",
+          "val": -0.127
+        },
+        {
+          "gene": "PDIA3",
+          "val": -0.114
+        },
+        {
+          "gene": "PEG10",
+          "val": -0.103
+        },
+        {
+          "gene": "GNAS",
+          "val": -0.094
+        },
+        {
+          "gene": "CADM2",
+          "val": -0.09
+        },
+        {
+          "gene": "CKB",
+          "val": -0.089
+        },
+        {
+          "gene": "MSMO1",
+          "val": -0.086
+        },
+        {
+          "gene": "PRDX2",
+          "val": -0.076
+        },
+        {
+          "gene": "ITGAV",
+          "val": -0.071
+        }
+      ],
+      "raw_top_up": [
+        "GARS1",
+        "BAZ1B",
+        "XPOT",
+        "TCEA1",
+        "HSPA9",
+        "ANP32B",
+        "MTHFD2",
+        "IFRD1",
+        "IARS1",
+        "CEBPG",
+        "ASNS",
+        "AKNA"
+      ],
+      "raw_top_down": [
+        "CLU",
+        "CSRP2",
+        "PTOV1",
+        "GTF2I",
+        "GNAS",
+        "PDIA3",
+        "RPS15",
+        "MT-ATP8",
+        "GAPDH",
+        "ZNF608",
+        "HSP90B1",
+        "CPS1"
+      ]
+    },
+    {
+      "id": "talazoparib_5uM",
+      "label": "Talazoparib 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 512.0,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.1041,
+      "seconds": 95.02,
+      "flags": [
+        "NOISE"
+      ],
+      "idh1_composite_specific": 0.0093,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0304,
+          "specific": 0.0259,
+          "called": 9,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TOP2A",
+              "residual": -0.0861,
+              "specific": -0.0701,
+              "lfc": -0.0629,
+              "desired": true
+            },
+            {
+              "gene": "MKI67",
+              "residual": -0.0446,
+              "specific": -0.043,
+              "lfc": -0.0237,
+              "desired": true
+            },
+            {
+              "gene": "TYMS",
+              "residual": -0.0402,
+              "specific": -0.0299,
+              "lfc": -0.0399,
+              "desired": true
+            },
+            {
+              "gene": "BIRC5",
+              "residual": -0.0283,
+              "specific": -0.0254,
+              "lfc": -0.0259,
+              "desired": true
+            },
+            {
+              "gene": "RRM2",
+              "residual": -0.0278,
+              "specific": -0.0278,
+              "lfc": -0.0199,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0001,
+          "specific": -0.0047,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "NES",
+              "residual": -0.001,
+              "specific": -0.001,
+              "lfc": -0.0001,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0324,
+          "specific": 0.0098,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.2239,
+              "specific": 0.0349,
+              "lfc": -0.1969,
+              "desired": false
+            },
+            {
+              "gene": "GFAP",
+              "residual": -0.0777,
+              "specific": -0.0777,
+              "lfc": -0.0777,
+              "desired": false
+            },
+            {
+              "gene": "CST3",
+              "residual": 0.0421,
+              "specific": 0.1213,
+              "lfc": 0.0311,
+              "desired": true
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": 0.0035,
+          "specific": 0.0035,
+          "called": 2,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "STAT1",
+              "residual": 0.0368,
+              "specific": 0.0368,
+              "lfc": 0.0266,
+              "desired": true
+            },
+            {
+              "gene": "HLA-B",
+              "residual": -0.0018,
+              "specific": -0.0018,
+              "lfc": -0.0179,
+              "desired": false
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0162,
+          "specific": 0.0119,
+          "called": 5,
+          "total": 9,
+          "hits": [
+            {
+              "gene": "GDF15",
+              "residual": 0.1324,
+              "specific": 0.094,
+              "lfc": 0.132,
+              "desired": true
+            },
+            {
+              "gene": "CDKN1A",
+              "residual": 0.0707,
+              "specific": 0.0707,
+              "lfc": 0.0702,
+              "desired": true
+            },
+            {
+              "gene": "BTG2",
+              "residual": -0.0476,
+              "specific": -0.0476,
+              "lfc": -0.0505,
+              "desired": false
+            },
+            {
+              "gene": "BBC3",
+              "residual": -0.007,
+              "specific": -0.007,
+              "lfc": -0.0015,
+              "desired": false
+            },
+            {
+              "gene": "PMAIP1",
+              "residual": -0.0026,
+              "specific": -0.0026,
+              "lfc": 0.0009,
+              "desired": false
+            }
+          ]
+        },
+        "pi3k_mtor": {
+          "raw": 0.0011,
+          "specific": 0.0023,
+          "called": 1,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "EIF4EBP1",
+              "residual": -0.009,
+              "specific": -0.009,
+              "lfc": -0.0148,
+              "desired": true
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": 0.0012,
+          "specific": 0.0011,
+          "called": 1,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "DUSP6",
+              "residual": -0.0082,
+              "specific": -0.0079,
+              "lfc": -0.006,
+              "desired": true
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "ANXA1",
+          "val": 0.214
+        },
+        {
+          "gene": "HSPB1",
+          "val": 0.192
+        },
+        {
+          "gene": "PRDX2",
+          "val": 0.161
+        },
+        {
+          "gene": "PLAT",
+          "val": 0.142
+        },
+        {
+          "gene": "INPP4B",
+          "val": 0.139
+        },
+        {
+          "gene": "S100A11",
+          "val": 0.139
+        },
+        {
+          "gene": "DCN",
+          "val": 0.132
+        },
+        {
+          "gene": "MGP",
+          "val": 0.13
+        },
+        {
+          "gene": "MAF",
+          "val": 0.123
+        },
+        {
+          "gene": "DPYSL3",
+          "val": 0.122
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "GPM6B",
+          "val": -0.222
+        },
+        {
+          "gene": "MT1X",
+          "val": -0.18
+        },
+        {
+          "gene": "EGR1",
+          "val": -0.158
+        },
+        {
+          "gene": "HMGB2",
+          "val": -0.138
+        },
+        {
+          "gene": "SOX4",
+          "val": -0.132
+        },
+        {
+          "gene": "HMGB1",
+          "val": -0.128
+        },
+        {
+          "gene": "MAT2A",
+          "val": -0.119
+        },
+        {
+          "gene": "PLP1",
+          "val": -0.118
+        },
+        {
+          "gene": "JUND",
+          "val": -0.106
+        },
+        {
+          "gene": "YWHAE",
+          "val": -0.093
+        }
+      ],
+      "raw_top_up": [
+        "ANXA1",
+        "HSPB1",
+        "DCN",
+        "S100A11",
+        "AHNAK2",
+        "COL15A1",
+        "CAV2",
+        "TPM1",
+        "IGFBP3",
+        "POSTN",
+        "THBS2",
+        "SYNPO"
+      ],
+      "raw_top_down": [
+        "HMGB2",
+        "AURKB",
+        "MYBL2",
+        "CDC25A",
+        "KPNA2",
+        "PSMC3IP",
+        "TMEM97",
+        "RAD51C",
+        "GINS3",
+        "GNAS",
+        "CLU",
+        "GPM6B"
+      ]
+    },
+    {
+      "id": "vorasidenib_5uM",
+      "label": "Vorasidenib 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 342.7,
+      "frac_truncated": 0.667,
+      "replicate_overlap_top50": 0.0034,
+      "seconds": 67.93,
+      "flags": [
+        "NOISE",
+        "EARLY_STOP"
+      ],
+      "idh1_composite_specific": 0.0064,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0068,
+          "specific": 0.0024,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "PCNA",
+              "residual": -0.0305,
+              "specific": -0.0305,
+              "lfc": -0.0267,
+              "desired": true
+            },
+            {
+              "gene": "MKI67",
+              "residual": -0.0241,
+              "specific": -0.0225,
+              "lfc": -0.0032,
+              "desired": true
+            },
+            {
+              "gene": "RRM2",
+              "residual": -0.0139,
+              "specific": -0.0139,
+              "lfc": -0.006,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0103,
+          "specific": 0.0055,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "SOX2",
+              "residual": -0.1034,
+              "specific": -0.0549,
+              "lfc": -0.1034,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0143,
+          "specific": 0.0279,
+          "called": 1,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.1146,
+              "specific": 0.1442,
+              "lfc": -0.0875,
+              "desired": false
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": 0.0005,
+          "specific": 0.0005,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "B2M",
+              "residual": 0.0058,
+              "specific": 0.0058,
+              "lfc": 0.0635,
+              "desired": true
+            },
+            {
+              "gene": "HLA-B",
+              "residual": -0.0007,
+              "specific": -0.0007,
+              "lfc": -0.0168,
+              "desired": false
+            },
+            {
+              "gene": "HLA-A",
+              "residual": -0.0005,
+              "specific": -0.0005,
+              "lfc": 0.0081,
+              "desired": false
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0,
+          "specific": -0.0043,
+          "called": 0,
+          "total": 9,
+          "hits": []
+        },
+        "pi3k_mtor": {
+          "raw": -0.0089,
+          "specific": -0.0076,
+          "called": 1,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "VEGFA",
+              "residual": 0.0708,
+              "specific": 0.0611,
+              "lfc": 0.0995,
+              "desired": false
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": -0.0054,
+          "specific": -0.0055,
+          "called": 1,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "DUSP6",
+              "residual": 0.0378,
+              "specific": 0.0382,
+              "lfc": 0.04,
+              "desired": false
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "CLU",
+          "val": 0.144
+        },
+        {
+          "gene": "TMEM45B",
+          "val": 0.091
+        },
+        {
+          "gene": "GNAS",
+          "val": 0.085
+        },
+        {
+          "gene": "BCHE",
+          "val": 0.081
+        },
+        {
+          "gene": "CST3",
+          "val": 0.079
+        },
+        {
+          "gene": "S100A4",
+          "val": 0.078
+        },
+        {
+          "gene": "S100A6",
+          "val": 0.078
+        },
+        {
+          "gene": "ZNF395",
+          "val": 0.077
+        },
+        {
+          "gene": "S100A8",
+          "val": 0.077
+        },
+        {
+          "gene": "PRDX2",
+          "val": 0.076
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "JUN",
+          "val": -0.118
+        },
+        {
+          "gene": "JUNB",
+          "val": -0.091
+        },
+        {
+          "gene": "DBI",
+          "val": -0.082
+        },
+        {
+          "gene": "TUBB",
+          "val": -0.079
+        },
+        {
+          "gene": "RHOB",
+          "val": -0.067
+        },
+        {
+          "gene": "CBX5",
+          "val": -0.056
+        },
+        {
+          "gene": "SOX2",
+          "val": -0.055
+        },
+        {
+          "gene": "BCLAF1",
+          "val": -0.055
+        },
+        {
+          "gene": "MAGED1",
+          "val": -0.054
+        },
+        {
+          "gene": "FUS",
+          "val": -0.053
+        }
+      ],
+      "raw_top_up": [
+        "TMEM45B",
+        "ARHGDIB",
+        "CSF1R",
+        "BCL2A1",
+        "CD247",
+        "S100A9",
+        "PLAU",
+        "IFITM3",
+        "SLC15A3",
+        "KDM5D",
+        "ZNF467",
+        "C4ORF50"
+      ],
+      "raw_top_down": [
+        "HOXC6",
+        "ZC3H11A",
+        "CFAP53",
+        "OAS3",
+        "SLC25A31",
+        "ARNT2",
+        "DACT3",
+        "H2AC8",
+        "FPR1",
+        "HHIPL2",
+        "H3C7",
+        "GLYATL3"
+      ]
+    },
+    {
+      "id": "paxalisib_5uM",
+      "label": "Paxalisib 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 512.0,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.1328,
+      "seconds": 96.69,
+      "flags": [
+        "NOISE"
+      ],
+      "idh1_composite_specific": 0.0054,
+      "axes": {
+        "proliferation": {
+          "raw": 0.025,
+          "specific": 0.0206,
+          "called": 9,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TOP2A",
+              "residual": -0.1084,
+              "specific": -0.0924,
+              "lfc": -0.0852,
+              "desired": true
+            },
+            {
+              "gene": "CCNB1",
+              "residual": -0.0457,
+              "specific": -0.0457,
+              "lfc": -0.0413,
+              "desired": true
+            },
+            {
+              "gene": "CDK1",
+              "residual": -0.0417,
+              "specific": -0.0331,
+              "lfc": -0.0414,
+              "desired": true
+            },
+            {
+              "gene": "MKI67",
+              "residual": -0.0162,
+              "specific": -0.0146,
+              "lfc": 0.0047,
+              "desired": true
+            },
+            {
+              "gene": "AURKA",
+              "residual": -0.0142,
+              "specific": -0.0142,
+              "lfc": -0.0075,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0196,
+          "specific": 0.0147,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "SOX2",
+              "residual": -0.196,
+              "specific": -0.1475,
+              "lfc": -0.1959,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0552,
+          "specific": -0.013,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.3419,
+              "specific": -0.0831,
+              "lfc": -0.3149,
+              "desired": false
+            },
+            {
+              "gene": "CST3",
+              "residual": -0.0792,
+              "specific": 0.0,
+              "lfc": -0.0903,
+              "desired": false
+            },
+            {
+              "gene": "ALDOC",
+              "residual": -0.0205,
+              "specific": -0.0205,
+              "lfc": -0.0227,
+              "desired": false
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": -0.001,
+          "specific": -0.001,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "STAT1",
+              "residual": -0.0102,
+              "specific": -0.0102,
+              "lfc": -0.0204,
+              "desired": false
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0098,
+          "specific": 0.0056,
+          "called": 2,
+          "total": 9,
+          "hits": [
+            {
+              "gene": "GDF15",
+              "residual": 0.0769,
+              "specific": 0.0385,
+              "lfc": 0.0765,
+              "desired": true
+            },
+            {
+              "gene": "ATF4",
+              "residual": 0.0116,
+              "specific": 0.0116,
+              "lfc": 0.0308,
+              "desired": true
+            }
+          ]
+        },
+        "pi3k_mtor": {
+          "raw": 0.0011,
+          "specific": 0.0023,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "MYC",
+              "residual": -0.0299,
+              "specific": -0.0299,
+              "lfc": -0.0295,
+              "desired": true
+            },
+            {
+              "gene": "LDHA",
+              "residual": 0.0183,
+              "specific": 0.0183,
+              "lfc": 0.0319,
+              "desired": false
+            },
+            {
+              "gene": "EIF4EBP1",
+              "residual": 0.0032,
+              "specific": 0.0032,
+              "lfc": -0.0026,
+              "desired": false
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": 0.001,
+          "specific": 0.001,
+          "called": 1,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "DUSP6",
+              "residual": -0.0072,
+              "specific": -0.0069,
+              "lfc": -0.005,
+              "desired": true
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "TIMP3",
+          "val": 0.202
+        },
+        {
+          "gene": "PTX3",
+          "val": 0.201
+        },
+        {
+          "gene": "NT5E",
+          "val": 0.198
+        },
+        {
+          "gene": "THBS1",
+          "val": 0.158
+        },
+        {
+          "gene": "HES1",
+          "val": 0.14
+        },
+        {
+          "gene": "GULP1",
+          "val": 0.136
+        },
+        {
+          "gene": "SCGB2A2",
+          "val": 0.128
+        },
+        {
+          "gene": "LOX",
+          "val": 0.121
+        },
+        {
+          "gene": "SPOCK1",
+          "val": 0.117
+        },
+        {
+          "gene": "SCGB1D2",
+          "val": 0.117
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "SERPINE2",
+          "val": -0.194
+        },
+        {
+          "gene": "PRDX2",
+          "val": -0.179
+        },
+        {
+          "gene": "C1QL1",
+          "val": -0.179
+        },
+        {
+          "gene": "JPT1",
+          "val": -0.171
+        },
+        {
+          "gene": "SOX2",
+          "val": -0.147
+        },
+        {
+          "gene": "GNAS",
+          "val": -0.136
+        },
+        {
+          "gene": "TUBA1B",
+          "val": -0.132
+        },
+        {
+          "gene": "LSM3",
+          "val": -0.12
+        },
+        {
+          "gene": "PTMS",
+          "val": -0.112
+        },
+        {
+          "gene": "TUBA1A",
+          "val": -0.106
+        }
+      ],
+      "raw_top_up": [
+        "NT5E",
+        "PTX3",
+        "TIMP3",
+        "LOX",
+        "THBS1",
+        "GULP1",
+        "FAP",
+        "DCN",
+        "MMP2",
+        "FAM114A1",
+        "GPNMB",
+        "LTBP1"
+      ],
+      "raw_top_down": [
+        "CLU",
+        "GNAS",
+        "PRDX2",
+        "SERPINE2",
+        "JPT1",
+        "TOP2A",
+        "SNRPB",
+        "PBK",
+        "CKS2",
+        "ALYREF",
+        "KPNA2",
+        "NME1"
+      ]
+    },
+    {
+      "id": "ibrutinib_5uM",
+      "label": "Ibrutinib 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 511.3,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.1327,
+      "seconds": 94.64,
+      "flags": [
+        "NOISE"
+      ],
+      "idh1_composite_specific": 0.0034,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0082,
+          "specific": 0.0037,
+          "called": 10,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "CDK1",
+              "residual": -0.0204,
+              "specific": -0.0118,
+              "lfc": -0.0201,
+              "desired": true
+            },
+            {
+              "gene": "CCNB1",
+              "residual": -0.0104,
+              "specific": -0.0104,
+              "lfc": -0.006,
+              "desired": true
+            },
+            {
+              "gene": "RRM2",
+              "residual": -0.0104,
+              "specific": -0.0104,
+              "lfc": -0.0025,
+              "desired": true
+            },
+            {
+              "gene": "CCNA2",
+              "residual": -0.0099,
+              "specific": -0.005,
+              "lfc": -0.0058,
+              "desired": true
+            },
+            {
+              "gene": "TOP2A",
+              "residual": -0.0096,
+              "specific": 0.0064,
+              "lfc": 0.0136,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0152,
+          "specific": 0.0103,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "SOX2",
+              "residual": -0.1281,
+              "specific": -0.0795,
+              "lfc": -0.128,
+              "desired": true
+            },
+            {
+              "gene": "ASCL1",
+              "residual": -0.0164,
+              "specific": -0.0164,
+              "lfc": -0.0167,
+              "desired": true
+            },
+            {
+              "gene": "NES",
+              "residual": -0.0073,
+              "specific": -0.0073,
+              "lfc": -0.0064,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0472,
+          "specific": -0.005,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.2937,
+              "specific": -0.0349,
+              "lfc": -0.2667,
+              "desired": false
+            },
+            {
+              "gene": "CST3",
+              "residual": -0.0792,
+              "specific": 0.0,
+              "lfc": -0.0903,
+              "desired": false
+            },
+            {
+              "gene": "S100B",
+              "residual": -0.0048,
+              "specific": -0.0048,
+              "lfc": -0.0052,
+              "desired": false
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": 0.0121,
+          "specific": 0.0121,
+          "called": 7,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "HLA-C",
+              "residual": 0.062,
+              "specific": 0.062,
+              "lfc": 0.0606,
+              "desired": true
+            },
+            {
+              "gene": "IRF1",
+              "residual": 0.0417,
+              "specific": 0.0417,
+              "lfc": 0.044,
+              "desired": true
+            },
+            {
+              "gene": "HLA-A",
+              "residual": 0.0397,
+              "specific": 0.0397,
+              "lfc": 0.0483,
+              "desired": true
+            },
+            {
+              "gene": "HLA-B",
+              "residual": -0.0276,
+              "specific": -0.0276,
+              "lfc": -0.0437,
+              "desired": false
+            },
+            {
+              "gene": "TAP1",
+              "residual": 0.0126,
+              "specific": 0.0126,
+              "lfc": 0.0101,
+              "desired": true
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0,
+          "specific": -0.0043,
+          "called": 0,
+          "total": 9,
+          "hits": []
+        },
+        "pi3k_mtor": {
+          "raw": -0.0098,
+          "specific": -0.0085,
+          "called": 2,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "VEGFA",
+              "residual": 0.062,
+              "specific": 0.0522,
+              "lfc": 0.0906,
+              "desired": false
+            },
+            {
+              "gene": "MYC",
+              "residual": 0.0161,
+              "specific": 0.0161,
+              "lfc": 0.0165,
+              "desired": false
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": 0.0011,
+          "specific": 0.0011,
+          "called": 1,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "DUSP6",
+              "residual": -0.0079,
+              "specific": -0.0075,
+              "lfc": -0.0057,
+              "desired": true
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "COL1A2",
+          "val": 0.14
+        },
+        {
+          "gene": "STC1",
+          "val": 0.127
+        },
+        {
+          "gene": "COL1A1",
+          "val": 0.125
+        },
+        {
+          "gene": "SPARC",
+          "val": 0.12
+        },
+        {
+          "gene": "COL6A2",
+          "val": 0.12
+        },
+        {
+          "gene": "COL6A3",
+          "val": 0.118
+        },
+        {
+          "gene": "TGFBI",
+          "val": 0.115
+        },
+        {
+          "gene": "LOX",
+          "val": 0.114
+        },
+        {
+          "gene": "COL5A1",
+          "val": 0.113
+        },
+        {
+          "gene": "THBS1",
+          "val": 0.113
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "PEBP1",
+          "val": -0.21
+        },
+        {
+          "gene": "ZNF428",
+          "val": -0.179
+        },
+        {
+          "gene": "NUCKS1",
+          "val": -0.148
+        },
+        {
+          "gene": "HMGB1",
+          "val": -0.147
+        },
+        {
+          "gene": "DSTN",
+          "val": -0.135
+        },
+        {
+          "gene": "PRDX2",
+          "val": -0.135
+        },
+        {
+          "gene": "GSTP1",
+          "val": -0.132
+        },
+        {
+          "gene": "PPP1R14B",
+          "val": -0.117
+        },
+        {
+          "gene": "LSM3",
+          "val": -0.114
+        },
+        {
+          "gene": "HMGN1",
+          "val": -0.105
+        }
+      ],
+      "raw_top_up": [
+        "DCN",
+        "FLNC",
+        "FAP",
+        "SAA1",
+        "MMP2",
+        "COL15A1",
+        "COL6A2",
+        "HLA-C",
+        "COL6A1",
+        "SNED1",
+        "STEAP3",
+        "ADAMTS2"
+      ],
+      "raw_top_down": [
+        "CLU",
+        "PRDX2",
+        "ZNF428",
+        "PEBP1",
+        "HMGB1",
+        "STMN1",
+        "LSM3",
+        "GPM6A",
+        "NUCKS1",
+        "DSTN",
+        "MARCKSL1",
+        "RBBP4"
+      ]
+    },
+    {
+      "id": "brequinar_5uM",
+      "label": "Brequinar 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 512.0,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.0737,
+      "seconds": 94.39,
+      "flags": [
+        "NOISE"
+      ],
+      "idh1_composite_specific": 0.0027,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0415,
+          "specific": 0.0371,
+          "called": 10,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TYMS",
+              "residual": -0.1026,
+              "specific": -0.0924,
+              "lfc": -0.1023,
+              "desired": true
+            },
+            {
+              "gene": "TOP2A",
+              "residual": -0.0766,
+              "specific": -0.0606,
+              "lfc": -0.0534,
+              "desired": true
+            },
+            {
+              "gene": "MKI67",
+              "residual": -0.0554,
+              "specific": -0.0538,
+              "lfc": -0.0345,
+              "desired": true
+            },
+            {
+              "gene": "CDK1",
+              "residual": -0.0363,
+              "specific": -0.0277,
+              "lfc": -0.036,
+              "desired": true
+            },
+            {
+              "gene": "RRM2",
+              "residual": -0.0349,
+              "specific": -0.0349,
+              "lfc": -0.027,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0019,
+          "specific": -0.003,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "NES",
+              "residual": -0.0186,
+              "specific": -0.0186,
+              "lfc": -0.0177,
+              "desired": true
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0701,
+          "specific": -0.0278,
+          "called": 4,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.3367,
+              "specific": -0.0779,
+              "lfc": -0.3097,
+              "desired": false
+            },
+            {
+              "gene": "CST3",
+              "residual": -0.1112,
+              "specific": -0.0319,
+              "lfc": -0.1222,
+              "desired": false
+            },
+            {
+              "gene": "S100B",
+              "residual": -0.0859,
+              "specific": -0.0859,
+              "lfc": -0.0863,
+              "desired": false
+            },
+            {
+              "gene": "GFAP",
+              "residual": -0.0266,
+              "specific": -0.0266,
+              "lfc": -0.0266,
+              "desired": false
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": 0.0,
+          "specific": 0.0,
+          "called": 0,
+          "total": 10,
+          "hits": []
+        },
+        "stress_cytostasis": {
+          "raw": 0.0116,
+          "specific": 0.0074,
+          "called": 2,
+          "total": 9,
+          "hits": [
+            {
+              "gene": "GDF15",
+              "residual": 0.0824,
+              "specific": 0.0439,
+              "lfc": 0.0819,
+              "desired": true
+            },
+            {
+              "gene": "CDKN1A",
+              "residual": 0.0223,
+              "specific": 0.0223,
+              "lfc": 0.0219,
+              "desired": true
+            }
+          ]
+        },
+        "pi3k_mtor": {
+          "raw": 0.0008,
+          "specific": 0.002,
+          "called": 3,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "VEGFA",
+              "residual": 0.0128,
+              "specific": 0.0031,
+              "lfc": 0.0415,
+              "desired": false
+            },
+            {
+              "gene": "LDHA",
+              "residual": -0.0125,
+              "specific": -0.0125,
+              "lfc": 0.0011,
+              "desired": true
+            },
+            {
+              "gene": "EIF4EBP1",
+              "residual": -0.0064,
+              "specific": -0.0064,
+              "lfc": -0.0122,
+              "desired": true
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": -0.011,
+          "specific": -0.0111,
+          "called": 1,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "MET",
+              "residual": 0.0773,
+              "specific": 0.0773,
+              "lfc": 0.0979,
+              "desired": false
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "CYP1B1",
+          "val": 0.157
+        },
+        {
+          "gene": "SEMA3C",
+          "val": 0.112
+        },
+        {
+          "gene": "AKR1C1",
+          "val": 0.104
+        },
+        {
+          "gene": "LTBP1",
+          "val": 0.098
+        },
+        {
+          "gene": "GULP1",
+          "val": 0.096
+        },
+        {
+          "gene": "SOCS2",
+          "val": 0.08
+        },
+        {
+          "gene": "DYRK3",
+          "val": 0.078
+        },
+        {
+          "gene": "ETV1",
+          "val": 0.078
+        },
+        {
+          "gene": "MET",
+          "val": 0.077
+        },
+        {
+          "gene": "RGS5",
+          "val": 0.077
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "GSTP1",
+          "val": -0.168
+        },
+        {
+          "gene": "NUCKS1",
+          "val": -0.159
+        },
+        {
+          "gene": "TUBA1B",
+          "val": -0.14
+        },
+        {
+          "gene": "TUBA1A",
+          "val": -0.117
+        },
+        {
+          "gene": "PLP1",
+          "val": -0.114
+        },
+        {
+          "gene": "PGAM1",
+          "val": -0.107
+        },
+        {
+          "gene": "PEBP1",
+          "val": -0.094
+        },
+        {
+          "gene": "TYMS",
+          "val": -0.092
+        },
+        {
+          "gene": "HMGB2",
+          "val": -0.09
+        },
+        {
+          "gene": "METRN",
+          "val": -0.087
+        }
+      ],
+      "raw_top_up": [
+        "CYP1B1",
+        "SEMA3C",
+        "AKR1C1",
+        "GULP1",
+        "COL15A1",
+        "LTBP1",
+        "ASPN",
+        "FAP",
+        "SOCS2",
+        "IL1R1",
+        "CXCL2",
+        "DCN"
+      ],
+      "raw_top_down": [
+        "CLU",
+        "STMN1",
+        "TOP2A",
+        "ZWINT",
+        "PCLAF",
+        "NUSAP1",
+        "TYMS",
+        "NUCKS1",
+        "MYBL2",
+        "TK1",
+        "PBK",
+        "TPX2"
+      ]
+    },
+    {
+      "id": "bay2402234_5uM",
+      "label": "BAY-2402234 5.0 uM",
+      "n_replicates": 3,
+      "mean_genes_called": 512.0,
+      "frac_truncated": 1.0,
+      "replicate_overlap_top50": 0.1151,
+      "seconds": 99.78,
+      "flags": [
+        "NOISE"
+      ],
+      "idh1_composite_specific": 0.0023,
+      "axes": {
+        "proliferation": {
+          "raw": 0.0068,
+          "specific": 0.0024,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "TYMS",
+              "residual": -0.0284,
+              "specific": -0.0182,
+              "lfc": -0.0281,
+              "desired": true
+            },
+            {
+              "gene": "TOP2A",
+              "residual": -0.0224,
+              "specific": -0.0064,
+              "lfc": 0.0008,
+              "desired": true
+            },
+            {
+              "gene": "CDK1",
+              "residual": -0.0172,
+              "specific": -0.0086,
+              "lfc": -0.0168,
+              "desired": true
+            }
+          ]
+        },
+        "idh_stem_opc": {
+          "raw": 0.0112,
+          "specific": 0.0064,
+          "called": 3,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "SOX2",
+              "residual": -0.097,
+              "specific": -0.0485,
+              "lfc": -0.0969,
+              "desired": true
+            },
+            {
+              "gene": "NES",
+              "residual": -0.0179,
+              "specific": -0.0179,
+              "lfc": -0.017,
+              "desired": true
+            },
+            {
+              "gene": "PDGFRA",
+              "residual": 0.0027,
+              "specific": 0.0027,
+              "lfc": 0.002,
+              "desired": false
+            }
+          ]
+        },
+        "glial_diff": {
+          "raw": -0.0745,
+          "specific": -0.0322,
+          "called": 5,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "CLU",
+              "residual": -0.2239,
+              "specific": 0.0349,
+              "lfc": -0.1969,
+              "desired": false
+            },
+            {
+              "gene": "GFAP",
+              "residual": -0.1595,
+              "specific": -0.1595,
+              "lfc": -0.1595,
+              "desired": false
+            },
+            {
+              "gene": "CST3",
+              "residual": -0.1565,
+              "specific": -0.0772,
+              "lfc": -0.1675,
+              "desired": false
+            },
+            {
+              "gene": "S100B",
+              "residual": -0.0531,
+              "specific": -0.0531,
+              "lfc": -0.0535,
+              "desired": false
+            },
+            {
+              "gene": "APOE",
+              "residual": -0.0028,
+              "specific": -0.0028,
+              "lfc": -0.0017,
+              "desired": false
+            }
+          ]
+        },
+        "immune_visibility": {
+          "raw": -0.0003,
+          "specific": -0.0003,
+          "called": 1,
+          "total": 10,
+          "hits": [
+            {
+              "gene": "HLA-C",
+              "residual": -0.0026,
+              "specific": -0.0026,
+              "lfc": -0.0039,
+              "desired": false
+            }
+          ]
+        },
+        "stress_cytostasis": {
+          "raw": 0.0397,
+          "specific": 0.0354,
+          "called": 7,
+          "total": 9,
+          "hits": [
+            {
+              "gene": "GDF15",
+              "residual": 0.2137,
+              "specific": 0.1753,
+              "lfc": 0.2133,
+              "desired": true
+            },
+            {
+              "gene": "MDM2",
+              "residual": 0.0711,
+              "specific": 0.0711,
+              "lfc": 0.089,
+              "desired": true
+            },
+            {
+              "gene": "ATF4",
+              "residual": 0.0514,
+              "specific": 0.0514,
+              "lfc": 0.0706,
+              "desired": true
+            },
+            {
+              "gene": "DDIT3",
+              "residual": 0.0176,
+              "specific": 0.0176,
+              "lfc": 0.0171,
+              "desired": true
+            },
+            {
+              "gene": "BBC3",
+              "residual": 0.0029,
+              "specific": 0.0029,
+              "lfc": 0.0084,
+              "desired": true
+            }
+          ]
+        },
+        "pi3k_mtor": {
+          "raw": -0.0045,
+          "specific": -0.0033,
+          "called": 2,
+          "total": 8,
+          "hits": [
+            {
+              "gene": "VEGFA",
+              "residual": 0.0374,
+              "specific": 0.0277,
+              "lfc": 0.066,
+              "desired": false
+            },
+            {
+              "gene": "MYC",
+              "residual": -0.001,
+              "specific": -0.001,
+              "lfc": -0.0007,
+              "desired": true
+            }
+          ]
+        },
+        "met_signaling": {
+          "raw": 0.0003,
+          "specific": 0.0002,
+          "called": 2,
+          "total": 7,
+          "hits": [
+            {
+              "gene": "DUSP6",
+              "residual": -0.0052,
+              "specific": -0.0049,
+              "lfc": -0.003,
+              "desired": true
+            },
+            {
+              "gene": "FOSL1",
+              "residual": 0.0032,
+              "specific": 0.0032,
+              "lfc": 0.0032,
+              "desired": false
+            }
+          ]
+        }
+      },
+      "specific_up": [
+        {
+          "gene": "GDF15",
+          "val": 0.175
+        },
+        {
+          "gene": "PTP4A1",
+          "val": 0.161
+        },
+        {
+          "gene": "PTX3",
+          "val": 0.152
+        },
+        {
+          "gene": "HSPA1A",
+          "val": 0.15
+        },
+        {
+          "gene": "DNAJB1",
+          "val": 0.145
+        },
+        {
+          "gene": "DNAJA1",
+          "val": 0.142
+        },
+        {
+          "gene": "HSPH1",
+          "val": 0.139
+        },
+        {
+          "gene": "HSPA6",
+          "val": 0.138
+        },
+        {
+          "gene": "SPOCK1",
+          "val": 0.134
+        },
+        {
+          "gene": "MTHFD2",
+          "val": 0.13
+        }
+      ],
+      "specific_down": [
+        {
+          "gene": "SPARCL1",
+          "val": -0.205
+        },
+        {
+          "gene": "GPM6B",
+          "val": -0.17
+        },
+        {
+          "gene": "PRDX2",
+          "val": -0.167
+        },
+        {
+          "gene": "GFAP",
+          "val": -0.16
+        },
+        {
+          "gene": "GSTP1",
+          "val": -0.151
+        },
+        {
+          "gene": "GPM6A",
+          "val": -0.145
+        },
+        {
+          "gene": "SPARC",
+          "val": -0.122
+        },
+        {
+          "gene": "METRN",
+          "val": -0.091
+        },
+        {
+          "gene": "SERPINE2",
+          "val": -0.088
+        },
+        {
+          "gene": "MARCKSL1",
+          "val": -0.086
+        }
+      ],
+      "raw_top_up": [
+        "GDF15",
+        "PTX3",
+        "PTP4A1",
+        "MTHFD2",
+        "HSPA6",
+        "HSPA1A",
+        "HMOX1",
+        "DNAJB1",
+        "HSPH1",
+        "DNAJA1",
+        "SPOCK1",
+        "CEBPB"
+      ],
+      "raw_top_down": [
+        "PRDX2",
+        "MGP",
+        "COL1A2",
+        "PRSS23",
+        "RBP1",
+        "CPVL",
+        "MARCKSL1",
+        "MDK",
+        "MAGED1",
+        "MT-CO1",
+        "LSM3",
+        "LY6E"
+      ]
+    }
+  ]
+}

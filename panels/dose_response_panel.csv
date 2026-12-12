@@ -1,0 +1,18 @@
+id,type,name,smiles,concentration,unit,genes,text,moa
+panobinostat_5uM,drug,Panobinostat,Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1,5.0,uM,,,positive control; pan-HDAC inhibitor; PubChem CID 6918837
+bortezomib_5uM,drug,Bortezomib,CC(C)C[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)c1cnccn1)B(O)O,5.0,uM,,,positive control; proteasome inhibitor; PubChem CID 387447
+temozolomide_0.05uM,drug,Temozolomide,Cn1nnc2c(C(N)=O)ncn2c1=O,0.05,uM,,,DNA alkylator; dose-response low; PubChem CID 5394
+temozolomide_0.5uM,drug,Temozolomide,Cn1nnc2c(C(N)=O)ncn2c1=O,0.5,uM,,,DNA alkylator; dose-response mid; PubChem CID 5394
+temozolomide_5uM,drug,Temozolomide,Cn1nnc2c(C(N)=O)ncn2c1=O,5.0,uM,,,DNA alkylator; dose-response high; PubChem CID 5394
+azacitidine_0.05uM,drug,Azacitidine,Nc1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)n1,0.05,uM,,,DNMT1 hypomethylator; dose-response low; PubChem CID 9444
+azacitidine_0.5uM,drug,Azacitidine,Nc1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)n1,0.5,uM,,,DNMT1 hypomethylator; dose-response mid; PubChem CID 9444
+azacitidine_5uM,drug,Azacitidine,Nc1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)n1,5.0,uM,,,DNMT1 hypomethylator; dose-response high; PubChem CID 9444
+talazoparib_0.05uM,drug,Talazoparib,Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1,0.05,uM,,,PARP inhibitor; dose-response low; PubChem CID 135565082
+talazoparib_0.5uM,drug,Talazoparib,Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1,0.5,uM,,,PARP inhibitor; dose-response mid; PubChem CID 135565082
+talazoparib_5uM,drug,Talazoparib,Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1,5.0,uM,,,PARP inhibitor; dose-response high; PubChem CID 135565082
+vorasidenib_0.05uM,drug,Vorasidenib,C[C@@H](Nc1nc(N[C@H](C)C(F)(F)F)nc(-c2cccc(Cl)n2)n1)C(F)(F)F,0.05,uM,,,mutant IDH1/2 inhibitor; dose-response low; PubChem CID 117817422
+vorasidenib_0.5uM,drug,Vorasidenib,C[C@@H](Nc1nc(N[C@H](C)C(F)(F)F)nc(-c2cccc(Cl)n2)n1)C(F)(F)F,0.5,uM,,,mutant IDH1/2 inhibitor; dose-response mid; PubChem CID 117817422
+vorasidenib_5uM,drug,Vorasidenib,C[C@@H](Nc1nc(N[C@H](C)C(F)(F)F)nc(-c2cccc(Cl)n2)n1)C(F)(F)F,5.0,uM,,,mutant IDH1/2 inhibitor; dose-response high; PubChem CID 117817422
+ibrutinib_0.05uM,drug,Ibrutinib,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1,0.05,uM,,,negative/off-target comparator; dose-response low; PubChem CID 24821094
+ibrutinib_0.5uM,drug,Ibrutinib,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1,0.5,uM,,,negative/off-target comparator; dose-response mid; PubChem CID 24821094
+ibrutinib_5uM,drug,Ibrutinib,C=CC(=O)N1CCC[C@@H](n2nc(-c3ccc(Oc4ccccc4)cc3)c3c(N)ncnc32)C1,5.0,uM,,,negative/off-target comparator; dose-response high; PubChem CID 24821094

@@ -1,0 +1,153 @@
+{
+  "donor": "g4_idh_donor38_cycling",
+  "overall": {
+    "status": "WARN",
+    "headline": "PASS (with caveats)",
+    "explanation": "Core quality checks passed (1 minor caveat(s) noted below). Drug patterns look usable as early research hypotheses.",
+    "n_fail": 0,
+    "n_warn": 1,
+    "n_pass": 7
+  },
+  "drugs": [
+    {
+      "drug": "Temozolomide",
+      "class": "Alkylator",
+      "points": [
+        {
+          "dose": "0.05 \u00b5M",
+          "agr": 0.286,
+          "comp": 0.0098,
+          "prolif": 0.0212,
+          "stress": -0.0006
+        },
+        {
+          "dose": "0.5 \u00b5M",
+          "agr": 0.446,
+          "comp": 0.0011,
+          "prolif": 0.0054,
+          "stress": 0.0
+        },
+        {
+          "dose": "5.0 \u00b5M",
+          "agr": 0.681,
+          "comp": 0.0151,
+          "prolif": 0.0549,
+          "stress": 0.0114
+        }
+      ],
+      "trend": "MONOTONIC \u2191"
+    },
+    {
+      "drug": "Azacitidine",
+      "class": "DNMT1",
+      "points": [
+        {
+          "dose": "0.05 \u00b5M",
+          "agr": 0.269,
+          "comp": 0.0013,
+          "prolif": -0.0026,
+          "stress": 0.0147
+        },
+        {
+          "dose": "0.5 \u00b5M",
+          "agr": 0.548,
+          "comp": 0.0004,
+          "prolif": -0.0026,
+          "stress": 0.0044
+        },
+        {
+          "dose": "5.0 \u00b5M",
+          "agr": 0.432,
+          "comp": 0.013,
+          "prolif": 0.0266,
+          "stress": 0.031
+        }
+      ],
+      "trend": "STEP-UP @5\u00b5M"
+    },
+    {
+      "drug": "Talazoparib",
+      "class": "PARP",
+      "points": [
+        {
+          "dose": "0.05 \u00b5M",
+          "agr": 0.096,
+          "comp": 0.0054,
+          "prolif": 0.0183,
+          "stress": 0.0
+        },
+        {
+          "dose": "0.5 \u00b5M",
+          "agr": 0.364,
+          "comp": 0.0087,
+          "prolif": 0.0223,
+          "stress": 0.0011
+        },
+        {
+          "dose": "5.0 \u00b5M",
+          "agr": 0.266,
+          "comp": 0.0123,
+          "prolif": 0.0577,
+          "stress": 0.0
+        }
+      ],
+      "trend": "MONOTONIC \u2191"
+    },
+    {
+      "drug": "Vorasidenib",
+      "class": "IDH1/2",
+      "points": [
+        {
+          "dose": "0.05 \u00b5M",
+          "agr": 0.103,
+          "comp": 0.0095,
+          "prolif": 0.0031,
+          "stress": 0.0068
+        },
+        {
+          "dose": "0.5 \u00b5M",
+          "agr": 0.218,
+          "comp": 0.0049,
+          "prolif": 0.014,
+          "stress": 0.0
+        },
+        {
+          "dose": "5.0 \u00b5M",
+          "agr": 0.509,
+          "comp": 0.0205,
+          "prolif": 0.0919,
+          "stress": 0.0061
+        }
+      ],
+      "trend": "MONOTONIC \u2191"
+    },
+    {
+      "drug": "Ibrutinib",
+      "class": "BTK (neg ctrl)",
+      "points": [
+        {
+          "dose": "0.05 \u00b5M",
+          "agr": 0.063,
+          "comp": 0.0005,
+          "prolif": -0.0014,
+          "stress": 0.0086
+        },
+        {
+          "dose": "0.5 \u00b5M",
+          "agr": 0.403,
+          "comp": -0.0005,
+          "prolif": -0.0026,
+          "stress": 0.0
+        },
+        {
+          "dose": "5.0 \u00b5M",
+          "agr": 0.178,
+          "comp": 0.003,
+          "prolif": 0.0149,
+          "stress": 0.0
+        }
+      ],
+      "trend": "STEP-UP @5\u00b5M"
+    }
+  ]
+}

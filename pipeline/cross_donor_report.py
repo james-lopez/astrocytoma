@@ -32,9 +32,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 DONOR_META: dict[str, dict[str, str]] = {
     "g2_idh_donor47_cycling": {"short": "Donor 47 (G2)", "grade": "Grade 2", "detail": "Recurrent, 937 cycling cells"},
+    "g2_idh_donor15_cycling": {"short": "Donor 15 (G2)", "grade": "Grade 2", "detail": "Primary, 143 cycling cells"},
+    "g2_idh_donor44_s_g2m": {"short": "Donor 44 (G2)", "grade": "Grade 2", "detail": "Recurrent, 227 S/G2M cells"},
     "g3_idh_astro_donor24_cycling": {"short": "Donor 24 (G3)", "grade": "Grade 3", "detail": "Primary, 663 cycling cells"},
     "g4_idh_donor5_cycling": {"short": "Donor 5 (G4)", "grade": "Grade 4", "detail": "Progressed G3->G4, MGMT-meth, 1,264 cycling cells"},
     "g4_idh_donor38_cycling": {"short": "Donor 38 (G4)", "grade": "Grade 4", "detail": "Recurrent, MGMT-unmeth, MET+, 1,998 cycling cells"},
+    "g4_idh_donor6_cycling": {"short": "Donor 6 (G4)", "grade": "Grade 4", "detail": "Recurrent post-RT, MET+, 3,737 cycling cells"},
 }
 
 DRUG_CLASSES: dict[str, str] = {

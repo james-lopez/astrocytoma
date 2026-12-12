@@ -9,6 +9,7 @@ results/
 *.mtx.gz
 *.tsv.gz
 # heavy/local raw run intermediates (archive report.html, report.ci.json, summary.csv)
+runs/*.log
 runs/*/vectors/
 runs/*/replicates.jsonl
 runs/*/rows.jsonl
